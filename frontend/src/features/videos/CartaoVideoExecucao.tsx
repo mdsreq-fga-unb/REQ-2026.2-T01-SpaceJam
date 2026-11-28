@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { Link } from 'react-router'
+import { BotaoSubstituirVideo } from './BotaoSubstituirVideo'
 import { TEXTO_LIMITES, formatarDuracao } from './verificacaoVideo'
 import {
   caminhoEnvio, caminhoMeusVideos, caminhoVideo, formatarDiaMes, quemAvalia, rotuloDoModo, textoDoBloqueio,
@@ -70,7 +71,10 @@ export function CartaoVideoExecucao({
       {podeEnviar && <p className="video-cartao-limites">Limites: {TEXTO_LIMITES} · um vídeo por envio.</p>}
 
       <div className="treino-acoes">
-        {podeEnviar && envio.modo && (
+        {podeEnviar && envio.modo === 'SUBSTITUICAO' && (
+          <BotaoSubstituirVideo treinoId={treinoId} itemId={exercicioId} className="treino-botao treino-botao--principal" />
+        )}
+        {podeEnviar && envio.modo && envio.modo !== 'SUBSTITUICAO' && (
           <Link className="treino-botao treino-botao--principal" to={caminhoEnvio(treinoId, exercicioId)}>
             {rotuloDoModo[envio.modo]}
           </Link>
