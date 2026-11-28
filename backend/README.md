@@ -181,7 +181,7 @@ O link de envio vale para um único caminho, escolhido pelo Django, não sobresc
 
 ### Fluxo
 
-1. `POST /api/treinos/exercicios/<item_id>/video/upload-url/` (aluno dono do treino) com `{ "nomeArquivo", "tipo", "tamanhoBytes", "duracaoSegundos" }`. Responde `urlUpload`, `tipoConteudo`, `comprovante`, `modo` (`NOVO`, `SUBSTITUICAO` ou `NOVA_TENTATIVA`) e `substituiVideo`. O app só chama esta rota **depois** que o aluno confirma na prévia (RNF15/CA03).
+1. `POST /api/treinos/exercicios/<item_id>/video/upload-url/` (aluno dono do treino) com `{ "nomeArquivo", "tipo", "tamanhoBytes", "duracaoSegundos" }` (`tipo` e `duracaoSegundos` são opcionais; ver Limites). Responde `urlUpload`, `tipoConteudo`, `comprovante`, `modo` (`NOVO`, `SUBSTITUICAO` ou `NOVA_TENTATIVA`) e `substituiVideo`. O app só chama esta rota **depois** que o aluno confirma na prévia (RNF15/CA03).
 2. O app envia o arquivo com `PUT` em `urlUpload` (`XMLHttpRequest` + `FormData`, com o tipo `tipoConteudo`).
 3. `POST /api/treinos/exercicios/<item_id>/video/` com `{ "comprovante" }`. Confere o arquivo real e cria a submissão (`201`), substitui o vídeo ainda não avaliado e apaga o antigo (`200`, CA05) ou abre nova tentativa (`201`, RN09/RN06). A resposta traz `modo`.
 4. `GET /api/treinos/exercicios/<item_id>/video/` (aluno dono ou treinador da carteira, CA04). Responde o vídeo atual e `urlVisualizacao`, válida por 10 minutos (se vencer, chame de novo). `?tentativa=N` traz uma submissão anterior.
@@ -208,9 +208,9 @@ Cada submissão tem um único vídeo (`VideoExecucao.tentativa`, único por exer
 
 Formatos `.mp4`/`.mov`, até `VIDEO_MAX_SEGUNDOS` (60) e `VIDEO_MAX_BYTES` (**50 MB por arquivo**, limite adotado pelo projeto; a documentação será ajustada).
 
-- **Tamanho:** conferido no app, no passo 1, pelo próprio bucket durante o envio (testado: 51 MB recusado com `413`) e no passo 3, com o tamanho real do arquivo.
-- **Formato:** extensão e tipo no passo 1; tipo real do arquivo no passo 3; e a estrutura MP4/MOV do arquivo (um `.avi` renomeado é recusado).
-- **Duração:** informada pelo app no passo 1 e **lida do próprio arquivo** no passo 3 (`apps/videos/midia.py`). O servidor busca por Range HTTP só os cabeçalhos das caixas e o `moov/mvhd` (alguns KB), sem baixar nem decodificar o vídeo. A duração salva é a real, arredondada para cima.
+- **Tamanho:** conferido no app, no passo 1, pelo próprio bucket durante o envio (testado: 51 MB recusado com `400`; o app trata `400`/`413`/`415` como arquivo recusado) e no passo 3, com o tamanho real do arquivo. Arquivo vazio é recusado no passo 1 e no passo 3.
+- **Formato:** extensão e tipo no passo 1; tipo real do arquivo no passo 3; e a estrutura MP4/MOV do arquivo (um `.avi` renomeado é recusado). Seletores de mídia do Android podem informar tipo vazio ou `application/octet-stream`, ou um nome sem extensão: o tipo vem da extensão e a extensão vem do tipo. Sem nenhum dos dois, ou com uma extensão errada (ex.: `.avi`), o pedido é recusado. `tipoConteudo` sempre volta como `video/mp4` ou `video/quicktime`, compatível com a política do bucket.
+- **Duração:** informada pelo app no passo 1 (opcional: se o aparelho não conseguir lê-la, o campo pode faltar) e **lida do próprio arquivo** no passo 3 (`apps/videos/midia.py`). O servidor busca por Range HTTP só os cabeçalhos das caixas e o `moov/mvhd` (alguns KB), sem baixar nem decodificar o vídeo. A duração salva é a real, arredondada para cima.
 
 Arquivo recusado no passo 3 é apagado do Storage antes da resposta.
 
