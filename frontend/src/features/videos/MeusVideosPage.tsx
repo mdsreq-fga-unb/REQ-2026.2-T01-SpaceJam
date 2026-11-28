@@ -9,6 +9,7 @@ import {
   caminhoEnvio, caminhoExercicio, caminhoVideo, formatarDataHora, listarMeusVideos, rotuloDoModo, textoDoStatus,
   type MeuVideo,
 } from './videosApi'
+import { BotaoSubstituirVideo } from './BotaoSubstituirVideo'
 import './Videos.css'
 import './MeusVideos.css'
 
@@ -84,7 +85,11 @@ function CartaoDoVideo({ treinoId, exercicio, treinadorNome }: {
           aria-label={`Assistir: ${exercicio.nome}, tentativa ${video.tentativa}`}>
           Assistir
         </Link>
-        {envio?.permitido && envio.modo && (
+        {envio?.permitido && envio.modo === 'SUBSTITUICAO' && (
+          <BotaoSubstituirVideo treinoId={treinoId} itemId={exercicio.id} className="treino-atalho"
+            rotuloAcessivel={`${rotuloDoModo.SUBSTITUICAO}: ${exercicio.nome}`} />
+        )}
+        {envio?.permitido && envio.modo && envio.modo !== 'SUBSTITUICAO' && (
           <Link className="treino-atalho" to={caminhoEnvio(treinoId, exercicio.id)}
             aria-label={`${rotuloDoModo[envio.modo]}: ${exercicio.nome}`}>
             {rotuloDoModo[envio.modo]}
