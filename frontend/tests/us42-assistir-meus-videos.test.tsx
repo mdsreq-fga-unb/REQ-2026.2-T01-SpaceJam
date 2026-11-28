@@ -139,8 +139,9 @@ describe('US42 — Meus vídeos', () => {
 
     const arremesso = within(screen.getByRole('region', { name: 'Treino B' })).getByRole('article', { name: 'Arremesso' })
     expect(within(arremesso).getByText('Aguardando avaliação do treinador')).toBeVisible()
-    expect(within(arremesso).getByRole('link', { name: 'Substituir vídeo: Arremesso' }))
-      .toHaveAttribute('href', '/treinos/15/exercicios/50/video/enviar')
+    // "Substituir vídeo" abre o seletor da galeria no próprio clique (não é um link).
+    expect(within(arremesso).getByRole('button', { name: 'Substituir vídeo: Arremesso' })).toBeVisible()
+    expect(screen.getByTestId('seletor-substituir-50')).toHaveAttribute('type', 'file')
     expect(within(arremesso).getByRole('link', { name: 'Abrir exercício: Arremesso' }))
       .toHaveAttribute('href', '/treinos/15?exercicio=50')
   })
