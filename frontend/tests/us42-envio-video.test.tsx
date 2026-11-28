@@ -5,7 +5,7 @@ import App from '../src/App'
 import { tokenStorage } from '../src/api/client'
 import { enviadosPara, simularApi } from './apoio'
 import {
-  EnvioSimulado, alunoMe, arquivoEnviado, arquivoMp4, arquivoSemAcesso, arquivoSemCabecalho, feedbackLucas, simularEnvioAoStorage, situacao, solicitacaoAceita, treino, video,
+  EnvioSimulado, alunoMe, arquivoEnviado, arquivoMp4, arquivoSemAcesso, arquivoSemCabecalho, bytesMp4, simularCelular, feedbackLucas, simularEnvioAoStorage, situacao, solicitacaoAceita, treino, video,
 } from './us42-apoio'
 
 const UPLOAD_URL = 'POST /api/treinos/exercicios/42/video/upload-url/'
@@ -52,9 +52,46 @@ describe('US42 — cartão "Vídeo da execução" no exercício', () => {
     })
     const cartao = await screen.findByRole('region', { name: 'Vídeo da execução' })
     expect(within(cartao).getByText('Aguardando a avaliação de Lucas')).toBeVisible()
-    expect(within(cartao).getByRole('link', { name: 'Substituir vídeo' })).toBeVisible()
+    expect(within(cartao).getByRole('button', { name: 'Substituir vídeo' })).toBeVisible()
     expect(within(cartao).getByRole('link', { name: 'Ver vídeo enviado' }))
       .toHaveAttribute('href', '/treinos/14/exercicios/42/video')
+  })
+
+  it('"Substituir vídeo" abre o seletor da galeria no clique e leva direto à revisão da substituição', async () => {
+    simularCelular()
+    const { fetch, pessoa } = abrir('/treinos/14?exercicio=42', {
+      'GET /api/treinos/14/': treino({ videoExecucao: video(), envioVideo: situacao.substituicao }),
+      [UPLOAD_URL]: { corpo: { ...solicitacaoAceita.corpo, modo: 'SUBSTITUICAO', substituiVideo: true } },
+      [CONFIRMAR]: { corpo: { ...video({ substituido: true }), modo: 'SUBSTITUICAO' } },
+    })
+    const cartao = await screen.findByRole('region', { name: 'Vídeo da execução' })
+    const abertos = vi.spyOn(HTMLInputElement.prototype, 'click')
+    await pessoa.click(within(cartao).getByRole('button', { name: 'Substituir vídeo' }))
+
+    // Mesmo seletor e mesma configuração de "Escolher da galeria" e "Escolher outro vídeo".
+    const seletor = abertos.mock.contexts.at(-1) as HTMLInputElement
+    expect(seletor).toHaveAttribute('type', 'file')
+    expect(seletor).toHaveAttribute('accept', 'video/mp4,video/quicktime,.mp4,.mov,application/octet-stream')
+    expect(seletor).not.toHaveAttribute('capture')
+
+    await pessoa.upload(seletor, arquivoMp4('nova-execucao.mp4', 35))
+    // Vai direto para a revisão, sem passar por "Como você quer enviar?".
+    expect(await screen.findByRole('heading', { name: 'Revise a substituição' })).toBeVisible()
+    expect(window.location.pathname).toBe('/treinos/14/exercicios/42/video/enviar')
+    expect(screen.queryByRole('region', { name: 'Como você quer enviar?' })).not.toBeInTheDocument()
+    expect(screen.getByText('nova-execucao.mp4')).toBeVisible()
+
+    await pessoa.click(screen.getByRole('button', { name: 'Confirmar substituição' }))
+    expect(await screen.findByText('Vídeo substituído. O anterior foi apagado.')).toBeVisible()
+    expect(enviadosPara(fetch, UPLOAD_URL)[0]).toMatchObject({ nomeArquivo: 'nova-execucao.mp4' })
+  })
+
+  it('abrir a tela de envio direto, sem escolher pelo botão, mostra as opções de origem', async () => {
+    abrir('/treinos/14/exercicios/42/video/enviar', {
+      'GET /api/treinos/14/': treino({ videoExecucao: video(), envioVideo: situacao.substituicao }),
+    })
+    expect(await screen.findByRole('heading', { name: 'Substituir vídeo' })).toBeVisible()
+    expect(screen.getByRole('region', { name: 'Como você quer enviar?' })).toBeVisible()
   })
 
   it('com vídeo avaliado, mostra o feedback e explica por que não dá para trocar', async () => {
@@ -171,14 +208,88 @@ describe('US42 — envio do vídeo', () => {
     expect(pedido).not.toHaveProperty('duracaoSegundos')
   })
 
-  it('quando o aparelho nega a leitura do arquivo, pede para escolher de novo', async () => {
+  const ACEITE_CELULAR = 'video/mp4,video/quicktime,.mp4,.mov,application/octet-stream'
+
+  it.each(['primeiro envio', 'substituição'] as const)(
+    'no celular (%s), só "Gravar agora" e "Escolher da galeria", e a galeria abre o seletor nativo de arquivos',
+    async modo => {
+      simularCelular()
+      const envio = modo === 'primeiro envio' ? situacao.novo : situacao.substituicao
+      abrir('/treinos/14/exercicios/42/video/enviar', {
+        'GET /api/treinos/14/': treino({ videoExecucao: envio.modo === 'NOVO' ? null : video(), envioVideo: envio }),
+      })
+      const origem = await screen.findByRole('region', { name: 'Como você quer enviar?' })
+      expect(within(origem).getAllByRole('button').map(botao => botao.textContent?.trim()))
+        .toEqual(['Gravar agora', 'Escolher da galeria'])
+      expect(origem).not.toHaveTextContent('Procurar nos arquivos')
+      // Galeria: um tipo que não é de mídia faz o Chrome do Android abrir "Arquivos", e não o Google Fotos.
+      const galeria = screen.getByTestId('seletor-arquivo')
+      expect(galeria).toHaveAttribute('accept', ACEITE_CELULAR)
+      expect(galeria).not.toHaveAttribute('capture')
+      // Câmera: continua como estava (já funcionava).
+      expect(document.querySelector('input[capture="environment"]'))
+        .toHaveAttribute('accept', 'video/mp4,video/quicktime,.mp4,.mov')
+      // Só dois seletores na página: nada de seletor paralelo.
+      expect(document.querySelectorAll('input[type="file"]')).toHaveLength(2)
+    },
+  )
+
+  it('no computador, o seletor continua filtrando .mp4 e .mov', async () => {
+    abrir('/treinos/14/exercicios/42/video/enviar', { 'GET /api/treinos/14/': treino() })
+    await screen.findByRole('button', { name: 'Escolher arquivo de vídeo' })
+    expect(screen.getByTestId('seletor-arquivo')).toHaveAttribute('accept', 'video/mp4,video/quicktime,.mp4,.mov')
+  })
+
+  it('no celular, "Escolher outro vídeo" e "Selecionar outro arquivo" usam o mesmo seletor nativo', async () => {
+    simularCelular()
+    const { pessoa } = abrir('/treinos/14/exercicios/42/video/enviar', { 'GET /api/treinos/14/': treino() })
+    await screen.findByRole('button', { name: 'Escolher da galeria' })
+    // As telas recriam o campo de arquivo: espiona o clique de qualquer um e confere qual abriu.
+    const abertos = vi.spyOn(HTMLInputElement.prototype, 'click').mockImplementation(() => {})
+    const ultimoAberto = () => abertos.mock.contexts.at(-1) as HTMLInputElement
+
+    // Pelo seletor nativo, o Android costuma informar tipo genérico: o tipo vem da extensão.
+    await escolherArquivo(pessoa, new File([bytesMp4(26)], 'VID-20261128-WA0001.MP4', { type: 'application/octet-stream' }))
+    expect(await screen.findByRole('heading', { name: 'Confira antes de enviar' })).toBeVisible()
+    await pessoa.click(screen.getByRole('button', { name: 'Escolher outro vídeo' }))
+    expect(ultimoAberto()).toHaveAttribute('data-testid', 'seletor-arquivo')
+    expect(ultimoAberto()).toHaveAttribute('accept', ACEITE_CELULAR)
+
+    await escolherArquivo(pessoa, new File(['x'], 'clipe.webm', { type: 'video/webm' }))
+    expect(await screen.findByText('O formato do arquivo não é aceito.')).toBeVisible()
+    await pessoa.click(screen.getByRole('button', { name: 'Selecionar outro arquivo' }))
+    expect(ultimoAberto()).toHaveAttribute('data-testid', 'seletor-arquivo')
+    expect(ultimoAberto()).toHaveAttribute('accept', ACEITE_CELULAR)
+    // Sem botão paralelo de "Procurar nos arquivos" na tela de erro.
+    expect(screen.queryByRole('button', { name: 'Procurar nos arquivos' })).not.toBeInTheDocument()
+  })
+
+  it('no celular, vídeo com tipo genérico chega ao Storage com o tipo certo', async () => {
+    simularCelular()
+    const { fetch, pessoa } = abrir('/treinos/14/exercicios/42/video/enviar', {
+      'GET /api/treinos/14/': treino(),
+      [UPLOAD_URL]: solicitacaoAceita,
+      [CONFIRMAR]: { corpo: { ...video(), modo: 'NOVO' }, status: 201 },
+    })
+    await screen.findByRole('button', { name: 'Escolher da galeria' })
+    await escolherArquivo(pessoa, new File([bytesMp4(26)], 'VID-20261128-WA0001.MP4', { type: 'application/octet-stream' }))
+    await pessoa.click(await screen.findByRole('button', { name: 'Confirmar envio' }))
+    expect(await screen.findByText('Vídeo enviado. Lucas já pode assistir.')).toBeVisible()
+    // O servidor recebe o tipo inferido, e o PUT ao Storage usa o tipo que ele devolveu.
+    expect(enviadosPara(fetch, UPLOAD_URL)[0]).toMatchObject({ nomeArquivo: 'VID-20261128-WA0001.MP4', tipo: 'video/mp4' })
+    expect(arquivoEnviado().type).toBe('video/mp4')
+  })
+
+  it('quando o aparelho nega a leitura do arquivo (NotReadableError), explica e indica outro caminho', async () => {
     const { fetch, pessoa } = abrir('/treinos/14/exercicios/42/video/enviar', { 'GET /api/treinos/14/': treino() })
     await screen.findByRole('heading', { name: 'Enviar vídeo da execução' })
     await escolherArquivo(pessoa, arquivoSemAcesso())
 
     expect(await screen.findByRole('heading', { name: 'Não foi possível usar este vídeo' })).toBeVisible()
     expect(screen.getByText('Não foi possível acessar o arquivo no aparelho.')).toBeVisible()
-    expect(screen.getByRole('alert')).toHaveTextContent('Escolha o vídeo de novo.')
+    const alerta = screen.getByRole('alert')
+    expect(alerta).toHaveTextContent('Google Fotos')
+    expect(alerta).toHaveTextContent('Gravar agora')
     expect(enviadosPara(fetch, UPLOAD_URL)).toHaveLength(0)
   })
 
