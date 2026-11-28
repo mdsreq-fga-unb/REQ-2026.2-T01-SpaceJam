@@ -16,6 +16,24 @@ export const LIMITE_SEGUNDOS = 60
 export const LIMITE_MB = 50
 export const LIMITE_BYTES = LIMITE_MB * 1024 * 1024
 export const TIPOS_ACEITOS = 'video/mp4,video/quicktime,.mp4,.mov'
+/**
+ * "Escolher da galeria" no celular. Se o `accept` pede só tipos de mídia, o Chrome do Android
+ * abre o seletor de fotos (Google Fotos / Photo Picker), que entrega arquivos que a página não
+ * consegue ler (NotReadableError). Um tipo que não é de mídia faz o Chrome abrir o seletor
+ * nativo de arquivos ("Arquivos" / "Câmera"), que funciona. O formato continua barrado na
+ * verificação (.mp4/.mov) e no servidor.
+ */
+export const ACEITE_GALERIA_CELULAR = 'video/mp4,video/quicktime,.mp4,.mov,application/octet-stream'
+
+/** Celular/tablet (tela de toque): onde aparece "Gravar agora". */
+export function aparelhoComCamera() {
+  return typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches
+}
+
+/** `accept` do seletor da galeria: o mesmo em todo botão que escolhe um vídeo já gravado. */
+export function aceiteDaGaleria() {
+  return aparelhoComCamera() ? ACEITE_GALERIA_CELULAR : TIPOS_ACEITOS
+}
 export const TEXTO_LIMITES = `MP4 ou MOV · até ${LIMITE_SEGUNDOS} segundos · até ${LIMITE_MB} MB`
 
 const TIPO_POR_EXTENSAO: Record<string, string> = { mp4: 'video/mp4', mov: 'video/quicktime' }
@@ -214,14 +232,37 @@ export function lerDuracaoPeloPlayer(arquivo: Blob, limiteMs = LIMITE_PLAYER_MS)
         ? resolve(video.duration)
         : reject(new Error('O player não informou a duração.'))
     ))
-    video.onerror = () => terminar(() => reject(new Error('O player não abriu o vídeo.')))
+    video.onerror = () => terminar(() => reject(new Error(
+      `O player não abriu o vídeo (código ${video.error?.code ?? '?'}${video.error?.message ? `: ${video.error.message}` : ''}).`,
+    )))
     video.src = url
   })
 }
 
-/** O aparelho negou a leitura do arquivo (no Android, quando a permissão do outro app expira). */
-function acessoNegado(erro: unknown) {
-  return !(erro instanceof ArquivoIlegivel)
+/**
+ * Duração pelo cabeçalho, e se o arquivo pôde ser lido.
+ *
+ * `legivel: false` = o aparelho negou a leitura (NotReadableError). Acontece no Android quando
+ * o app de onde o vídeo veio (ex.: Google Fotos) não libera os bytes para o navegador.
+ */
+async function duracaoPeloCabecalho(arquivo: File) {
+  try {
+    return { duracao: await lerDuracao(arquivo), legivel: true }
+  } catch (erro) {
+    return { duracao: null, legivel: erro instanceof ArquivoIlegivel }
+  }
+}
+
+/** Tipos que não dizem nada sobre o arquivo: a extensão decide (mesma regra do servidor). */
+const TIPOS_GENERICOS = new Set(['', 'application/octet-stream', 'binary/octet-stream'])
+
+/**
+ * Tipo do vídeo. Seletores de mídia do Android (ex.: Google Fotos) podem informar tipo vazio
+ * ou genérico; aí ele vem da extensão (.mp4/.mov, maiúscula ou minúscula).
+ */
+export function tipoDoArquivo(arquivo: File, extensao = extensaoDe(arquivo.name)) {
+  const informado = arquivo.type.trim().toLowerCase()
+  return TIPOS_GENERICOS.has(informado) ? TIPO_POR_EXTENSAO[extensao] ?? '' : informado
 }
 
 // --- Verificação completa ---
@@ -236,26 +277,36 @@ function acessoNegado(erro: unknown) {
 export async function verificarVideo(arquivo: File, opcoes: OpcoesVerificacao = {}): Promise<Verificacao> {
   const { lerPeloPlayer = lerDuracaoPeloPlayer } = opcoes
   const extensao = extensaoDe(arquivo.name)
-  // Alguns navegadores não informam o tipo de .mov; aí ele vem da extensão.
-  const tipo = (arquivo.type || TIPO_POR_EXTENSAO[extensao] || '').toLowerCase()
-  const formatoOk = extensao in TIPO_POR_EXTENSAO && TIPOS_PERMITIDOS.has(tipo)
+  const tipo = tipoDoArquivo(arquivo, extensao)
+  // Extensão permitida, ou nome sem extensão com tipo de vídeo (mesma regra do servidor).
+  const formatoOk = TIPOS_PERMITIDOS.has(tipo) && (extensao in TIPO_POR_EXTENSAO || extensao === '')
   const tamanhoOk = arquivo.size >= 1 && arquivo.size <= LIMITE_BYTES
 
   let duracao: number | null = null
   let semAcesso = false
+  if (arquivo.size === 0) {
+    // Ex.: vídeo que está só na nuvem: o aparelho entrega 0 bytes.
+    return {
+      ok: false,
+      regras: [{ regra: 'tamanho', rotulo: `Tamanho até ${LIMITE_MB} MB`, valor: '0 MB (vazio)', ok: false }],
+      motivo: 'O vídeo veio vazio do aparelho.',
+      dica: 'Ele provavelmente está só na nuvem (ex.: Google Fotos). Baixe o vídeo para o celular e escolha-o de novo pela galeria.',
+    }
+  }
   if (formatoOk) {
-    try {
-      duracao = await lerDuracao(arquivo)
-    } catch (erro) {
-      semAcesso = acessoNegado(erro)
-      if (!semAcesso) duracao = await lerPeloPlayer(arquivo).catch(() => null)
+    const cabecalho = await duracaoPeloCabecalho(arquivo)
+    duracao = cabecalho.duracao
+    if (duracao === null) {
+      duracao = await lerPeloPlayer(arquivo).catch(() => null)
+      // Sem acesso só quando nada leu o arquivo: nem o cabeçalho, nem o player.
+      semAcesso = !cabecalho.legivel && duracao === null
     }
   }
   const duracaoDesconhecida = formatoOk && !semAcesso && duracao === null
   const duracaoOk = duracaoDesconhecida || (duracao !== null && duracao <= LIMITE_SEGUNDOS)
 
   const regras: ResultadoRegra[] = [
-    { regra: 'formato', rotulo: 'Formato MP4 ou MOV', valor: extensao ? extensao.toUpperCase() : 'sem extensão', ok: formatoOk },
+    { regra: 'formato', rotulo: 'Formato MP4 ou MOV', valor: extensao ? extensao.toUpperCase() : formatoOk ? (tipo === 'video/quicktime' ? 'MOV' : 'MP4') : 'sem extensão', ok: formatoOk },
     {
       regra: 'duracao', rotulo: `Duração até ${LIMITE_SEGUNDOS} segundos`,
       valor: duracao !== null ? formatarDuracao(duracao)
@@ -277,7 +328,7 @@ export async function verificarVideo(arquivo: File, opcoes: OpcoesVerificacao = 
   }
   if (semAcesso) {
     return { ok: false, regras, motivo: 'Não foi possível acessar o arquivo no aparelho.',
-      dica: 'Escolha o vídeo de novo. Se o problema continuar, salve o vídeo na galeria do celular e envie a partir dela.' }
+      dica: 'O app de onde o vídeo foi escolhido (ex.: Google Fotos) não liberou a leitura. Toque em "Selecionar outro arquivo" e escolha o mesmo vídeo pelas pastas do celular. Se ele estiver só na nuvem, baixe-o antes. Ou use "Gravar agora".' }
   }
   if (!duracaoOk && duracao !== null) {
     return { ok: false, regras, motivo: `O vídeo tem ${formatarDuracao(duracao)}, acima do limite de ${LIMITE_SEGUNDOS} segundos.`,
