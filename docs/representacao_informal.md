@@ -42,7 +42,9 @@ Este documento apresenta, de forma simples e visual, como as funcionalidades do 
 
 ### Cenário 2 · Treinando na quadra e registrando como foi
 
-> *"Na quarta-feira à tarde, o atleta vai à quadra treinar sozinho. Pelo celular, ele abre a lista de exercícios do dia, assiste ao vídeo curto de demonstração para confirmar a postura correta e executa as séries. Ao terminar, marca o treino como 'Concluído' e seleciona dificuldade 4 (pois exigiu bastante fôlego). Tudo fica salvo automaticamente no histórico."*
+> *"Na quarta-feira à tarde, o atleta vai à quadra treinar sozinho. Pelo celular, ele abre a lista de exercícios do dia, assiste ao vídeo curto de demonstração para confirmar a postura correta e executa as séries. Ao terminar, o atleta marca o treino como 'Feito' e seleciona dificuldade 4 (pois exigiu bastante fôlego). Após avaliar a execução, o treinador pode registrar o treino como 'Concluído'."*
+
+O registro de execução pelo atleta e a conclusão pelo treinador estão descritos nos [critérios da US29](criterios_aceitacao.md#ca-us29) e nos [critérios da US15](criterios_aceitacao.md#ca-us15).
 
 ### Cenário 3 · Enviando um vídeo de dúvida e trocando antes da correção
 
@@ -56,7 +58,7 @@ Este documento apresenta, de forma simples e visual, como as funcionalidades do 
 | :--- | :--- | :--- |
 | **Quadro 1: Prescrição do Treino** | O treinador escolhe exercícios da biblioteca e monta a sessão personalizada do atleta. | Treinador |
 | **Quadro 2: Consulta na Quadra** | O atleta abre o celular, vê os exercícios do dia, lê as dicas de erros comuns e assiste ao vídeo-base. | Atleta |
-| **Quadro 3: Execução e Relato** | Após treinar, o atleta marca o exercício como concluído, dá uma nota de dificuldade ($1$ a $5$) e escreve como se sentiu. | Atleta |
+| **Quadro 3: Execução e Relato** | Após treinar, o atleta marca o treino como 'Feito', dá uma nota de dificuldade ($1$ a $5$) e escreve como se sentiu. | Atleta |
 | **Quadro 4: Envio de Vídeo** | O atleta grava sua execução e anexa o vídeo no exercício; se errar o arquivo antes da avaliação, pode substituir. | Atleta |
 | **Quadro 5: Dica e Retorno Técnico** | O treinador assiste ao vídeo, lê o relato do atleta e envia um comentário orientando ajustes (ou pede para refazer). | Treinador |
 | **Quadro 6: Histórico de Evolução** | Treinos concluídos, notas de dificuldade e orientações ficam organizados em linha do tempo. | Treinador e Atleta |

@@ -10,13 +10,13 @@ Os registros distinguem preparação, execução, revisão e validação. Um cri
 
 | Entrega ou histórias | Resultado documentado | O que falta |
 | --- | --- | --- |
-| [Análise documental de 08/11](#caso-historico) | DoR histórico registrado para a análise delimitada. No [DoD da análise](#dod-documental), DoD01/03/04 atendidos nesse recorte; DoD06 não se aplica. | DoD02 e DoD05 não atendidos: revisão por integrante diferente do autor e publicação final conferida. |
+| [Análise documental de 08/11](#caso-historico) | DoR histórico registrado para a análise delimitada. No [DoD da análise](#dod-documental), DoD01/03/04 atendidos nesse recorte. A publicação foi conferida no DoD05. DoD06 fora do escopo. | Falta registrar a revisão independente no DoD02 e confirmar a atribuição da conferência do DoD05. |
 | [Backlog/MVP, PR #68, `56497c3` e `b91dd82`](#aplicacao-backlog-mvp) | DoD03 parcialmente comprovado. DoD01/02/04/05/06 não atendidos. Há feedback externo do monitor, que não cumpre DoD02. | Correções de escopo e vínculos, revisão independente da equipe, publicação e confirmações do cliente. |
 | [US01–US05, US30, US38 e US39](#conferencia-iteracao1) | No PDF de DoR01–DoR05: US01 não pronta; US02/03/30/38 prontas nos critérios avaliados; US04/05/39 com os registros e ressalvas indicados. | DoR06 parcialmente comprovado nas oito: estimativas, disponibilidade e responsáveis atuais a conciliar. Decisão inicial coletiva não comprovada; RN16 bloqueia US01. |
 | [Frontend de US01–US05, PR #77, `29397dd`](#disponibilidade-historias) | DoD01/03/04 com comprovação parcial; DoD02/05 não atendidos; DoD06 depende do objetivo de validação. Os 54 testes locais usam respostas simuladas. | Integração, critérios de aceitação restantes e revisão independente. As histórias não estão concluídas. |
 | [Upload e desempenho](#conciliacao-rnfs) | Divergências de RNF07/RNF11 e aceites identificadas por versão. | Conciliar obrigatoriedade e condições de medição; não há decisão unilateral ou teste de produto neste registro. |
 
-**Equipe:** completar os registros de DoR06 e da decisão de início, corrigir Backlog/MVP, executar revisão por integrante diferente do autor e conciliar RNFs/aceites. Após aprovação e merge do PR #74, executar a [conferência do DoD05 no site](#dod05-publicacao). [Consultar encaminhamentos](#pendencias).
+**Equipe:** completar os registros de DoR06 e da decisão de início, corrigir Backlog/MVP, executar revisão por integrante diferente do autor e conciliar RNFs/aceites. A [conferência do DoD05 no site](#dod05-publicacao) registra a publicação da análise documental e a pendência de atribuição. [Consultar encaminhamentos](#pendencias).
 
 **Cliente:** vincular os retornos de Lucas à versão examinada e confirmar mudanças ainda não cobertas, incluindo consentimento de menores e os compromissos de produto aplicáveis. As atas históricas não aprovam automaticamente os requisitos atuais. [Consultar retornos e limites](#retornos-cliente).
 
@@ -35,7 +35,7 @@ Esse registro de feedback externo não cumpre o DoD02. A revisão exigida deve s
 | DoD02 | Não atendido: o feedback externo do monitor não é revisão independente por integrante da equipe. Após Guilherme realizar os ajustes, outro integrante, diferente do autor, deve revisar a versão e verificar as correções bloqueantes. |
 | DoD03 | Não atendido integralmente: há verificação documental executada e registrada nos achados sobre contagens, requisitos ausentes, capacidade e consentimento. A cobertura das demais verificações de regras, RNFs e vínculos da entrega não está comprovada; o feedback externo não comprova todas elas. |
 | DoD04 | Não atendido: conciliar códigos, responsáveis, escopo, consentimento de menores e a regra de treinador único com as versões dos requisitos. |
-| DoD05 | Não atendido: a versão do Backlog/MVP está disponível no PR #68 para consulta, sem evidência de integração e publicação final. A disponibilização destes registros pelo PR #74 também depende de aprovação, merge, deploy e conferência dos links, conforme o procedimento abaixo. |
+| DoD05 | Não atendido: a versão do Backlog/MVP está disponível no PR #68 para consulta, sem evidência de integração e publicação final. O [registro publicado pelo PR #74](#dod05-publicacao) contém a análise documental. A publicação desse registro cobre um artefato distinto do Backlog/MVP. |
 | DoD06 | Não atendido para apresentar este recorte como validado pelo cliente: os comentários apontam decisões de escopo sem retorno da versão examinada vinculado. As atas anteriores não confirmam automaticamente as mudanças posteriores. |
 
 **Registro necessário após os ajustes de Guilherme:** nome do integrante revisor, data, versão ou commit examinado, apontamentos, correções verificadas e resultado. Não há revisão de equipe concluída atribuída ao monitor.
@@ -71,7 +71,7 @@ O registro de preparação datado de 08/11 informa que antecedeu o levantamento.
 | DoD02 | Não atendido: falta integrante diferente do autor conferir a versão, registrar os apontamentos e verificar as correções bloqueantes. Feedback externo do monitor não substitui essa revisão. |
 | DoD03 | Atendido para a análise: trechos, códigos e vínculos confrontados com as fontes preservadas. A integridade das 16 fontes e do diff foi reconferida em 16/11. Não houve teste do produto. |
 | DoD04 | Atendido no recorte histórico: fontes por versão e códigos da época preservados. A consolidação dos demais documentos continua separada. |
-| DoD05 | Não atendido: o [PR #74](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/74) permite revisão e foi consultado pelo monitor, mas ainda faltam aprovação e merge em `docs`, deploy bem-sucedido, conferência manual dos três links publicados e registro da data e do commit. [Consultar os passos após o merge](#dod05-publicacao). |
+| DoD05 | Publicação e disponibilidade conferidas. O PR #74 foi integrado em `docs`, o deploy foi concluído e os três destinos foram verificados em 27/11. O registro ainda precisa identificar a atribuição da conferência. [Evidência de publicação](#dod05-publicacao). |
 | DoD06 | Não se aplica à análise delimitada: ela não altera compromissos nem apresenta requisitos como validados. Qualquer decisão posterior de escopo exige o retorno pertinente. |
 
 **Resultado:** entrega documental executada, com conclusão pelo DoD pendente de revisão e disponibilidade. A existência deste registro não comprova aprovação da equipe ou aceite do cliente.
@@ -169,6 +169,12 @@ Esse trecho não é a decisão inicial de liberar coletivamente as oito históri
 
 **Relato posterior de Thiago, informado em 16/11:** ele e Guilherme decidiram informalmente iniciar a implementação, sem registro formal contemporâneo dessa decisão. O relato não identifica a data original, o conjunto de histórias liberado nem o tratamento dos bloqueios. Ele foi acrescentado como relato posterior, sem comprovar aprovação coletiva ou completar o DoR06. A regularização do planejamento e qualquer decisão atual de continuidade devem manter a data real, os responsáveis, as estimativas e as condições ainda pendentes.
 
+#### Comprovação de prontidão por história {#comprovacao-dor06}
+
+O PDF de 16/11 reúne os resultados de DoR01 a DoR05 das oito histórias. O registro da reunião indica continuidade no recorte de cadastro e login. Para completar a [issue #115](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/115), cada história precisa de uma fonte para a atribuição, a estimativa de esforço e a disponibilidade na iteração, além da data, da versão e da decisão de iniciar, refinar ou bloquear.
+
+Quando a fonte original estiver disponível, registre a decisão da época com sua referência. Se a decisão só for formalizada depois, use a data da decisão efetiva e indique quais informações foram recuperadas do histórico. Para a US01, o bloqueio de cadastro de menores adotado em 24/11 documenta um encaminhamento posterior. A preparação do fluxo de consentimento continua dependente de decisão própria. [Alteração integrada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/ba3be2019b8060830419407406159bc2e54f5fa1) · [RN16](regras_negocio.md#rn16)
+
 ### Fonte completa da reunião de 16/11 {#fonte-reuniao}
 
 **Registro na seção de reuniões:** [Reunião da equipe de 16/11 — registro de consulta](reunioes.md#reuniao-equipe-2026-11-16). A página identifica a origem, as minutagens e os limites dos trechos usados, com os [excertos literais da transcrição automática](reunioes.md#trechos-transcricao-2026-11-16) como evidência complementar. Não foi localizada uma ata formal para comparar com as falas; o registro foi preparado posteriormente a partir da transcrição automática.
@@ -212,7 +218,7 @@ Não foi localizada uma relação completa de requisitos atuais confirmados por 
 
 ### Disponibilidade e estado das histórias {#disponibilidade-historias}
 
-O [PR #74](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/74) disponibiliza esta contribuição desde 16/11, às 12h59 de Brasília; o [comentário do Heitor](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/74#issuecomment-6926601650), às 16h20, comprova a consulta. Isso comprova disponibilidade para revisão, sem atender ao DoD05. Conforme a orientação posterior do monitor, a entrega documental depende de aprovação e merge em `docs`, deploy bem-sucedido e conferência manual dos links publicados, com data e commit registrados.
+O [PR #74](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/74) disponibilizou este registro para revisão em 16/11 e foi integrado a `docs` em 17/11. A [conferência de publicação](#dod05-publicacao) apresenta o resultado dessa entrega documental. A situação das histórias abaixo tem evidências próprias.
 
 Nenhuma das cinco histórias foi declarada concluída. Em US01/US02 faltam persistência, códigos, unicidade e termos; o consentimento de menores em RN16 precisa ser conciliado com RF4814, atualmente fora do MVP. US03 não comprova revogação no servidor. US04/US05 precisam de destinos, termos e permissões integrados; US05 ainda depende da API por e-mail.
 
@@ -222,22 +228,16 @@ Para o DoD das histórias, DoD01/DoD03/DoD04 têm comprovação parcial; DoD02 e
 
 ### Conferência do DoD05 após o merge {#dod05-publicacao}
 
-**Situação atual: Não atendido.** O procedimento abaixo registra a orientação do monitor para esta entrega documental; não altera o critério oficial. Nenhuma etapa futura foi marcada como executada.
+**Publicação e disponibilidade verificadas.** A conferência abrangeu o registro de aplicação de DoR/DoD e seus anexos. A revisão independente do artefato permanece pendente no DoD02.
 
-| Etapa | Evidência necessária | Estado |
+| Etapa | Resultado | Evidência |
 | --- | --- | --- |
-| Aprovação e merge do PR #74 em `docs` | Aprovação registrada e commit integrado. | Pendente. |
-| Deploy da documentação | Execução bem-sucedida da publicação correspondente à versão integrada, com referência à execução e ao commit. | Pendente. |
-| Conferência manual no site | Abrir a página de aplicação, o PDF e o JSON publicados; conferir carregamento e correspondência com a versão integrada. | Pendente. |
-| Registro da conferência | Data e hora de Brasília, responsável, commit de `docs`, commit publicado quando distinto, execução do deploy e resultado de cada link. Registrar e corrigir falhas antes de concluir. | Pendente. |
+| Integração em `docs` | PR #74 mesclado em 17/11/2026 no commit `9ad209c`. | [PR #74](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/74) |
+| Deploy | Job `deploy` concluído com sucesso em 17/11/2026. | [Execução 44029779749](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/actions/runs/44029779749) |
+| Conferência no site | Em 27/11/2026 às 20h35, no horário de Brasília, abriram a página, o PDF e o JSON. Os anexos coincidiram byte a byte com `docs` em `be5c5f4`. | [Página](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/aplicacao_dor_dod/) · [PDF](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/arquivos/conferencia-dor-iteracao1-2026-11-16.pdf) · [JSON](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/arquivos/verificacao-interface-2026-11-16.json) · [Versão publicada `c7cc80c`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/c7cc80c3ba907ca78e978676c220c6b8332890d5) |
+| Atribuição da conferência | Pendente de confirmação no registro interno. | A data, os destinos e as versões constam acima. |
 
-**Destinos para abrir após o deploy:** os links abaixo são alvos da conferência futura, não evidência de publicação desta contribuição.
-
-- [Página de aplicação do DoR/DoD](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/aplicacao_dor_dod/).
-- [PDF da avaliação da Iteração 1](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/arquivos/conferencia-dor-iteracao1-2026-11-16.pdf).
-- [JSON de evidências da interface](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/arquivos/verificacao-interface-2026-11-16.json).
-
-O build e a conferência locais não substituem a execução do deploy nem a abertura manual desses destinos publicados. A integração do PR #74 não integra automaticamente o Backlog/MVP do PR #68 nem conclui o DoD desses artefatos.
+A conferência se refere à entrega documental do PR #74. A aplicação do DoD ao Backlog/MVP segue em [registro próprio](#aplicacao-backlog-mvp).
 
 ### Pendências para concluir as issues {#pendencias}
 
@@ -248,6 +248,6 @@ O build e a conferência locais não substituem a execução do deploy nem a abe
 | DoD02 e correções do Backlog/MVP | Guilherme: corrigir os achados. Outro integrante, diferente do autor: registrar nome, data, versão/commit, apontamentos, correções verificadas e resultado. O monitor fornece feedback externo e não substitui essa revisão. |
 | Confirmações de requisitos | Lucas e participantes: vincular retornos por versão; confirmar mudanças não abrangidas pelas atas anteriores. |
 | Upload e desempenho | Anderson, Thiago e Guilherme: conciliar RNFs, aceites e recorte, com decisão registrada. |
-| DoD05 da entrega documental | Após aprovação e merge do PR #74 em `docs`: confirmar deploy bem-sucedido, conferir manualmente página, PDF e JSON no site e registrar data, responsável e commit. Até lá, Não atendido. |
+| DoD05 da entrega documental | Merge, deploy e conferência dos destinos registrados. Confirmar a atribuição da conferência no registro interno. [Ver evidências](#dod05-publicacao). |
 
 As issues #59 e #60 continuam abertas enquanto faltarem essas comprovações. As pendências não impedem publicar correções factuais já verificadas, mas impedem declarar o DoR/DoD integralmente cumprido.
