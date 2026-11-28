@@ -5,13 +5,14 @@ import { useAuth } from '../../auth/useAuth'
 import { TituloTreino, TreinoLayout } from '../treinos/TreinoLayout'
 import { navegacaoAluno } from '../treinos/navegacao'
 import {
-  LIMITE_MB, LIMITE_SEGUNDOS, TEXTO_LIMITES, TIPOS_ACEITOS, formatarDuracao, formatarTamanho, verificarVideo,
+  LIMITE_MB, LIMITE_SEGUNDOS, TEXTO_LIMITES, TIPOS_ACEITOS, aceiteDaGaleria, aparelhoComCamera, formatarDuracao, formatarTamanho, verificarVideo,
   type ResultadoRegra,
 } from './verificacaoVideo'
 import {
   caminhoExercicio, cancelado, classificarErro, consultarExercicioComVideo, enviarVideo, formatarDiaMes, idValido, quemAvalia,
   textoDoBloqueio, textoQuemVe, type EtapaEnvio, type ExercicioComVideo, type ModoEnvio,
 } from './videosApi'
+import { arquivoEscolhidoPara, descartarArquivoEscolhido } from './arquivoEscolhido'
 import './Videos.css'
 import './EnviarVideo.css'
 
@@ -61,10 +62,6 @@ const textoDaEtapa: Record<EtapaEnvio, string> = {
   confirmando: 'Confirmando com o servidor…',
 }
 
-function aparelhoComCamera() {
-  return typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches
-}
-
 function criarPrevia(arquivo: File) {
   return typeof URL.createObjectURL === 'function' ? URL.createObjectURL(arquivo) : null
 }
@@ -103,7 +100,10 @@ function FluxoDeEnvio({ treinoId, itemId, dados, modo }: {
   modo: ModoEnvio
 }) {
   const navegar = useNavigate()
-  const [tela, setTela] = useState<Tela>('selecao')
+  // Vídeo já escolhido fora daqui (botão "Substituir vídeo"): começa direto pela verificação.
+  const [arquivoInicial] = useState(() => arquivoEscolhidoPara(itemId))
+  const iniciou = useRef(false)
+  const [tela, setTela] = useState<Tela>(arquivoInicial ? 'verificando' : 'selecao')
   const [pronto, setPronto] = useState<ArquivoPronto | null>(null)
   const [recusa, setRecusa] = useState<Recusa | null>(null)
   const [previaFalhou, setPreviaFalhou] = useState(false)
@@ -135,6 +135,13 @@ function FluxoDeEnvio({ treinoId, itemId, dados, modo }: {
   useEffect(() => { titulo.current?.focus() }, [tela])
 
   useEffect(() => {
+    if (!arquivoInicial || iniciou.current) return
+    iniciou.current = true
+    descartarArquivoEscolhido(itemId)
+    void escolher(arquivoInicial)
+  })
+
+  useEffect(() => {
     if (confirmarCancelamento) botaoContinuar.current?.focus()
   }, [confirmarCancelamento])
 
@@ -156,8 +163,9 @@ function FluxoDeEnvio({ treinoId, itemId, dados, modo }: {
     urlPrevia.current = url
   }
 
-  function abrirSeletor(camera = false) {
-    const seletor = camera ? seletorCamera.current : seletorArquivo.current
+  /** Galeria (padrão): usado por "Escolher da galeria", "Escolher outro vídeo" e "Selecionar outro arquivo". */
+  function abrirSeletor(origem: 'galeria' | 'camera' = 'galeria') {
+    const seletor = origem === 'camera' ? seletorCamera.current : seletorArquivo.current
     if (!seletor) return
     // Limpa ANTES de abrir (permite escolher o mesmo arquivo de novo). Limpar depois da
     // escolha podia revogar, no Android, o acesso ao arquivo antes de ele ser lido.
@@ -261,7 +269,7 @@ function FluxoDeEnvio({ treinoId, itemId, dados, modo }: {
 
   const seletores = (
     <>
-      <input ref={seletorArquivo} className="treino-sr" type="file" accept={TIPOS_ACEITOS} tabIndex={-1}
+      <input ref={seletorArquivo} className="treino-sr" type="file" accept={aceiteDaGaleria()} tabIndex={-1}
         aria-hidden="true" data-testid="seletor-arquivo"
         onChange={evento => { void escolher(evento.target.files?.[0]) }} />
       <input ref={seletorCamera} className="treino-sr" type="file" accept={TIPOS_ACEITOS} capture="environment"
@@ -495,7 +503,7 @@ function FluxoDeEnvio({ treinoId, itemId, dados, modo }: {
         <section className="treino-cartao video-origem" aria-labelledby="video-origem-titulo">
           <h2 id="video-origem-titulo">Como você quer enviar?</h2>
           {comCamera && (
-            <button className="video-opcao" type="button" onClick={() => abrirSeletor(true)}>
+            <button className="video-opcao" type="button" onClick={() => abrirSeletor('camera')}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" />
               </svg>
