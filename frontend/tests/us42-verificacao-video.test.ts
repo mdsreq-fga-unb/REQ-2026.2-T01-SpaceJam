@@ -98,11 +98,49 @@ describe('US42 — duração pelo player quando o cabeçalho falha', () => {
       .toMatchObject({ ok: false, motivo: 'O formato do arquivo não é aceito.' })
   })
 
-  it('quando o aparelho nega a leitura do arquivo, pede para escolher de novo (o envio também falharia)', async () => {
+  it.each([
+    ['tipo genérico (application/octet-stream) com .mp4', new File([bytesMp4(20)], 'VID_0001.mp4', { type: 'application/octet-stream' }), 'video/mp4'],
+    ['tipo vazio com extensão maiúscula', new File([bytesMp4(20)], 'VID_0001.MP4', { type: '' }), 'video/mp4'],
+    ['nome sem extensão com tipo de vídeo', new File([bytesMp4(20)], 'PXL_20261128_123456', { type: 'video/mp4' }), 'video/mp4'],
+    ['.MOV sem tipo', new File([bytesMp4(20)], 'IMG_0001.MOV', { type: '' }), 'video/quicktime'],
+  ])('aceita vídeo do seletor do Android com %s', async (_, arquivo, tipo) => {
+    const resultado = await verificarVideo(arquivo, { lerPeloPlayer: vi.fn() })
+    expect(resultado).toMatchObject({ ok: true, tipo })
+    expect(resultado.regras[0]).toMatchObject({ regra: 'formato', ok: true })
+  })
+
+  it.each([
+    ['sem extensão e sem tipo', new File([bytesMp4(20)], 'video_123', { type: '' })],
+    ['sem extensão e tipo genérico', new File([bytesMp4(20)], 'video_123', { type: 'application/octet-stream' })],
+    ['extensão errada mesmo com tipo de vídeo', new File([bytesMp4(20)], 'clipe.avi', { type: 'video/mp4' })],
+  ])('continua recusando o formato %s', async (_, arquivo) => {
+    expect(await verificarVideo(arquivo, { lerPeloPlayer: vi.fn() }))
+      .toMatchObject({ ok: false, motivo: 'O formato do arquivo não é aceito.' })
+  })
+
+  it('vídeo vazio (0 bytes, só na nuvem) explica o motivo em vez de dizer "acima do limite"', async () => {
     const lerPeloPlayer = vi.fn()
-    const resultado = await verificarVideo(arquivoSemAcesso(), { lerPeloPlayer })
-    expect(resultado).toMatchObject({ ok: false, motivo: 'Não foi possível acessar o arquivo no aparelho.' })
+    const resultado = await verificarVideo(new File([], 'VID_nuvem.mp4', { type: 'video/mp4' }), { lerPeloPlayer })
+    expect(resultado).toMatchObject({
+      ok: false, motivo: 'O vídeo veio vazio do aparelho.', dica: expect.stringContaining('Baixe o vídeo para o celular'),
+    })
+    expect(!resultado.ok && resultado.motivo).not.toContain('acima do limite')
     expect(lerPeloPlayer).not.toHaveBeenCalled()
+  })
+
+  it('se o cabeçalho for negado pelo aparelho, ainda tenta o player antes de desistir', async () => {
+    const resultado = await verificarVideo(arquivoSemAcesso(), { lerPeloPlayer: vi.fn().mockResolvedValue(30) })
+    expect(resultado).toMatchObject({ ok: true, duracaoSegundos: 30 })
+  })
+
+  it('quando nada lê o arquivo (NotReadableError e player), explica e indica outro caminho', async () => {
+    const resultado = await verificarVideo(arquivoSemAcesso(), { lerPeloPlayer: vi.fn().mockRejectedValue(new Error('x')) })
+    expect(resultado).toMatchObject({
+      ok: false,
+      motivo: 'Não foi possível acessar o arquivo no aparelho.',
+      dica: expect.stringContaining('Google Fotos'),
+    })
+    expect(!resultado.ok && resultado.dica).toContain('Gravar agora')
   })
 
   it('o player padrão desiste na hora num navegador sem player de vídeo', async () => {
