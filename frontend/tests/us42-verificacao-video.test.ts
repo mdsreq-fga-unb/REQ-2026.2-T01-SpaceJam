@@ -1,10 +1,11 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { ApiError } from '../src/api/client'
 import {
-  LIMITE_BYTES, formatarDuracao, formatarTamanho, lerDuracao, verificarVideo,
+  AVISO_DURACAO_NAO_VERIFICADA, LIMITE_BYTES, formatarDuracao, formatarTamanho, lerDuracao, lerDuracaoPeloPlayer,
+  verificarVideo,
 } from '../src/features/videos/verificacaoVideo'
 import { FalhaArmazenamento, FalhaConexao, classificarErro } from '../src/features/videos/videosApi'
-import { arquivoMp4, bytesMp4 } from './us42-apoio'
+import { arquivoMp4, arquivoSemAcesso, arquivoSemCabecalho, bytesMp4 } from './us42-apoio'
 
 describe('US42 — duração lida no cabeçalho do vídeo (RNF13)', () => {
   it.each([
@@ -59,9 +60,53 @@ describe('US42 — verificação local antes de qualquer envio (RN09, RNF06, RNF
     expect(!resultado.ok && resultado.regras[0]).toMatchObject({ ok: false, valor: 'AVI' })
   })
 
-  it('recusa um .mp4 ilegível', async () => {
-    const resultado = await verificarVideo(new File(['não é vídeo'], 'falso.mp4', { type: 'video/mp4' }))
-    expect(resultado).toMatchObject({ ok: false, motivo: 'Não foi possível ler este vídeo.' })
+  it('lê a duração de MP4 com caixa extra depois do ftyp (vídeo repassado pelo WhatsApp)', async () => {
+    const arquivo = new File([bytesMp4(26, { caixaExtra: 'beam' })], 'whatsapp.mp4', { type: 'video/mp4' })
+    const resultado = await verificarVideo(arquivo, { lerPeloPlayer: vi.fn() })
+    expect(resultado.ok && resultado.duracaoSegundos).toBeCloseTo(26)
+  })
+})
+
+describe('US42 — duração pelo player quando o cabeçalho falha', () => {
+  it('usa a duração do player se o cabeçalho não puder ser lido', async () => {
+    const lerPeloPlayer = vi.fn().mockResolvedValue(30.5)
+    const resultado = await verificarVideo(arquivoSemCabecalho(), { lerPeloPlayer })
+    expect(resultado).toMatchObject({ ok: true, duracaoSegundos: 30.5 })
+    expect(resultado.ok && resultado.aviso).toBeFalsy()
+    expect(lerPeloPlayer).toHaveBeenCalledOnce()
+  })
+
+  it('bloqueia pela duração do player acima de 60 s', async () => {
+    const resultado = await verificarVideo(arquivoSemCabecalho(), { lerPeloPlayer: vi.fn().mockResolvedValue(75) })
+    expect(resultado).toMatchObject({ ok: false, motivo: expect.stringContaining('acima do limite de 60 segundos') })
+  })
+
+  it('não bloqueia quando nem o cabeçalho nem o player leem a duração: segue com aviso', async () => {
+    const resultado = await verificarVideo(arquivoSemCabecalho(), {
+      lerPeloPlayer: vi.fn().mockRejectedValue(new Error('sem player')),
+    })
+    expect(resultado).toMatchObject({ ok: true, duracaoSegundos: null, aviso: AVISO_DURACAO_NAO_VERIFICADA })
+    expect(resultado.regras[1]).toMatchObject({ regra: 'duracao', ok: true, valor: 'conferida no envio' })
+  })
+
+  it('sem duração, formato e tamanho continuam bloqueando', async () => {
+    const semPlayer = { lerPeloPlayer: vi.fn().mockRejectedValue(new Error('sem player')) }
+    const grande = arquivoSemCabecalho()
+    Object.defineProperty(grande, 'size', { value: LIMITE_BYTES + 1 })
+    expect(await verificarVideo(grande, semPlayer)).toMatchObject({ ok: false, motivo: expect.stringContaining('50 MB') })
+    expect(await verificarVideo(new File(['x'], 'clipe.avi', { type: 'video/x-msvideo' }), semPlayer))
+      .toMatchObject({ ok: false, motivo: 'O formato do arquivo não é aceito.' })
+  })
+
+  it('quando o aparelho nega a leitura do arquivo, pede para escolher de novo (o envio também falharia)', async () => {
+    const lerPeloPlayer = vi.fn()
+    const resultado = await verificarVideo(arquivoSemAcesso(), { lerPeloPlayer })
+    expect(resultado).toMatchObject({ ok: false, motivo: 'Não foi possível acessar o arquivo no aparelho.' })
+    expect(lerPeloPlayer).not.toHaveBeenCalled()
+  })
+
+  it('o player padrão desiste na hora num navegador sem player de vídeo', async () => {
+    await expect(lerDuracaoPeloPlayer(arquivoSemCabecalho())).rejects.toThrow('Sem player de vídeo.')
   })
 
   it('formata duração e tamanho em pt-BR', () => {

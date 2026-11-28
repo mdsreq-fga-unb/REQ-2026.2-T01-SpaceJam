@@ -373,6 +373,16 @@ class VideoExecucaoApiTests(BaseVideo, APITestCase):
 
         self.assertEqual(resposta.status_code, status.HTTP_200_OK)
 
+    def test_duracao_nao_lida_no_aparelho_nao_bloqueia_o_pedido(self, *_):
+        """O app não conseguiu ler a duração: o pedido segue, e a confirmação confere o arquivo real."""
+        sem_duracao = {chave: valor for chave, valor in self.arquivo.items() if chave != "duracaoSegundos"}
+        for corpo in (sem_duracao, {**sem_duracao, "duracaoSegundos": None}):
+            with self.subTest(corpo=corpo):
+                self.client.force_authenticate(user=self.aluno)
+                resposta = self.client.post(self.url_upload, corpo, format="json")
+
+                self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+
     def test_ca05_avisa_que_o_envio_substitui_o_video_atual(self, *_):
         self.criar_video()
 

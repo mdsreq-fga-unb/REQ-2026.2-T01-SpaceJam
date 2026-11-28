@@ -22,7 +22,9 @@ type Tela =
 interface ArquivoPronto {
   arquivo: File
   tipo: string
-  duracaoSegundos: number
+  /** null = não foi possível ler aqui; o servidor confere no envio. */
+  duracaoSegundos: number | null
+  aviso?: string
   /** Endereço local da prévia; nada sai do aparelho antes da confirmação (RNF15). */
   url: string | null
 }
@@ -156,7 +158,11 @@ function FluxoDeEnvio({ treinoId, itemId, dados, modo }: {
 
   function abrirSeletor(camera = false) {
     const seletor = camera ? seletorCamera.current : seletorArquivo.current
-    seletor?.click()
+    if (!seletor) return
+    // Limpa ANTES de abrir (permite escolher o mesmo arquivo de novo). Limpar depois da
+    // escolha podia revogar, no Android, o acesso ao arquivo antes de ele ser lido.
+    seletor.value = ''
+    seletor.click()
   }
 
   async function escolher(arquivo: File | undefined) {
@@ -175,7 +181,7 @@ function FluxoDeEnvio({ treinoId, itemId, dados, modo }: {
     }
     const url = criarPrevia(arquivo)
     trocarPrevia(url)
-    setPronto({ arquivo, tipo: resultado.tipo, duracaoSegundos: resultado.duracaoSegundos, url })
+    setPronto({ arquivo, tipo: resultado.tipo, duracaoSegundos: resultado.duracaoSegundos, aviso: resultado.aviso, url })
     setTela('previa')
   }
 
@@ -257,10 +263,10 @@ function FluxoDeEnvio({ treinoId, itemId, dados, modo }: {
     <>
       <input ref={seletorArquivo} className="treino-sr" type="file" accept={TIPOS_ACEITOS} tabIndex={-1}
         aria-hidden="true" data-testid="seletor-arquivo"
-        onChange={evento => { void escolher(evento.target.files?.[0]); evento.target.value = '' }} />
+        onChange={evento => { void escolher(evento.target.files?.[0]) }} />
       <input ref={seletorCamera} className="treino-sr" type="file" accept={TIPOS_ACEITOS} capture="environment"
         tabIndex={-1} aria-hidden="true"
-        onChange={evento => { void escolher(evento.target.files?.[0]); evento.target.value = '' }} />
+        onChange={evento => { void escolher(evento.target.files?.[0]) }} />
     </>
   )
   const linkVoltar = (principal = false) => (
@@ -304,8 +310,11 @@ function FluxoDeEnvio({ treinoId, itemId, dados, modo }: {
   }
 
   if (tela === 'previa' && pronto) {
-    const { arquivo, duracaoSegundos, url } = pronto
-    const resumo = `${formatarDuracao(duracaoSegundos)} · ${formatarTamanho(arquivo.size)}`
+    const { arquivo, duracaoSegundos, aviso, url } = pronto
+    const resumo = [
+      duracaoSegundos !== null ? formatarDuracao(duracaoSegundos) : 'duração a conferir',
+      formatarTamanho(arquivo.size),
+    ].join(' · ')
     return (
       <section className="treino-tela video-tela">
         {seletores}
@@ -323,6 +332,12 @@ function FluxoDeEnvio({ treinoId, itemId, dados, modo }: {
             )}
           </div>
           <div className="video-previa-lateral">
+            {aviso && (
+              <section className="treino-cartao treino-aviso" role="status">
+                <h2>Duração não verificada</h2>
+                <p>{aviso}</p>
+              </section>
+            )}
             {modo === 'SUBSTITUICAO' && videoAtual ? (
               <section className="treino-cartao">
                 <h2>Revise antes de confirmar</h2>

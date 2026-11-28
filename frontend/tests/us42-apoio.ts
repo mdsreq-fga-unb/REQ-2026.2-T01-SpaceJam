@@ -31,8 +31,14 @@ function mvhd(segundos: number, versao: 0 | 1 = 0) {
   return caixa('mvhd', corpo)
 }
 
-export function bytesMp4(segundos: number, opcoes: { moovNoFim?: boolean; versao?: 0 | 1; fragmentado?: boolean } = {}) {
-  const ftyp = caixa('ftyp', new TextEncoder().encode('isom'))
+export function bytesMp4(
+  segundos: number,
+  opcoes: { moovNoFim?: boolean; versao?: 0 | 1; fragmentado?: boolean; caixaExtra?: string } = {},
+) {
+  // caixaExtra: caixa desconhecida logo após o ftyp, como o "beam" dos vídeos do WhatsApp.
+  const ftyp = opcoes.caixaExtra
+    ? new Uint8Array([...caixa('ftyp', new TextEncoder().encode('isom')), ...caixa(opcoes.caixaExtra, new Uint8Array(16))])
+    : caixa('ftyp', new TextEncoder().encode('isom'))
   const cabecalho = opcoes.fragmentado
     ? caixa('moov', mvhd(0), caixa('mvex', caixa('mehd', (() => {
         const corpo = new Uint8Array(8)
@@ -54,6 +60,20 @@ export function bytesMp4(segundos: number, opcoes: { moovNoFim?: boolean; versao
 export function arquivoMp4(nome: string, segundos: number, tipo = 'video/mp4', tamanho?: number) {
   const arquivo = new File([bytesMp4(segundos)], nome, { type: tipo })
   if (tamanho !== undefined) Object.defineProperty(arquivo, 'size', { value: tamanho })
+  return arquivo
+}
+
+/** Arquivo .mp4 legível, mas sem cabeçalho de vídeo: a duração não sai do cabeçalho. */
+export function arquivoSemCabecalho(nome = 'repassado.mp4') {
+  return new File([new Uint8Array(4096)], nome, { type: 'video/mp4' })
+}
+
+/** Arquivo cuja leitura o aparelho nega (no Android, quando a permissão do outro app expira). */
+export function arquivoSemAcesso(nome = 'whatsapp.mp4') {
+  const arquivo = new File([bytesMp4(30)], nome, { type: 'video/mp4' })
+  Object.defineProperty(arquivo, 'slice', {
+    value: () => ({ arrayBuffer: () => Promise.reject(new DOMException('Leitura negada.', 'NotReadableError')) }),
+  })
   return arquivo
 }
 

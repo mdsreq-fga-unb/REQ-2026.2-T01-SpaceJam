@@ -36,8 +36,10 @@ class SolicitarEnvioSerializer(serializers.Serializer):
     # Alguns navegadores (comum com .mov no iPhone) não informam o tipo; aí ele vem da extensão.
     tipo = serializers.CharField(max_length=50, required=False, allow_blank=True, default="")
     tamanhoBytes = serializers.IntegerField(min_value=1)
-    # O navegador lê a duração com casas decimais (ex.: 59.97).
-    duracaoSegundos = serializers.FloatField(min_value=0.001)
+    # O navegador lê a duração com casas decimais (ex.: 59.97). Pode faltar quando o aparelho
+    # não consegue lê-la (ex.: vídeo repassado por outro app no Android): o envio segue, e a
+    # duração real é conferida na confirmação, no arquivo que chegou ao Storage (RNF13).
+    duracaoSegundos = serializers.FloatField(min_value=0.001, required=False, allow_null=True)
 
     def validate(self, dados):
         extensao = os.path.splitext(dados["nomeArquivo"])[1].lower()
@@ -52,7 +54,8 @@ class SolicitarEnvioSerializer(serializers.Serializer):
             raise serializers.ValidationError(
                 {"tamanhoBytes": f"O vídeo deve ter no máximo {limite_em_mb()} MB."}
             )
-        if dados["duracaoSegundos"] > settings.VIDEO_MAX_SEGUNDOS:
+        duracao = dados.get("duracaoSegundos")
+        if duracao is not None and duracao > settings.VIDEO_MAX_SEGUNDOS:
             raise serializers.ValidationError({"duracaoSegundos": mensagem_duracao()})
 
         return {"extensao": extensao, "tipo": tipo}

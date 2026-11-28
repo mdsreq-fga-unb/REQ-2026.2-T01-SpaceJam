@@ -8,6 +8,8 @@
  * A duração é lida no cabeçalho do arquivo (caixa `moov/mvhd`), como faz
  * `backend/apps/videos/midia.py`, e não pelo player do navegador: assim um .mov do
  * iPhone (HEVC) é medido certo até em navegadores que não conseguem reproduzi-lo.
+ * Se o cabeçalho não puder ser lido, a duração vem do player como alternativa; se nenhum
+ * dos dois conseguir, o envio segue com um aviso e a duração é conferida pelo servidor.
  */
 
 export const LIMITE_SEGUNDOS = 60
@@ -29,9 +31,24 @@ export interface ResultadoRegra {
   ok: boolean
 }
 
+export const AVISO_DURACAO_NAO_VERIFICADA =
+  'Não foi possível verificar a duração aqui; ela será conferida no envio.'
+
 export type Verificacao =
-  | { ok: true; tipo: string; duracaoSegundos: number; regras: ResultadoRegra[] }
+  | {
+      ok: true
+      tipo: string
+      /** null = nem o cabeçalho nem o player leram a duração; o servidor confere no envio. */
+      duracaoSegundos: number | null
+      aviso?: string
+      regras: ResultadoRegra[]
+    }
   | { ok: false; motivo: string; dica: string; regras: ResultadoRegra[] }
+
+export interface OpcoesVerificacao {
+  /** Alternativa para ler a duração quando o cabeçalho falha (o padrão usa um <video>). */
+  lerPeloPlayer?: (arquivo: File) => Promise<number>
+}
 
 // --- Formatação ---
 
@@ -159,13 +176,65 @@ export async function lerDuracao(arquivo: Blob): Promise<number> {
   throw new ArquivoIlegivel()
 }
 
+// --- Duração pelo player (alternativa) ---
+
+const LIMITE_PLAYER_MS = 8000
+
+/**
+ * Duração pelos metadados que o próprio navegador lê (`<video>` + `loadedmetadata`).
+ * Usada só quando o cabeçalho falha. Rejeita se o navegador não tiver player de vídeo,
+ * não achar a duração ou demorar mais de 8 s.
+ */
+export function lerDuracaoPeloPlayer(arquivo: Blob, limiteMs = LIMITE_PLAYER_MS): Promise<number> {
+  return new Promise((resolve, reject) => {
+    if (typeof document === 'undefined' || typeof URL.createObjectURL !== 'function') {
+      reject(new Error('Sem player de vídeo.'))
+      return
+    }
+    const video = document.createElement('video')
+    // canPlayType('video/mp4') vazio = navegador sem player de vídeo (ex.: ambiente de teste).
+    if (typeof video.canPlayType !== 'function' || video.canPlayType('video/mp4') === '') {
+      reject(new Error('Sem player de vídeo.'))
+      return
+    }
+    const url = URL.createObjectURL(arquivo)
+    const terminar = (fim: () => void) => {
+      clearTimeout(limite)
+      video.onloadedmetadata = null
+      video.onerror = null
+      video.removeAttribute('src')
+      URL.revokeObjectURL(url)
+      fim()
+    }
+    const limite = setTimeout(() => terminar(() => reject(new Error('O player demorou demais.'))), limiteMs)
+    video.preload = 'metadata'
+    video.muted = true
+    video.onloadedmetadata = () => terminar(() => (
+      Number.isFinite(video.duration) && video.duration > 0
+        ? resolve(video.duration)
+        : reject(new Error('O player não informou a duração.'))
+    ))
+    video.onerror = () => terminar(() => reject(new Error('O player não abriu o vídeo.')))
+    video.src = url
+  })
+}
+
+/** O aparelho negou a leitura do arquivo (no Android, quando a permissão do outro app expira). */
+function acessoNegado(erro: unknown) {
+  return !(erro instanceof ArquivoIlegivel)
+}
+
 // --- Verificação completa ---
 
 /**
  * Confere formato, duração e tamanho e diz qual regra falhou (H9: o aluno vê o motivo
  * e o valor encontrado, não só "o vídeo não atende aos limites").
+ *
+ * Duração: cabeçalho → player → se nenhum ler, segue com aviso (o servidor confere no envio).
+ * Só bloqueia sem duração quando o aparelho nem deixa ler o arquivo: aí o envio também falharia.
  */
-export async function verificarVideo(arquivo: File): Promise<Verificacao> {
+export async function verificarVideo(arquivo: File, opcoes: OpcoesVerificacao = {}): Promise<Verificacao> {
+  const { lerPeloPlayer = lerDuracaoPeloPlayer } = opcoes
   const extensao = extensaoDe(arquivo.name)
   // Alguns navegadores não informam o tipo de .mov; aí ele vem da extensão.
   const tipo = (arquivo.type || TIPO_POR_EXTENSAO[extensao] || '').toLowerCase()
@@ -173,36 +242,44 @@ export async function verificarVideo(arquivo: File): Promise<Verificacao> {
   const tamanhoOk = arquivo.size >= 1 && arquivo.size <= LIMITE_BYTES
 
   let duracao: number | null = null
+  let semAcesso = false
   if (formatoOk) {
     try {
       duracao = await lerDuracao(arquivo)
-    } catch {
-      duracao = null
+    } catch (erro) {
+      semAcesso = acessoNegado(erro)
+      if (!semAcesso) duracao = await lerPeloPlayer(arquivo).catch(() => null)
     }
   }
-  const duracaoOk = duracao !== null && duracao <= LIMITE_SEGUNDOS
+  const duracaoDesconhecida = formatoOk && !semAcesso && duracao === null
+  const duracaoOk = duracaoDesconhecida || (duracao !== null && duracao <= LIMITE_SEGUNDOS)
 
   const regras: ResultadoRegra[] = [
     { regra: 'formato', rotulo: 'Formato MP4 ou MOV', valor: extensao ? extensao.toUpperCase() : 'sem extensão', ok: formatoOk },
     {
       regra: 'duracao', rotulo: `Duração até ${LIMITE_SEGUNDOS} segundos`,
-      valor: duracao === null ? (formatoOk ? 'não identificada' : '—') : formatarDuracao(duracao), ok: duracaoOk,
+      valor: duracao !== null ? formatarDuracao(duracao)
+        : duracaoDesconhecida ? 'conferida no envio'
+        : formatoOk ? 'não identificada' : '—',
+      ok: duracaoOk,
     },
     { regra: 'tamanho', rotulo: `Tamanho até ${LIMITE_MB} MB`, valor: formatarTamanho(arquivo.size), ok: tamanhoOk },
   ]
 
-  if (formatoOk && tamanhoOk && duracaoOk && duracao !== null) {
-    return { ok: true, tipo, duracaoSegundos: duracao, regras }
+  if (formatoOk && tamanhoOk && duracaoOk) {
+    return duracaoDesconhecida
+      ? { ok: true, tipo, duracaoSegundos: null, aviso: AVISO_DURACAO_NAO_VERIFICADA, regras }
+      : { ok: true, tipo, duracaoSegundos: duracao, regras }
   }
   if (!formatoOk) {
     return { ok: false, regras, motivo: 'O formato do arquivo não é aceito.',
       dica: 'Use um vídeo .mp4 ou .mov, como os gravados pela câmera do celular.' }
   }
-  if (duracao === null) {
-    return { ok: false, regras, motivo: 'Não foi possível ler este vídeo.',
-      dica: 'O arquivo pode estar corrompido ou ter sido renomeado. Envie um .mp4 ou .mov gravado pelo celular ou câmera.' }
+  if (semAcesso) {
+    return { ok: false, regras, motivo: 'Não foi possível acessar o arquivo no aparelho.',
+      dica: 'Escolha o vídeo de novo. Se o problema continuar, salve o vídeo na galeria do celular e envie a partir dela.' }
   }
-  if (!duracaoOk) {
+  if (!duracaoOk && duracao !== null) {
     return { ok: false, regras, motivo: `O vídeo tem ${formatarDuracao(duracao)}, acima do limite de ${LIMITE_SEGUNDOS} segundos.`,
       dica: 'Corte o vídeo no editor do celular, mantendo só a execução, ou grave de novo.' }
   }

@@ -241,7 +241,8 @@ export type EtapaEnvio = 'preparando' | 'enviando' | 'confirmando'
 
 export interface OpcoesEnvio {
   tipo: string
-  duracaoSegundos: number
+  /** null = o aparelho não conseguiu ler; o servidor confere no arquivo enviado (RNF13). */
+  duracaoSegundos: number | null
   onEtapa: (etapa: EtapaEnvio) => void
   onProgresso: (fracao: number) => void
   signal?: AbortSignal
@@ -253,7 +254,10 @@ export async function enviarVideo(itemId: number, arquivo: File, opcoes: OpcoesE
   onEtapa('preparando')
   const solicitacao = await api<RespostaSolicitacao>(`/treinos/exercicios/${itemId}/video/upload-url/`, {
     method: 'POST',
-    body: JSON.stringify({ nomeArquivo: arquivo.name, tipo, tamanhoBytes: arquivo.size, duracaoSegundos }),
+    body: JSON.stringify({
+      nomeArquivo: arquivo.name, tipo, tamanhoBytes: arquivo.size,
+      ...(duracaoSegundos !== null && { duracaoSegundos }),
+    }),
     signal,
   })
 

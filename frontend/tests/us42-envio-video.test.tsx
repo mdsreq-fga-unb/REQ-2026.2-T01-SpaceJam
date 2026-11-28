@@ -5,7 +5,7 @@ import App from '../src/App'
 import { tokenStorage } from '../src/api/client'
 import { enviadosPara, simularApi } from './apoio'
 import {
-  EnvioSimulado, alunoMe, arquivoEnviado, arquivoMp4, feedbackLucas, simularEnvioAoStorage, situacao, solicitacaoAceita, treino, video,
+  EnvioSimulado, alunoMe, arquivoEnviado, arquivoMp4, arquivoSemAcesso, arquivoSemCabecalho, feedbackLucas, simularEnvioAoStorage, situacao, solicitacaoAceita, treino, video,
 } from './us42-apoio'
 
 const UPLOAD_URL = 'POST /api/treinos/exercicios/42/video/upload-url/'
@@ -138,6 +138,48 @@ describe('US42 — envio do vídeo', () => {
     expect(envio.metodo).toBe('PUT')
     expect(envio.url).toBe(solicitacaoAceita.corpo.urlUpload)
     expect(arquivoEnviado().type).toBe('video/mp4')
+  })
+
+  it('mantém o arquivo no seletor depois de escolhido (no Android, limpar revogava o acesso)', async () => {
+    const { pessoa } = abrir('/treinos/14/exercicios/42/video/enviar', { 'GET /api/treinos/14/': treino() })
+    await screen.findByRole('heading', { name: 'Enviar vídeo da execução' })
+    const seletor = screen.getByTestId('seletor-arquivo') as HTMLInputElement
+    await pessoa.upload(seletor, arquivoMp4('execucao.mp4', 42))
+    await screen.findByRole('heading', { name: 'Confira antes de enviar' })
+    expect(seletor.files?.[0]?.name).toBe('execucao.mp4')
+  })
+
+  it('sem conseguir ler a duração, segue com aviso e deixa o servidor conferir no envio', async () => {
+    const { fetch, pessoa } = abrir('/treinos/14/exercicios/42/video/enviar', {
+      'GET /api/treinos/14/': treino(),
+      [UPLOAD_URL]: solicitacaoAceita,
+      [CONFIRMAR]: { corpo: { ...video(), modo: 'NOVO' }, status: 201 },
+    })
+    await screen.findByRole('heading', { name: 'Enviar vídeo da execução' })
+    // Cabeçalho ilegível e, no jsdom, sem player: nenhum dos dois lê a duração.
+    await escolherArquivo(pessoa, arquivoSemCabecalho('repassado.mp4'))
+
+    expect(await screen.findByRole('heading', { name: 'Confira antes de enviar' })).toBeVisible()
+    expect(screen.getByText(/repassado\.mp4 · duração a conferir/)).toBeVisible()
+    const aviso = screen.getByText('Não foi possível verificar a duração aqui; ela será conferida no envio.')
+    expect(aviso.closest('[role="status"]')).toHaveTextContent('Duração não verificada')
+
+    await pessoa.click(screen.getByRole('button', { name: 'Confirmar envio' }))
+    expect(await screen.findByText('Vídeo enviado. Lucas já pode assistir.')).toBeVisible()
+    const [pedido] = enviadosPara(fetch, UPLOAD_URL)
+    expect(pedido).toMatchObject({ nomeArquivo: 'repassado.mp4', tipo: 'video/mp4' })
+    expect(pedido).not.toHaveProperty('duracaoSegundos')
+  })
+
+  it('quando o aparelho nega a leitura do arquivo, pede para escolher de novo', async () => {
+    const { fetch, pessoa } = abrir('/treinos/14/exercicios/42/video/enviar', { 'GET /api/treinos/14/': treino() })
+    await screen.findByRole('heading', { name: 'Enviar vídeo da execução' })
+    await escolherArquivo(pessoa, arquivoSemAcesso())
+
+    expect(await screen.findByRole('heading', { name: 'Não foi possível usar este vídeo' })).toBeVisible()
+    expect(screen.getByText('Não foi possível acessar o arquivo no aparelho.')).toBeVisible()
+    expect(screen.getByRole('alert')).toHaveTextContent('Escolha o vídeo de novo.')
+    expect(enviadosPara(fetch, UPLOAD_URL)).toHaveLength(0)
   })
 
   it('na substituição, compara o vídeo atual com o novo antes de confirmar (CA05)', async () => {
