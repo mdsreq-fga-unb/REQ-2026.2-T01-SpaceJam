@@ -373,6 +373,37 @@ class VideoExecucaoApiTests(BaseVideo, APITestCase):
 
         self.assertEqual(resposta.status_code, status.HTTP_200_OK)
 
+    def test_seletor_mobile_com_tipo_generico_ou_nome_sem_extensao(self, upload, *_):
+        """Google Fotos / Photo Picker: tipo vazio ou genérico, nome sem extensão ou em maiúsculas."""
+        casos = [
+            ({"nomeArquivo": "VID_0001.mp4", "tipo": "application/octet-stream"}, "video/mp4", ".mp4"),
+            ({"nomeArquivo": "VID_0001.MP4", "tipo": ""}, "video/mp4", ".mp4"),
+            ({"nomeArquivo": "PXL_20261128_123456", "tipo": "video/mp4"}, "video/mp4", ".mp4"),
+            ({"nomeArquivo": "video_123", "tipo": "video/quicktime"}, "video/quicktime", ".mov"),
+        ]
+        for campos, tipo, extensao in casos:
+            with self.subTest(**campos):
+                resposta = self.solicitar(**campos)
+
+                self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+                # O bucket recebe o tipo inferido, compatível com a política dele.
+                self.assertEqual(resposta.data["tipoConteudo"], tipo)
+                self.assertTrue(upload.call_args.args[0].endswith(extensao))
+
+    def test_sem_extensao_e_sem_tipo_de_video_continua_recusado(self, upload, *_):
+        for campos in (
+            {"nomeArquivo": "video_123", "tipo": ""},
+            {"nomeArquivo": "video_123", "tipo": "application/octet-stream"},
+            {"nomeArquivo": "clipe.webm", "tipo": "application/octet-stream"},
+            {"nomeArquivo": "clipe.avi", "tipo": "video/mp4"},
+        ):
+            with self.subTest(**campos):
+                resposta = self.solicitar(**campos)
+
+                self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertEqual(resposta.data["code"], "ARQUIVO_INVALIDO")
+        upload.assert_not_called()
+
     def test_duracao_nao_lida_no_aparelho_nao_bloqueia_o_pedido(self, *_):
         """O app não conseguiu ler a duração: o pedido segue, e a confirmação confere o arquivo real."""
         sem_duracao = {chave: valor for chave, valor in self.arquivo.items() if chave != "duracaoSegundos"}
