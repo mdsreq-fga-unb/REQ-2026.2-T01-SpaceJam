@@ -10,6 +10,7 @@ import {
   formatarDataHora, idValido, quemAvalia, rotuloDoModo, textoDoBloqueio, textoDoStatus,
   type ExercicioComVideo, type VideoParaAssistir,
 } from './videosApi'
+import { BotaoSubstituirVideo } from './BotaoSubstituirVideo'
 import './Videos.css'
 import './AssistirVideo.css'
 
@@ -209,7 +210,10 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
       </div>
 
       <div className="treino-acoes">
-        {aluno && ehAtual && envio?.permitido && envio.modo && envio.modo !== 'NOVO' && (
+        {aluno && ehAtual && envio?.permitido && envio.modo === 'SUBSTITUICAO' && (
+          <BotaoSubstituirVideo treinoId={treinoId} itemId={itemId} className="treino-botao treino-botao--principal" />
+        )}
+        {aluno && ehAtual && envio?.permitido && envio.modo === 'NOVA_TENTATIVA' && (
           <Link className="treino-botao treino-botao--principal" to={caminhoEnvio(treinoId, itemId)}>
             {rotuloDoModo[envio.modo]}
           </Link>
