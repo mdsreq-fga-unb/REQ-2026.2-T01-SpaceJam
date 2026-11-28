@@ -68,13 +68,28 @@ export function arquivoSemCabecalho(nome = 'repassado.mp4') {
   return new File([new Uint8Array(4096)], nome, { type: 'video/mp4' })
 }
 
-/** Arquivo cuja leitura o aparelho nega (no Android, quando a permissão do outro app expira). */
-export function arquivoSemAcesso(nome = 'whatsapp.mp4') {
-  const arquivo = new File([bytesMp4(30)], nome, { type: 'video/mp4' })
-  Object.defineProperty(arquivo, 'slice', {
-    value: () => ({ arrayBuffer: () => Promise.reject(new DOMException('Leitura negada.', 'NotReadableError')) }),
-  })
+const negada = () => Promise.reject(new DOMException(
+  'The requested file could not be read, typically due to permission problems that have occurred after a reference to a file was acquired.',
+  'NotReadableError',
+))
+
+/**
+ * Arquivo que o aparelho não deixa ler: o mesmo NotReadableError visto no Android com um
+ * vídeo escolhido pelo Google Fotos (o Chrome tem a referência, mas não os bytes).
+ */
+export function arquivoSemAcesso(nome = 'VID-20261128-WA0001.mp4') {
+  const arquivo = new File([bytesMp4(26, { caixaExtra: 'beam' })], nome, { type: 'video/mp4' })
+  Object.defineProperty(arquivo, 'slice', { value: () => ({ arrayBuffer: negada }) })
+  Object.defineProperty(arquivo, 'arrayBuffer', { value: negada })
   return arquivo
+}
+
+/** Simula um aparelho com tela de toque (celular), onde aparece "Gravar agora". */
+export function simularCelular() {
+  vi.stubGlobal('matchMedia', (consulta: string) => ({
+    matches: consulta === '(pointer: coarse)', media: consulta,
+    addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {},
+  }))
 }
 
 // --- Envio direto ao Storage (XMLHttpRequest) ---
