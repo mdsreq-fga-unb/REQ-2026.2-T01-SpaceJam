@@ -9,6 +9,9 @@ from .storage import EXTENSOES_PERMITIDAS
 
 TIPO_POR_EXTENSAO = {".mp4": VideoExecucao.Formato.MP4, ".mov": VideoExecucao.Formato.MOV}
 TIPOS_PERMITIDOS = set(TIPO_POR_EXTENSAO.values())
+EXTENSAO_POR_TIPO = {tipo: extensao for extensao, tipo in TIPO_POR_EXTENSAO.items()}
+# Tipos que não dizem nada sobre o arquivo: a extensão decide.
+TIPOS_GENERICOS = {"", "application/octet-stream", "binary/octet-stream"}
 
 MENSAGEM_FORMATO = "Envie um vídeo nos formatos .mp4 ou .mov."
 
@@ -43,10 +46,16 @@ class SolicitarEnvioSerializer(serializers.Serializer):
 
     def validate(self, dados):
         extensao = os.path.splitext(dados["nomeArquivo"])[1].lower()
+        tipo = dados["tipo"].strip().lower()
+        # Seletores de mídia do Android (ex.: Google Fotos) podem informar tipo vazio ou
+        # genérico, ou um nome sem extensão. Um completa o outro; sem nenhum dos dois, recusa.
+        if tipo in TIPOS_GENERICOS:
+            tipo = TIPO_POR_EXTENSAO.get(extensao, "")
         if extensao not in EXTENSOES_PERMITIDAS:
-            raise serializers.ValidationError({"nomeArquivo": MENSAGEM_FORMATO})
-
-        tipo = dados["tipo"].strip().lower() or TIPO_POR_EXTENSAO[extensao]
+            # Só um nome SEM extensão é completado pelo tipo; uma extensão errada (.avi) é recusa.
+            if extensao or tipo not in TIPOS_PERMITIDOS:
+                raise serializers.ValidationError({"nomeArquivo": MENSAGEM_FORMATO})
+            extensao = EXTENSAO_POR_TIPO[tipo]
         if tipo not in TIPOS_PERMITIDOS:
             raise serializers.ValidationError({"tipo": MENSAGEM_FORMATO})
 
