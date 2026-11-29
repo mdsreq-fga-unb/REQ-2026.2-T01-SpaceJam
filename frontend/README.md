@@ -69,6 +69,15 @@ O aluno envia, substitui ou reenvia o vídeo da execução de um exercício do t
 - **Assistir.** O vídeo toca pelo link de 10 minutos. Se o link vencer com a tela aberta, um novo é pedido automaticamente e o vídeo retoma do mesmo ponto.
 - **Volta ao exercício.** As telas de vídeo voltam com `?exercicio=<id>` e um aviso de confirmação no `state`. O endereço é limpo em seguida, então recarregar a página não repete o aviso.
 
+## Feedback do treinador (US45/US46) e notificações (US48)
+
+- **Fluxo do treinador:** Treino → Consultar exercício → Assistir ao vídeo do aluno (`/treinos/:treinoId/exercicios/:itemId/video`) → **Registrar feedback** ou **Editar feedback** → `/treinos/:treinoId/exercicios/:itemId/feedback` (`FeedbackTreinadorPage`).
+- **Avaliar execução / Editar feedback:** texto obrigatório (`CampoFeedback`, mesmas regras do feedback do aluno) e avaliação opcional do exercício (Concluído ou Corrigir/Refazer). Envia `POST` ou `PATCH` em `/api/treinos/exercicios/:itemId/video/feedback/`. Cancelar volta ao vídeo sem enviar nada. Não há exclusão (RF3606 é Posterior).
+- **Feedback publicado:** "Voltar ao treino" é a ação principal, porque o próximo passo comum é avaliar o exercício seguinte; "Editar feedback" é secundária. "Concluir este treino?" e "Treino concluído" continuam em `EstadoTreino`.
+- **Notificações do aluno:** `NotificacoesProvider` (em `App.tsx`) é a fonte única da contagem: busca `GET /api/notificacoes/contagem/` ao entrar, ao trocar de tela, a cada 60 s com a aba visível e ao voltar à aba, e para após um 401. O sino (`SinoNotificacoes`, em `TreinoLayout` e `LayoutAluno`) só carrega a lista ao ser aberto; abrir um aviso marca como lido e leva ao vídeo com o feedback. O detalhe do treino destaca o aviso não lido daquele treino ("Ver feedback").
+- **Componentes compartilhados:** `PlayerVideo` (vídeo com renovação do link de 10 min) e `CampoFeedback`.
+- **Testes:** `tests/us45-us46-feedback-treinador.test.tsx` e `tests/notificacoes.test.tsx`.
+
 ## Pendências para o incremento
 
 - Validar com o responsável pela plataforma os pontos destacados nos documentos legais (DoD06) e publicar com zero pendências, mantendo `VERSAO_DOCUMENTOS_LEGAIS` igual a `TERMOS_VERSAO_ATUAL`. Configurar uma URL não comprova conteúdo, disponibilidade ou validação do documento.

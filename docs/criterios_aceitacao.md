@@ -260,6 +260,7 @@ Os critérios também podem ser consultados dentro das fichas do catálogo. Esta
 <div id="ca-us45-02" class="sj-criterion"><p><strong>CA02 (Texto Obrigatório):</strong> Dado que o treinador está registrando o feedback, Quando tenta salvar com o texto vazio ou só com espaços, Então o sistema bloqueia o envio (<a href="../requisitos_nao_funcionais/#rnf14">RNF14</a>).</p></div>
 <div id="ca-us45-03" class="sj-criterion"><p><strong>CA03 (Vídeo Imutável):</strong> Dado que o treinador registrou o feedback, Quando o aluno abre o vídeo avaliado, Então as opções de substituir e excluir o vídeo ficam indisponíveis (<a href="../regras_negocio/#rn10">RN10</a>).</p></div>
 <div id="ca-us45-04" class="sj-criterion"><p><strong>CA04 (Exclusividade do Treinador):</strong> Dado que o aluno está autenticado, Quando tenta registrar um feedback de treinador pela API, Então o sistema retorna erro de autorização (Erro 403) (<a href="../regras_negocio/#rn11">RN11</a>, <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a>).</p></div>
+<div id="ca-us45-05" class="sj-criterion"><p><strong>CA05 (Avaliação do Exercício):</strong> Dado que o treinador publica ou edita o feedback, Quando escolhe "Concluído" ou "Corrigir/Refazer", Então o status do exercício é atualizado; "Corrigir/Refazer" libera uma nova tentativa de vídeo e, sem escolha, o status não muda (<a href="../regras_negocio/#rn06">RN06</a>, <a href="../regras_negocio/#rn09">RN09</a>).</p></div>
 
 ## US46 — Editar feedback {#ca-us46}
 <div id="ca-us46-01" class="sj-criterion"><p><strong>CA01 (Edição Exclusiva do Treinador):</strong> Dado que existe um feedback registrado, Quando o treinador altera o texto e salva, Então o sistema atualiza o feedback; se o aluno tentar editá-lo, o sistema retorna erro de autorização (Erro 403) (<a href="../regras_negocio/#rn11">RN11</a>).</p></div>
@@ -268,12 +269,13 @@ Os critérios também podem ser consultados dentro das fichas do catálogo. Esta
 <div id="ca-us46-04" class="sj-criterion"><p><strong>CA04 (Cancelamento):</strong> Dado que o treinador alterou o texto do feedback, Quando cancela a edição, Então o feedback anterior é mantido.</p></div>
 
 ## US47 — Excluir feedback {#ca-us47}
+<p><em>O RF3606 segue como Posterior (Won't Have) e ficou fora da entrega da US45/US46: excluir o feedback destravaria um vídeo já avaliado (<a href="../regras_negocio/#rn10">RN10</a>).</em></p>
 <div id="ca-us47-01" class="sj-criterion"><p><strong>CA01 (Exclusão pelo Treinador):</strong> Dado que existe um feedback registrado, Quando o treinador confirma a exclusão, Então a anotação é removida; se o aluno tentar excluí-la, o sistema retorna erro de autorização (Erro 403) (<a href="../regras_negocio/#rn11">RN11</a>).</p></div>
 
 
 ## US48 — Notificar aluno sobre feedback {#ca-us48}
-<div id="ca-us48-01" class="sj-criterion"><p><strong>CA01 (Gatilho de Alerta):</strong> Dado que o treinador publica um feedback, Quando a ação é salva, Então o sistema envia imediatamente um alerta visual ao aluno (<a href="../requisitos/#rf3604">RF3604</a>).</p></div>
-<div id="ca-us48-02" class="sj-criterion"><p><strong>CA02 (Feedback Editado):</strong> Dado que o treinador edita um feedback já publicado, Quando a edição é salva, Então o aluno recebe um novo alerta informando a alteração (<a href="../requisitos/#rf3605">RF3605</a>).</p></div>
+<div id="ca-us48-01" class="sj-criterion"><p><strong>CA01 (Gatilho de Alerta):</strong> Dado que o treinador publica um feedback, Quando a ação é salva, Então o aluno recebe um alerta visual em até 60 s com o app aberto ou ao retornar ao app (<a href="../requisitos/#rf3604">RF3604</a>).</p></div>
+<div id="ca-us48-02" class="sj-criterion"><p><strong>CA02 (Feedback Editado):</strong> Dado que o treinador edita um feedback já publicado, Quando a edição é salva, Então o aluno recebe, em até 60 s com o app aberto ou ao retornar ao app, um novo alerta informando a alteração (<a href="../requisitos/#rf3605">RF3605</a>).</p></div>
 <div id="ca-us48-03" class="sj-criterion"><p><strong>CA03 (Destinatário Único):</strong> Dado que o treinador publicou um feedback para um aluno, Quando o alerta é gerado, Então só o aluno dono do vídeo o recebe (<a href="../regras_negocio/#rn03">RN03</a>, <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a>).</p></div>
 <div id="ca-us48-04" class="sj-criterion"><p><strong>CA04 (Acesso pelo Alerta):</strong> Dado que o aluno recebeu o alerta, Quando clica nele, Então o sistema abre o feedback no exercício correspondente.</p></div>
 
