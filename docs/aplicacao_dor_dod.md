@@ -15,6 +15,7 @@ Os registros distinguem preparação, execução, revisão e validação. Um cri
 | [US01–US05, US30, US38 e US39](#conferencia-iteracao1) | No PDF de DoR01–DoR05: US01 não pronta; US02/03/30/38 prontas nos critérios avaliados; US04/05/39 com os registros e ressalvas indicados. | DoR06 parcialmente comprovado nas oito: estimativas, disponibilidade e responsáveis atuais a conciliar. Decisão inicial coletiva não comprovada; RN16 bloqueia US01. |
 | [Frontend de US01–US05, PR #77, `29397dd`](#disponibilidade-historias) | DoD01/03/04 com comprovação parcial; DoD02/05 não atendidos; DoD06 depende do objetivo de validação. Os 54 testes locais usam respostas simuladas. | Integração, critérios de aceitação restantes e revisão independente. As histórias não estão concluídas. |
 | [Upload e desempenho](#conciliacao-rnfs) | Divergências de RNF07/RNF11 e aceites identificadas por versão. | Conciliar obrigatoriedade e condições de medição; não há decisão unilateral ou teste de produto neste registro. |
+| [Iteração 4 e conferência de 29/11](#evidencias-iteracao4) | Atribuição das histórias, integração do PR #145 e retestes de correções registrados. | Evidência de esforço e decisão de início, revisão do artefato documental e validação de ambiente e do cliente. |
 
 **Equipe:** completar os registros de DoR06 e da decisão de início, corrigir Backlog/MVP, executar revisão por integrante diferente do autor e conciliar RNFs/aceites. A [conferência do DoD05 no site](#dod05-publicacao) registra a publicação da análise documental e a pendência de atribuição. [Consultar encaminhamentos](#pendencias).
 
@@ -239,7 +240,46 @@ Para o DoD das histórias, DoD01/DoD03/DoD04 têm comprovação parcial; DoD02 e
 
 A conferência se refere à entrega documental do PR #74. A aplicação do DoD ao Backlog/MVP segue em [registro próprio](#aplicacao-backlog-mvp).
 
-### Pendências para concluir as issues {#pendencias}
+## Evidências da Iteração 4 e conferência de 29/11/2026 {#evidencias-iteracao4}
+
+### #115 · Prontidão para construção {#dor-iteracao4-115}
+
+O registro de conformidade da dupla, compartilhado em 28/11, relaciona escopo, códigos, critérios, regras e dependências para DoR01 a DoR05. A conferência de 29/11 vinculou esse registro às fichas de aceite e à atribuição exibida no acompanhamento da equipe. [Issue #115](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/115) · [Planilha de acompanhamento, USs da Iteração 4](https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRt8Ud_3TcOtCYKyHtc/edit#gid=0&range=O10:S14)
+
+| História | Recorte documentado no DoR01–DoR05 |
+| --- | --- |
+| [US12 · RF1212](criterios_aceitacao.md#ca-us12) | Consulta da nota por exercício prescrito. Depende do registro da nota e do item de treino. |
+| [US13 · RF1213](criterios_aceitacao.md#ca-us13) | Registro de nota de 1 a 5 por exercício prescrito, com bloqueio após conclusão do treino. |
+| [US14 · RF1214](criterios_aceitacao.md#ca-us14) | Edição de nota existente, com o mesmo bloqueio após conclusão. |
+| [US51 · RF3610](criterios_aceitacao.md#ca-us51) | Consulta do feedback do aluno e indicação de edição. Depende dos registros de criação e edição do feedback. |
+| [US64 · RF4813](criterios_aceitacao.md#ca-us64) | Exclusão pelo titular aluno com autenticação, confirmação e protocolo. O aceite de remoção de mídias depende da integração com o fluxo de vídeo. |
+
+**DoR06 parcialmente comprovado nas cinco histórias.** A planilha atribui US12, US13, US14, US51 e US64 a Guilherme e Luiz e registra o estado “Concluída”, na fase “Validação”. Ela documenta a atribuição e a situação em 29/11. Ainda faltam a estimativa de esforço e a disponibilidade compatível por história. O CT de 1,60 informado para a US51 é critério técnico. A decisão de início também precisa de fonte datada e vinculada à versão. Uma confirmação posterior deve usar sua data efetiva. [Acordo de DoR](dor_dod.md)
+
+### #116 · Conclusão de um artefato e evidência complementar de código {#dod-iteracao4-116}
+
+**Artefato principal.** A análise documental do PR #74 tem [registro de publicação no Pages](#dod05-publicacao), com versão, execução do deploy e conferência dos anexos. Em 29/11, o GitHub ainda não listava uma submissão de revisão no PR. Para comprovar o DoD02, falta vincular uma revisão de integrante diferente do autor, com versão, data, resultado e tratamento dos apontamentos. Se houver registro em outro canal, é possível vincular essa evidência com os mesmos dados. [Issue #116](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/116) · [PR #74](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/74)
+
+**Evidência complementar.** O PR #145 integrou as cinco histórias à `develop` em 29/11/2026 às 13h02, horário de Brasília, no merge `09f22dd`. Na versão verificada antes do merge, `3658778`, passaram 355 testes de frontend, com 13 ignorados, e 345 de backend com PostgreSQL, com um ignorado. Lint, build, checagem e aplicação das migrações também passaram. [PR #145](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/145) · [Commit integrado](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/09f22dddf4318c7f42d27ed4013e3eb91c9bcc4c)
+
+| Aceite de ambiente | Resultado registrado | Verificação restante |
+| --- | --- | --- |
+| [US51 CA04](criterios_aceitacao.md#ca-us51-04) | 50 consultas simultâneas à API em rede local, com 100 respostas HTTP válidas e máximo de 2,42 s. | Medir o carregamento da tela completa no ambiente de entrega, com Fast 4G e as condições da RNF10. |
+| [US64 CA03](criterios_aceitacao.md#ca-us64-03) | A exclusão removeu o registro do vídeo do PostgreSQL e o arquivo do armazenamento simulado. | Após integrar a US42, repetir com conta fictícia e vídeo no Supabase. Confirmar a remoção e a perda de acesso. |
+
+O merge comprova a integração do código à `develop`. Os dois aceites permanecem pendentes no DoD do produto. Os compromissos de RNFs e o recorte de MVP seguem [em conciliação](#conciliacao-rnfs).
+
+### #126 · Verificação de correções e validação com o cliente {#verificacao-validacao-126}
+
+| Achado | Correção ou encaminhamento | Verificação e situação |
+| --- | --- | --- |
+| A [US37 CA03](criterios_aceitacao.md#ca-us37-03) exige preservar erros e orientações nos treinos já prescritos. | A prescrição criada na US24 guarda os dados do exercício no momento da inclusão, conforme a [RN23](regras_negocio.md#rn23). | Em 27/11, na `develop` em `6f2c875`, a API com PostgreSQL manteve os dois pares originais nas consultas de aluno e treinador. A nova prescrição, criada depois de editar um par e remover outro, trouxe somente o par atualizado. O teste equivalente da US37 ainda estava ignorado. [PR #106](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/106) · [PR #136](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/136) · [Versão testada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/6f2c875cf5fc5cb7530cccb95032deec4728459b) |
+| Na revisão da [US19 CA03](criterios_aceitacao.md#ca-us19-03), confirmar uma remoção já persistia a exclusão antes de salvar. | A remoção passa a valer ao salvar. Cancelar descarta a alteração. | O PR #142 testou remoção seguida de cancelamento, persistência ao salvar e preservação do feedback do aluno. A suíte de treinos registrou 140 testes aprovados com PostgreSQL. [PR #142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/142) |
+| O cenário narrativo atribuía ao atleta o estado “Concluído”. A RN06 descreve estados por exercício e a RN07 descreve estados por treino. | O cenário passa a distinguir a dificuldade por exercício, o treino marcado como “Feito” pelo aluno e a conclusão pelo treinador. | A [representação atualizada](representacao_informal.md#2-historias-do-dia-a-dia) aponta para os critérios de US13, US29 e US15. Falta conciliar os estados nos demais artefatos. [PR #132](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/132) · [PR #145](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/145) |
+
+A devolutiva de 22/11 aprova o visual do primeiro protótipo apresentado. Em 29/11, o documento RAD consultado continha o roteiro de avaliação, com campos de resposta e acompanhamento ainda vazios. Para registrar a validação funcional da reunião de 29/11, falta vincular a ata, a gravação autorizada ou a devolutiva, identificando participantes, versão, fluxos avaliados, decisões e ajustes. [Roteiro RAD da equipe](https://docs.google.com/document/d/1pVuvSq5PfPDG7rpzu4ueUvvtmoXinEzKwGMjECMtsxI/edit) · [Primeiro protótipo](https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=133-873) · [Issue #126](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/126)
+
+## Pendências para concluir as issues {#pendencias}
 
 | Pendência | Encaminhamento |
 | --- | --- |
@@ -251,3 +291,5 @@ A conferência se refere à entrega documental do PR #74. A aplicação do DoD a
 | DoD05 da entrega documental | Merge, deploy e conferência dos destinos registrados. Confirmar a atribuição da conferência no registro interno. [Ver evidências](#dod05-publicacao). |
 
 As issues #59 e #60 continuam abertas enquanto faltarem essas comprovações. As pendências não impedem publicar correções factuais já verificadas, mas impedem declarar o DoR/DoD integralmente cumprido.
+
+**Revisão das issues #115, #116 e #126.** A devolutiva do monitor sobre se o material atende ao pedido e o fechamento das issues permanecem pendentes. A equipe precisa apresentar as fontes de esforço e capacidade do DoR06 e a revisão independente do DoD02. O retorno de Lucas e as verificações de ambiente completam os pontos de validação descritos acima. [#115](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/115) · [#116](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/116) · [#126](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/126)

@@ -42,9 +42,9 @@ Este documento apresenta, de forma simples e visual, como as funcionalidades do 
 
 ### Cenário 2 · Treinando na quadra e registrando como foi
 
-> *"Na quarta-feira à tarde, o atleta vai à quadra treinar sozinho. Pelo celular, ele abre a lista de exercícios do dia, assiste ao vídeo curto de demonstração para confirmar a postura correta e executa as séries. Ao terminar, o atleta marca o treino como 'Feito' e seleciona dificuldade 4 (pois exigiu bastante fôlego). Após avaliar a execução, o treinador pode registrar o treino como 'Concluído'."*
+> *"Na quarta-feira à tarde, o atleta vai à quadra treinar sozinho. Pelo celular, ele abre a lista de exercícios do dia, assiste ao vídeo curto de demonstração para confirmar a postura correta e executa as séries. Ao terminar um exercício, registra dificuldade 4, pois as séries exigiram bastante fôlego. Quando termina o treino, marca-o como 'Feito'. Após avaliar a execução, o treinador pode registrar o treino como 'Concluído'."*
 
-O registro de execução pelo atleta e a conclusão pelo treinador estão descritos nos [critérios da US29](criterios_aceitacao.md#ca-us29) e nos [critérios da US15](criterios_aceitacao.md#ca-us15).
+O registro da dificuldade, a execução pelo atleta e a conclusão pelo treinador estão descritos nos critérios da [US13](criterios_aceitacao.md#ca-us13), [US29](criterios_aceitacao.md#ca-us29) e [US15](criterios_aceitacao.md#ca-us15). [Registro da verificação](aplicacao_dor_dod.md#verificacao-validacao-126)
 
 ### Cenário 3 · Enviando um vídeo de dúvida e trocando antes da correção
 
