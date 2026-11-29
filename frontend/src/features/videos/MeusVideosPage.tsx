@@ -65,6 +65,9 @@ function CartaoDoVideo({ treinoId, exercicio, treinadorNome }: {
 }) {
   const { atual: video, anteriores } = exercicio
   const envio = video.envio
+  // US43 CA01 — Vídeo já avaliado: "Substituir vídeo" continua visível, mas inativo (RN10).
+  const substituicaoTravada = envio?.motivo === 'VIDEO_AVALIADO'
+  const motivoId = `meu-video-motivo-${video.id}`
   return (
     <article className="treino-cartao meus-videos-cartao" aria-labelledby={`meu-video-${video.id}`}>
       <div className="meus-videos-cabecalho">
@@ -80,6 +83,11 @@ function CartaoDoVideo({ treinoId, exercicio, treinadorNome }: {
           <p>{video.feedbackTreinador.texto}</p>
         </blockquote>
       )}
+      {substituicaoTravada && (
+        <p id={motivoId} className="meus-videos-motivo">
+          Já avaliado: este vídeo não pode mais ser substituído.
+        </p>
+      )}
       <div className="meus-videos-acoes">
         <Link className="treino-atalho" to={caminhoVideo(treinoId, exercicio.id)}
           aria-label={`Assistir: ${exercicio.nome}, tentativa ${video.tentativa}`}>
@@ -88,6 +96,10 @@ function CartaoDoVideo({ treinoId, exercicio, treinadorNome }: {
         {envio?.permitido && envio.modo === 'SUBSTITUICAO' && (
           <BotaoSubstituirVideo treinoId={treinoId} itemId={exercicio.id} className="treino-atalho"
             rotuloAcessivel={`${rotuloDoModo.SUBSTITUICAO}: ${exercicio.nome}`} />
+        )}
+        {substituicaoTravada && (
+          <BotaoSubstituirVideo treinoId={treinoId} itemId={exercicio.id} className="treino-atalho"
+            rotuloAcessivel={`${rotuloDoModo.SUBSTITUICAO}: ${exercicio.nome}`} motivoId={motivoId} />
         )}
         {envio?.permitido && envio.modo && envio.modo !== 'SUBSTITUICAO' && (
           <Link className="treino-atalho" to={caminhoEnvio(treinoId, exercicio.id)}
