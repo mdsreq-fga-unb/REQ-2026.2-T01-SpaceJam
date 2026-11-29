@@ -7,18 +7,34 @@ import { navegacaoAluno, navegacaoTreinador } from '../treinos/navegacao'
 import { formatarDuracao, formatarTamanho } from './verificacaoVideo'
 import {
   caminhoEnvio, caminhoExercicio, caminhoMeusVideos, caminhoVideo, consultarExercicioComVideo, consultarVideo,
-  formatarDataHora, idValido, quemAvalia, rotuloDoModo, textoDoBloqueio, textoDoStatus,
-  type ExercicioComVideo, type VideoParaAssistir,
+  consultarVideoDoAluno, formatarDataHora, formatarDiaMes, idValido, quemAvalia, rotuloDoModo, textoDoBloqueio,
+  textoDoStatus,
+  type ExercicioComVideo, type FeedbackDoAluno, type VideoParaAssistir,
 } from './videosApi'
 import { BotaoSubstituirVideo } from './BotaoSubstituirVideo'
 import './Videos.css'
 import './AssistirVideo.css'
 
+/** US56 — Só o treinador recebe: nome do aluno e o relato dele sobre o exercício. */
+interface DadosAluno {
+  nome: string
+  feedback: FeedbackDoAluno | null
+}
+
 type Consulta =
   | { estado: 'carregando' }
   | { estado: 'sem-video' }
   | { estado: 'erro'; mensagem: string; tentarNovamente?: () => void }
-  | { estado: 'pronto'; contexto: ExercicioComVideo; video: VideoParaAssistir }
+  | { estado: 'pronto'; contexto: ExercicioComVideo; video: VideoParaAssistir; dadosAluno: DadosAluno | null }
+
+/** O aluno usa a rota do próprio vídeo; o treinador, a rota exclusiva dele (US56, CA04). */
+async function buscarVideo(
+  aluno: boolean, itemId: number, tentativa?: number, signal?: AbortSignal,
+): Promise<{ video: VideoParaAssistir; dadosAluno: DadosAluno | null }> {
+  if (aluno) return { video: await consultarVideo(itemId, tentativa, signal), dadosAluno: null }
+  const resposta = await consultarVideoDoAluno(itemId, tentativa, signal)
+  return { video: resposta.video, dadosAluno: { nome: resposta.alunoNome, feedback: resposta.feedbackAluno } }
+}
 
 /** Erros em que tentar de novo não adianta. */
 function erroDefinitivo(erro: unknown) {
@@ -51,9 +67,9 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
     const { signal } = controle
     Promise.all([
       consultarExercicioComVideo(treinoId, itemId, signal),
-      consultarVideo(itemId, tentativa, signal),
-    ]).then(([contexto, video]) => {
-      if (!signal.aborted) setConsulta({ estado: 'pronto', contexto, video })
+      buscarVideo(aluno, itemId, tentativa, signal),
+    ]).then(([contexto, { video, dadosAluno }]) => {
+      if (!signal.aborted) setConsulta({ estado: 'pronto', contexto, video, dadosAluno })
     }).catch((erro: unknown) => {
       if (signal.aborted) return
       if (erro instanceof ApiError && erro.codigo === 'VIDEO_NAO_ENCONTRADO') {
@@ -73,7 +89,7 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
           })
     })
     return () => controle.abort()
-  }, [treinoId, itemId, tentativa, recarga])
+  }, [treinoId, itemId, tentativa, recarga, aluno])
 
   useEffect(() => {
     if (consulta.estado !== 'carregando') titulo.current?.focus()
@@ -87,7 +103,7 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
     }
     linkRenovado.current = true
     retomarEm.current = player.current?.currentTime ?? 0
-    void consultarVideo(itemId, tentativa).then(video => {
+    void buscarVideo(aluno, itemId, tentativa).then(({ video }) => {
       setConsulta(atual => atual.estado === 'pronto' ? { ...atual, video } : atual)
     }).catch(() => {
       setConsulta({
@@ -122,7 +138,7 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
     )
   }
 
-  const { contexto, video } = consulta
+  const { contexto, video, dadosAluno } = consulta
   const { exercicio, treino } = contexto
   const treinador = quemAvalia(treino.treinadorNome)
   const atual = exercicio.videoExecucao
@@ -136,8 +152,14 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
 
   return (
     <section className="treino-tela video-tela">
-      <TituloTreino titulo={exercicio.nome} tituloRef={titulo}
-        detalhe={`${treino.nome} · Tentativa ${video.tentativa}${ehAtual ? '' : ' (anterior)'} · enviado em ${enviadoEm}`} />
+      {dadosAluno?.nome ? (
+        <TituloTreino titulo={`Execução de ${dadosAluno.nome}`} tituloRef={titulo}
+          detalhe={`${exercicio.nome} · ${treino.nome} · ${formatarDiaMes(video.substituidoEm ?? video.enviadoEm)}`
+            + (totalTentativas > 1 ? ` · Tentativa ${video.tentativa}${ehAtual ? '' : ' (anterior)'}` : '')} />
+      ) : (
+        <TituloTreino titulo={exercicio.nome} tituloRef={titulo}
+          detalhe={`${treino.nome} · Tentativa ${video.tentativa}${ehAtual ? '' : ' (anterior)'} · enviado em ${enviadoEm}`} />
+      )}
       <div className="treino-colunas video-assistir">
         <div className="video-assistir-player">
           <video ref={player} key={video.urlVisualizacao} className="video-player" src={video.urlVisualizacao}
@@ -160,26 +182,48 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
         </div>
 
         <div className="video-assistir-lateral">
-          <section className="treino-cartao" aria-labelledby="video-avaliacao">
-            <h2 id="video-avaliacao">Avaliação</h2>
-            <span className="video-status" data-status={video.status}>{textoDoStatus(video.status, treino.treinadorNome)}</span>
-            {video.feedbackTreinador ? (
-              <>
-                <p className="treino-feedback-texto video-feedback">{video.feedbackTreinador.texto}</p>
-                <p className="video-feedback-data">
-                  {video.feedbackTreinador.editadoEm ? 'Editado em ' : 'Registrado em '}
-                  {formatarDataHora(video.feedbackTreinador.editadoEm ?? video.feedbackTreinador.criadoEm)}
+          {dadosAluno && (
+            <>
+              <section className="treino-cartao" aria-labelledby="video-dificuldade">
+                <h2 id="video-dificuldade">Dificuldade registrada</h2>
+                {/* O nível de esforço entra na US do registro de feedback do aluno; até lá não há dado. */}
+                <p>O aluno não registrou a dificuldade deste exercício.</p>
+              </section>
+
+              <section className="treino-cartao" aria-labelledby="video-feedback-aluno">
+                <h2 id="video-feedback-aluno" className="treino-feedback-titulo">
+                  Feedback do aluno
+                  {dadosAluno.feedback?.editado && <> · <span>editado</span></>}
+                </h2>
+                {dadosAluno.feedback
+                  ? <p className="treino-feedback-texto">{dadosAluno.feedback.texto}</p>
+                  : <p>O aluno ainda não registrou feedback deste exercício.</p>}
+              </section>
+            </>
+          )}
+
+          {(aluno || video.feedbackTreinador) && (
+            <section className="treino-cartao" aria-labelledby="video-avaliacao">
+              <h2 id="video-avaliacao">Avaliação</h2>
+              <span className="video-status" data-status={video.status}>{textoDoStatus(video.status, treino.treinadorNome)}</span>
+              {video.feedbackTreinador ? (
+                <>
+                  <p className="treino-feedback-texto video-feedback">{video.feedbackTreinador.texto}</p>
+                  <p className="video-feedback-data">
+                    {video.feedbackTreinador.editadoEm ? 'Editado em ' : 'Registrado em '}
+                    {formatarDataHora(video.feedbackTreinador.editadoEm ?? video.feedbackTreinador.criadoEm)}
+                  </p>
+                </>
+              ) : (
+                <p>
+                  {!aluno
+                    ? 'Este vídeo ainda não tem feedback do treinador.'
+                    : `Quando ${treinador} avaliar, o feedback aparece aqui.${ehAtual && envio?.modo === 'SUBSTITUICAO'
+                      ? ' Até lá, você ainda pode substituir o vídeo.' : ''}`}
                 </p>
-              </>
-            ) : (
-              <p>
-                {!aluno
-                  ? 'Este vídeo ainda não tem feedback do treinador.'
-                  : `Quando ${treinador} avaliar, o feedback aparece aqui.${ehAtual && envio?.modo === 'SUBSTITUICAO'
-                    ? ' Até lá, você ainda pode substituir o vídeo.' : ''}`}
-              </p>
-            )}
-          </section>
+              )}
+            </section>
+          )}
 
           {bloqueio && (
             <section className="treino-cartao treino-aviso" role="note">

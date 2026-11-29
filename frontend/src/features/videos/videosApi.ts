@@ -167,6 +167,34 @@ export function consultarVideo(itemId: number, tentativa?: number, signal?: Abor
   return api<VideoParaAssistir>(`/treinos/exercicios/${itemId}/video/${filtro}`, { signal })
 }
 
+/** US56 — Relato do aluno sobre o exercício, como a rota do treinador devolve. */
+export interface FeedbackDoAluno {
+  id: number
+  texto: string
+  editado: boolean
+  criadoEm: string
+  editadoEm: string | null
+}
+
+/** US56 — Resposta da rota exclusiva do treinador: contexto + vídeo + feedback do aluno. */
+export interface VideoDoAluno {
+  alunoId: number
+  alunoNome: string
+  exercicioId: number
+  exercicioNome: string
+  treinoId: number
+  treinoNome: string
+  enviadoEm: string
+  video: VideoParaAssistir
+  feedbackAluno: FeedbackDoAluno | null
+}
+
+/** US56 — Só o treinador da carteira (CA01); aluno recebe 403 (CA04). Sem `tentativa`, traz o atual. */
+export function consultarVideoDoAluno(itemId: number, tentativa?: number, signal?: AbortSignal) {
+  const filtro = tentativa ? `?tentativa=${tentativa}` : ''
+  return api<VideoDoAluno>(`/treinos/exercicios/${itemId}/video-aluno/${filtro}`, { signal })
+}
+
 export function listarMeusVideos(signal?: AbortSignal) {
   return api<MeuVideo[]>('/treinos/meus-videos/', { signal })
 }
