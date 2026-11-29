@@ -40,7 +40,7 @@ export function CartaoVideoExecucao({
 
       {video ? (
         <div className="video-cartao-dados">
-          <span className="video-status" data-status={video.status}>{textoDoStatus(video.status, treinadorNome)}</span>
+          <span className="video-status" data-status={video.status}>{textoDoStatus(video.status, treinadorNome, !aluno)}</span>
           <p>
             {video.tentativa > 1 && <>Tentativa {video.tentativa} · </>}
             {formatarDuracao(video.duracaoSegundos)} · enviado em {formatarDiaMes(video.substituidoEm ?? video.enviadoEm)}
@@ -49,6 +49,7 @@ export function CartaoVideoExecucao({
           {video.feedbackTreinador && (
             <blockquote className="video-cartao-feedback">
               <p className="treino-feedback-texto">{video.feedbackTreinador.texto}</p>
+              {video.feedbackTreinador.editadoEm && <footer>Feedback editado</footer>}
             </blockquote>
           )}
         </div>

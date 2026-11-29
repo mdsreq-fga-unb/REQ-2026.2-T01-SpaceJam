@@ -1,6 +1,7 @@
 import type { ReactNode, Ref } from 'react'
 import { Link, useInRouterContext } from 'react-router'
 import type { Usuario } from '../../types/usuario'
+import { SinoNotificacoes } from '../notificacoes/SinoNotificacoes'
 import '@fontsource/barlow/latin-400.css'
 import '@fontsource/barlow/latin-500.css'
 import '@fontsource/barlow/latin-700.css'
@@ -36,6 +37,8 @@ export function TreinoLayout({ usuario, links, secaoAtiva = 'Treinos', children 
           </picture>
           <span>SPACE JAM</span>
         </div>
+        {/* US48 — só aparece para o aluno, dentro do provedor de notificações. */}
+        {!treinador && dentroDoRoteador && <SinoNotificacoes />}
       </header>
       <nav className="treino-navegacao" aria-label={treinador ? 'Seções do treinador' : 'Seções do aluno'}>
         {secoes.map(secao => {

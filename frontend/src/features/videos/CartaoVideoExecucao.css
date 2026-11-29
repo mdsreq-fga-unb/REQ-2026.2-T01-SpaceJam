@@ -73,3 +73,9 @@
     align-self: stretch;
   }
 }
+
+.video-cartao-feedback footer {
+  margin-top: 4px;
+  color: var(--treino-secundario);
+  font-size: 13px;
+}
