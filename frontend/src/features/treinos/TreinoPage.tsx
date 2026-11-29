@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { useLocation, useNavigate, useParams } from 'react-router'
 import { api, ApiError } from '../../api/client'
 import { useAuth } from '../../auth/useAuth'
+import type { SituacaoEnvio, VideoExecucao } from '../videos/videosApi'
 import { DetalheTreino, type ConsultaTreino } from './DetalheTreino'
 import type { StatusTreino } from './EstadoTreino'
 import type { AlteracaoFeedback, FeedbackAluno } from './FeedbackExercicio'
 import type { AlteracaoDificuldade } from '../registros-treino/DificuldadeDoAluno'
 import type { NotaDificuldade } from '../registros-treino/RegistroCartoes'
 import type { UsuarioTreino } from './TreinoLayout'
+import { navegacaoAluno, navegacaoTreinador as navegacaoTreino } from './navegacao'
 
 type StatusApi = 'EM_ANDAMENTO' | 'FEITO' | 'CORRIGIR_REFAZER' | 'CONCLUIDO'
 
@@ -31,12 +33,29 @@ interface DetalheApi {
     videoTitulo?: string
     videoDescricao?: string
     feedback?: FeedbackAluno | null
+    videoExecucao?: VideoExecucao | null
+    envioVideo?: SituacaoEnvio
     dificuldade?: { nota: NotaDificuldade } | null
   }[]
 }
 
-const navegacaoTreino = { Conta: '/', Alunos: '/treinador/alunos', Biblioteca: '/exercicios', Treinos: '/treinador/planejamentos' }
-const navegacaoAluno = { Conta: '/', Treinos: '/treinos', Histórico: '/historico' }
+/** US42: as telas de vídeo voltam para cá com `?exercicio=<id>` e um aviso no `state`. */
+function useRetornoDoVideo() {
+  const local = useLocation()
+  const navegar = useNavigate()
+  const [retorno] = useState(() => ({
+    exercicio: Number(new URLSearchParams(local.search).get('exercicio')) || undefined,
+    aviso: (local.state as { avisoVideo?: string } | null)?.avisoVideo,
+  }))
+
+  useEffect(() => {
+    // Limpa o endereço: recarregar a página não reabre o aviso (mesmo padrão da US37).
+    if (local.search || local.state) navegar(local.pathname, { replace: true, state: null })
+  }, [local.pathname, local.search, local.state, navegar])
+
+  return retorno
+}
+
 const dataCurta = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeZone: 'UTC' })
 
 function dadosDoTreino(detalhe: DetalheApi): ConsultaTreino {
@@ -54,6 +73,7 @@ function TelaTreino({ usuario, id }: { usuario: UsuarioTreino; id: number }) {
   const [tentativa, setTentativa] = useState(0)
   const requisicao = useRef<AbortController>(null)
   const navegar = useNavigate()
+  const retornoDoVideo = useRetornoDoVideo()
   const rota = '/treinos/' + id + '/'
 
   useEffect(() => {
@@ -161,6 +181,7 @@ function TelaTreino({ usuario, id }: { usuario: UsuarioTreino; id: number }) {
         : undefined}
     onSalvarFeedback={aluno ? salvarFeedback : undefined}
     onSalvarDificuldade={aluno ? salvarDificuldade : undefined}
+    treinoId={id} exercicioInicial={retornoDoVideo.exercicio} avisoVideo={retornoDoVideo.aviso}
   />
 }
 
