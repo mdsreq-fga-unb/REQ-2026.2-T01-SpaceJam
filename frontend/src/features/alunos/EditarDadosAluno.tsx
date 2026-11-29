@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
 import type { Usuario } from '../../types/usuario'
 import { ApiError } from '../../api/client'
 import {
@@ -112,12 +113,12 @@ export function EditarDadosAluno({ usuario, onCancelar, onSalvar }: Props) {
           </picture>
           <span className="conta-aluno__nome-marca">SPACE JAM</span>
         </div>
-        <nav className="conta-aluno__navegacao" aria-label="Seções do aluno">
-          <span aria-disabled="true">Treinos</span>
-          <span aria-disabled="true">Histórico</span>
-          <span aria-disabled="true">Feedbacks</span>
-          <span aria-current="page">Conta</span>
-        </nav>
+          <nav className="conta-aluno__navegacao" aria-label="Seções do aluno">
+            <Link to="/treinos">Treinos</Link>
+            <Link to="/historico">Histórico</Link>
+            <Link to="/feedbacks">Feedbacks</Link>
+            <Link to="/" aria-current="page">Conta</Link>
+          </nav>
         <div className="conta-aluno__usuario">
           <span className="conta-aluno__nome-curto">{usuario.first_name || usuario.apelido}</span>
           <div className="conta-aluno__perfil-desktop">
