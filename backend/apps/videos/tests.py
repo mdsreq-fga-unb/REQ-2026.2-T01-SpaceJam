@@ -644,6 +644,32 @@ class VideoExecucaoApiTests(BaseVideo, APITestCase):
         self.assertTrue(resposta.data["substituido"])
         remover.assert_called_once_with("dev/aluno_1/item_1/antigo.mp4")
 
+    def test_ca03_us43_substituicao_invalida_mantem_o_anterior(self, _u, info, _l, remover):
+        """US43 CA03 — Arquivo novo fora dos limites: recusado, e o vídeo anterior continua."""
+        original = self.criar_video(caminho="dev/aluno_1/item_1/antigo.mp4")
+        casos = {
+            "acima do tamanho máximo": (self.info(tamanho=settings.VIDEO_MAX_BYTES + 1), 42.4),
+            "formato inválido": (self.info(tipo="image/png"), 42.4),
+            "acima de 60 segundos": (self.info(), 61.2),
+        }
+        for nome, (arquivo, duracao) in casos.items():
+            with self.subTest(caso=nome):
+                remover.reset_mock()
+                info.return_value = arquivo
+                self.duracao_real.return_value = duracao
+
+                with self.captureOnCommitCallbacks(execute=True):
+                    resposta = self.confirmar()
+
+                self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertEqual(resposta.data["code"], "ARQUIVO_INVALIDO")
+                # Só o arquivo novo, recusado, sai do Storage.
+                remover.assert_called_once_with("dev/aluno_1/item_1/novo.mp4")
+                original.refresh_from_db()
+                self.assertEqual(original.caminho_storage, "dev/aluno_1/item_1/antigo.mp4")
+                self.assertIsNone(original.substituido_em)
+                self.assertEqual(VideoExecucao.objects.count(), 1)
+
     def test_rn10_treinador_avalia_durante_o_envio_e_a_troca_e_recusada(self, _u, info, _l, remover):
         antigo = self.criar_video(caminho="dev/aluno_1/item_1/antigo.mp4")
         comprovante = self.comprovante()  # pedido antes da avaliação
@@ -703,6 +729,33 @@ class VideoExecucaoApiTests(BaseVideo, APITestCase):
 
         self.assertEqual(resposta.status_code, status.HTTP_403_FORBIDDEN)
         info.assert_not_called()
+
+    def test_ca04_us43_outro_aluno_nao_substitui_pela_confirmacao_403(self, _u, info, _l, remover):
+        """US43 CA04 — Outro aluno tenta substituir, pela API, o vídeo da Beatriz."""
+        original = self.criar_video(caminho="dev/aluno_1/item_1/antigo.mp4")
+        # O pedido de envio já recusa o outro aluno (403), então ele nunca obtém um
+        # comprovante deste exercício. Na confirmação, só pode tentar com algo inválido.
+        tentativas = {
+            "sem comprovante": "",
+            "comprovante adulterado": self.comprovante() + "x",
+            "comprovante de outro exercício dele": self.comprovante(
+                item=self.item.id + 1, aluno=self.outro_aluno.id, caminho="dev/aluno_2/item_2/x.mp4"
+            ),
+        }
+        for nome, comprovante in tentativas.items():
+            with self.subTest(tentativa=nome):
+                self.client.force_authenticate(user=self.outro_aluno)
+                resposta = self.client.post(self.url_video, {"comprovante": comprovante}, format="json")
+
+                self.assertEqual(resposta.status_code, status.HTTP_403_FORBIDDEN)
+                self.assertEqual(resposta.data["code"], "SEM_PERMISSAO")
+
+        info.assert_not_called()
+        remover.assert_not_called()
+        original.refresh_from_db()
+        self.assertEqual(original.caminho_storage, "dev/aluno_1/item_1/antigo.mp4")
+        self.assertIsNone(original.substituido_em)
+        self.assertEqual(VideoExecucao.objects.count(), 1)
 
     # --- Passo 4: assistir ---
 

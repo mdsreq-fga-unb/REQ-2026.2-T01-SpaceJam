@@ -228,7 +228,7 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
           {bloqueio && (
             <section className="treino-cartao treino-aviso" role="note">
               <h2>{bloqueio.titulo}</h2>
-              <p>{bloqueio.texto}</p>
+              <p id="video-motivo-bloqueio">{bloqueio.texto}</p>
             </section>
           )}
 
@@ -256,6 +256,11 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
       <div className="treino-acoes">
         {aluno && ehAtual && envio?.permitido && envio.modo === 'SUBSTITUICAO' && (
           <BotaoSubstituirVideo treinoId={treinoId} itemId={itemId} className="treino-botao treino-botao--principal" />
+        )}
+        {/* US43 CA01 — Vídeo atual já avaliado: botão visível, mas inativo (RN10). */}
+        {aluno && ehAtual && envio?.motivo === 'VIDEO_AVALIADO' && (
+          <BotaoSubstituirVideo treinoId={treinoId} itemId={itemId} className="treino-botao"
+            motivoId="video-motivo-bloqueio" />
         )}
         {aluno && ehAtual && envio?.permitido && envio.modo === 'NOVA_TENTATIVA' && (
           <Link className="treino-botao treino-botao--principal" to={caminhoEnvio(treinoId, itemId)}>

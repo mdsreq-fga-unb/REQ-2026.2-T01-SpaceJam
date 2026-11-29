@@ -85,12 +85,24 @@ describe('US42 — assistir ao vídeo enviado (CA04)', () => {
   })
 
   it('o treinador assiste sem ações do aluno', async () => {
-    abrir('/treinos/14/exercicios/42/video', {
+    // US56 — O treinador usa a rota exclusiva dele, que traz também o nome e o relato do aluno.
+    const { fetch } = abrir('/treinos/14/exercicios/42/video', {
       'GET /api/treinos/14/': treino({ videoExecucao: video(), envioVideo: situacao.substituicao }),
-      [VIDEO_ATUAL]: paraAssistir({ tentativa: 1 }),
+      'GET /api/treinos/exercicios/42/video-aluno/': {
+        corpo: {
+          alunoId: 2, alunoNome: 'Beatriz Costa', exercicioId: 42, exercicioNome: 'Drible alternado',
+          treinoId: 14, treinoNome: 'Treino A', enviadoEm: '2026-11-27T13:00:00Z',
+          video: paraAssistir({ tentativa: 1 }).corpo, feedbackAluno: null,
+        },
+      },
     }, treinadorMe)
-    expect(await screen.findByText('Este vídeo ainda não tem feedback do treinador.')).toBeVisible()
+    expect(await screen.findByRole('heading', { name: 'Execução de Beatriz Costa' })).toBeVisible()
+    expect(screen.getByLabelText('Vídeo da execução: Drible alternado, tentativa 1'))
+      .toHaveAttribute('src', 'https://storage.exemplo/v.mp4?token=1')
+    expect(screen.getByText('O aluno ainda não registrou feedback deste exercício.')).toBeVisible()
     expect(screen.queryByRole('link', { name: /Substituir|Meus vídeos/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Substituir/ })).not.toBeInTheDocument()
+    expect(fetch).not.toHaveBeenCalledWith(`/api/treinos/exercicios/42/video/`, expect.anything())
   })
 
   it('mostra "Não foi possível concluir" com nova tentativa se o Storage falhar', async () => {

@@ -183,7 +183,7 @@ O link de envio vale para um único caminho, escolhido pelo Django, não sobresc
 
 1. `POST /api/treinos/exercicios/<item_id>/video/upload-url/` (aluno dono do treino) com `{ "nomeArquivo", "tipo", "tamanhoBytes", "duracaoSegundos" }` (`tipo` e `duracaoSegundos` são opcionais; ver Limites). Responde `urlUpload`, `tipoConteudo`, `comprovante`, `modo` (`NOVO`, `SUBSTITUICAO` ou `NOVA_TENTATIVA`) e `substituiVideo`. O app só chama esta rota **depois** que o aluno confirma na prévia (RNF15/CA03).
 2. O app envia o arquivo com `PUT` em `urlUpload` (`XMLHttpRequest` + `FormData`, com o tipo `tipoConteudo`).
-3. `POST /api/treinos/exercicios/<item_id>/video/` com `{ "comprovante" }`. Confere o arquivo real e cria a submissão (`201`), substitui o vídeo ainda não avaliado e apaga o antigo (`200`, CA05) ou abre nova tentativa (`201`, RN09/RN06). A resposta traz `modo`.
+3. `POST /api/treinos/exercicios/<item_id>/video/` com `{ "comprovante" }`. Primeiro confere a autoria: quem não é o aluno dono do treino recebe `403` antes de qualquer análise do comprovante (US43 CA04). Depois confere o arquivo real e cria a submissão (`201`), substitui o vídeo ainda não avaliado e apaga o antigo (`200`, CA05) ou abre nova tentativa (`201`, RN09/RN06). A resposta traz `modo`.
 4. `GET /api/treinos/exercicios/<item_id>/video/` (aluno dono ou treinador da carteira, CA04). Responde o vídeo atual e `urlVisualizacao`, válida por 10 minutos (se vencer, chame de novo). `?tentativa=N` traz uma submissão anterior.
 5. `GET /api/treinos/meus-videos/` (só aluno). Lista todos os vídeos do aluno, de todos os treinos (filtro opcional `?treino=<id>`), com `exercicioNome`, `treinoId`, `treinoNome`, `tentativa`, `status` (`AGUARDANDO_AVALIACAO` ou `AVALIADO`), `feedbackTreinador`, `atual` e, no vídeo atual de cada exercício, `envio` (abaixo). Tentativas antigas vêm com `atual: false` e `envio: null`.
 
@@ -198,7 +198,7 @@ O link de envio vale para um único caminho, escolhido pelo Django, não sobresc
 | Sem vídeo | `NOVO` | — | Enviar vídeo |
 | Vídeo sem feedback do treinador (RN10) | `SUBSTITUICAO` | — | Substituir vídeo |
 | Vídeo avaliado e exercício (ou treino) devolvido para "Corrigir/Refazer" (RN09/RN06) | `NOVA_TENTATIVA` | — | Enviar nova tentativa |
-| Vídeo avaliado, sem devolução | — | `VIDEO_AVALIADO` | nenhum (vídeo imutável) |
+| Vídeo avaliado, sem devolução | — | `VIDEO_AVALIADO` | Substituir vídeo **inativo**, com o motivo ao lado (vídeo imutável, US43 CA01) |
 | Exercício validado como "Concluído" (RN06) | — | `EXERCICIO_CONCLUIDO` | nenhum |
 | Treino concluído (RN07) | — | `TREINO_CONCLUIDO` | nenhum |
 
@@ -219,10 +219,10 @@ Arquivo recusado no passo 3 é apagado do Storage antes da resposta.
 | Status | `code` | Quando |
 | --- | --- | --- |
 | `400` | `ARQUIVO_INVALIDO` | Passo 1: dados fora dos limites (vem também `campos: { "<campo>": ["mensagem"] }`). Passo 3: arquivo real fora do formato, do tamanho ou da duração, ou ilegível (e é apagado) |
-| `400` | `COMPROVANTE_INVALIDO` | Comprovante ausente, alterado, de outro exercício ou aluno, ou com mais de 2 horas |
+| `400` | `COMPROVANTE_INVALIDO` | Aluno dono do treino com comprovante ausente, alterado, de outro exercício, ou com mais de 2 horas (outro aluno recebe `403`, ver abaixo) |
 | `400` | `ARQUIVO_NAO_ENCONTRADO` | O arquivo não chegou ao Storage |
 | `401` | `NAO_AUTENTICADO` | Sem login |
-| `403` | `SEM_PERMISSAO` / `TERMOS_PENDENTES` | Outro aluno, treinador de outra carteira, papel errado / termos não aceitos (RN15) |
+| `403` | `SEM_PERMISSAO` / `TERMOS_PENDENTES` | Outro aluno (em qualquer passo, inclusive na confirmação, US43 CA04), treinador de outra carteira, papel errado / termos não aceitos (RN15) |
 | `404` | `NAO_ENCONTRADO` / `VIDEO_NAO_ENCONTRADO` | Exercício inexistente / exercício sem vídeo (ou tentativa inexistente) |
 | `409` | `VIDEO_AVALIADO` | Treinador já registrou feedback (RN10), inclusive se avaliou enquanto o arquivo subia |
 | `409` | `EXERCICIO_CONCLUIDO` / `TREINO_CONCLUIDO` | Exercício validado / treino concluído pelo treinador |
