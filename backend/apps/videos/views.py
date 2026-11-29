@@ -259,6 +259,9 @@ class VideoExecucaoView(ErroPadronizadoMixin, APIView):
         )
 
     def post(self, request, item_id: int):
+        # US43 CA04 — Autoria primeiro: quem não é dono do treino recebe 403,
+        # antes de qualquer análise do comprovante (RN03, RNF09).
+        _obter_treino_e_item(request, item_id)
         serializer = ConfirmarEnvioSerializer(data=request.data)
         if not serializer.is_valid():
             raise ComprovanteInvalido()
@@ -274,7 +277,6 @@ class VideoExecucaoView(ErroPadronizadoMixin, APIView):
             raise ComprovanteInvalido()
 
         caminho = envio["caminho"]
-        _obter_treino_e_item(request, item_id)
         ja_confirmado = (
             VideoExecucao.objects.select_related("feedback_treinador")
             .filter(caminho_storage=caminho, item_treino_id=item_id)
