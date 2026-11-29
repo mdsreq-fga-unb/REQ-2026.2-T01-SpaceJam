@@ -644,6 +644,32 @@ class VideoExecucaoApiTests(BaseVideo, APITestCase):
         self.assertTrue(resposta.data["substituido"])
         remover.assert_called_once_with("dev/aluno_1/item_1/antigo.mp4")
 
+    def test_ca03_us43_substituicao_invalida_mantem_o_anterior(self, _u, info, _l, remover):
+        """US43 CA03 — Arquivo novo fora dos limites: recusado, e o vídeo anterior continua."""
+        original = self.criar_video(caminho="dev/aluno_1/item_1/antigo.mp4")
+        casos = {
+            "acima do tamanho máximo": (self.info(tamanho=settings.VIDEO_MAX_BYTES + 1), 42.4),
+            "formato inválido": (self.info(tipo="image/png"), 42.4),
+            "acima de 60 segundos": (self.info(), 61.2),
+        }
+        for nome, (arquivo, duracao) in casos.items():
+            with self.subTest(caso=nome):
+                remover.reset_mock()
+                info.return_value = arquivo
+                self.duracao_real.return_value = duracao
+
+                with self.captureOnCommitCallbacks(execute=True):
+                    resposta = self.confirmar()
+
+                self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertEqual(resposta.data["code"], "ARQUIVO_INVALIDO")
+                # Só o arquivo novo, recusado, sai do Storage.
+                remover.assert_called_once_with("dev/aluno_1/item_1/novo.mp4")
+                original.refresh_from_db()
+                self.assertEqual(original.caminho_storage, "dev/aluno_1/item_1/antigo.mp4")
+                self.assertIsNone(original.substituido_em)
+                self.assertEqual(VideoExecucao.objects.count(), 1)
+
     def test_rn10_treinador_avalia_durante_o_envio_e_a_troca_e_recusada(self, _u, info, _l, remover):
         antigo = self.criar_video(caminho="dev/aluno_1/item_1/antigo.mp4")
         comprovante = self.comprovante()  # pedido antes da avaliação
