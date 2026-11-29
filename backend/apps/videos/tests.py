@@ -16,7 +16,7 @@ from rest_framework.test import APITestCase
 
 from apps.contas.models import Usuario
 from apps.contas.termos import versao_vigente
-from apps.treinos.models import Planejamento, Treino, TreinoExercicio
+from apps.treinos.models import FeedbackAluno, Planejamento, Treino, TreinoExercicio
 
 from . import midia, storage
 from .models import FeedbackTreinador, VideoExecucao
@@ -951,3 +951,139 @@ class LimparVideosOrfaosTests(BaseVideo, TestCase):
 
         remover.assert_not_called()
         self.assertIn("orfao.mp4", saida)
+
+class VideoExecucaoTreinadorApiTests(BaseVideo, APITestCase):
+    """US56 (RF) — O treinador consulta o vídeo de execução de um aluno da sua carteira.
+
+    O Storage é simulado: o teste verifica as regras do Django, não o Supabase.
+    """
+
+    URL_LEITURA = "https://storage.test/ver?token=x"
+
+    def setUp(self):
+        self.criar_cenario()
+        patcher = mock.patch("apps.videos.storage.gerar_url_leitura", return_value=self.URL_LEITURA)
+        self.leitura = patcher.start()
+        self.addCleanup(patcher.stop)
+        self.video = self.criar_video()
+        self.url = reverse("video-execucao-treinador", kwargs={"item_id": self.item.id})
+
+    def consultar(self, usuario=None, **parametros):
+        if usuario is not None:
+            self.client.force_authenticate(user=usuario)
+        return self.client.get(self.url, parametros)
+
+    # --- CA01: só a carteira do treinador (RN03) ---
+
+    def test_ca01_treinador_da_carteira_consulta_o_video(self):
+        resposta = self.consultar(self.treinador)
+
+        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+        self.assertEqual(resposta.data["video"]["id"], self.video.id)
+        self.assertEqual(resposta.data["video"]["urlVisualizacao"], self.URL_LEITURA)
+        self.leitura.assert_called_once_with(self.video.caminho_storage)
+
+    def test_ca01_treinador_de_outra_carteira_recebe_403_sem_gerar_link(self):
+        resposta = self.consultar(self.outro_treinador)
+
+        self.assertEqual(resposta.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(resposta.data["code"], "SEM_PERMISSAO")
+        self.leitura.assert_not_called()
+
+    # --- CA02: contexto do exercício ---
+
+    def test_ca02_traz_aluno_exercicio_treino_e_data_de_envio(self):
+        resposta = self.consultar(self.treinador)
+
+        self.assertEqual(resposta.data["alunoId"], self.aluno.id)
+        self.assertTrue(resposta.data["alunoNome"])
+        self.assertEqual(resposta.data["exercicioId"], self.item.id)
+        self.assertEqual(resposta.data["exercicioNome"], "Bandeja")
+        self.assertEqual(resposta.data["treinoId"], self.treino.id)
+        self.assertEqual(resposta.data["treinoNome"], "Treino A")
+        self.assertIsNotNone(resposta.data["enviadoEm"])
+        self.assertEqual(resposta.data["video"]["duracaoSegundos"], 30)
+
+    # --- CA03: MP4 e MOV com link temporário ---
+
+    def test_ca03_mp4_e_mov_devolvem_link_de_visualizacao(self):
+        for formato in ("video/mp4", "video/quicktime"):
+            with self.subTest(formato=formato):
+                VideoExecucao.objects.filter(pk=self.video.pk).update(formato=formato)
+
+                resposta = self.consultar(self.treinador)
+
+                self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+                self.assertEqual(resposta.data["video"]["formato"], formato)
+                self.assertEqual(resposta.data["video"]["urlVisualizacao"], self.URL_LEITURA)
+                self.assertEqual(
+                    resposta.data["video"]["validadeSegundos"], storage.VALIDADE_LEITURA_SEGUNDOS
+                )
+
+    # --- CA04: aluno não usa a rota do treinador (RNF08) ---
+
+    def test_ca04_aluno_dono_do_video_recebe_403(self):
+        resposta = self.consultar(self.aluno)
+
+        self.assertEqual(resposta.status_code, status.HTTP_403_FORBIDDEN)
+        self.leitura.assert_not_called()
+
+    def test_ca04_outro_aluno_recebe_403(self):
+        resposta = self.consultar(self.outro_aluno)
+
+        self.assertEqual(resposta.status_code, status.HTTP_403_FORBIDDEN)
+        self.leitura.assert_not_called()
+
+    def test_sem_login_nao_acessa(self):
+        resposta = self.client.get(self.url)
+
+        self.assertIn(resposta.status_code, (status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN))
+        self.leitura.assert_not_called()
+
+    # --- Feedback da aluna (protótipo) ---
+
+    def test_feedback_do_aluno_vem_nulo_quando_nao_existe(self):
+        resposta = self.consultar(self.treinador)
+
+        self.assertIsNone(resposta.data["feedbackAluno"])
+
+    def test_feedback_do_aluno_vem_com_texto_e_indicador_de_edicao(self):
+        FeedbackAluno.objects.create(
+            item_treino=self.item, aluno=self.aluno, texto="Senti dificuldade na mudança de direção.",
+            editado_em=timezone.now(),
+        )
+
+        resposta = self.consultar(self.treinador)
+
+        self.assertEqual(
+            resposta.data["feedbackAluno"]["texto"], "Senti dificuldade na mudança de direção."
+        )
+        self.assertTrue(resposta.data["feedbackAluno"]["editado"])
+
+    # --- Vídeo inexistente e tentativas ---
+
+    def test_sem_video_enviado_retorna_404(self):
+        self.video.delete()
+
+        resposta = self.consultar(self.treinador)
+
+        self.assertEqual(resposta.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(resposta.data["code"], "VIDEO_NAO_ENCONTRADO")
+        self.leitura.assert_not_called()
+
+    def test_retorna_a_tentativa_mais_recente_e_aceita_consultar_a_anterior(self):
+        nova = self.criar_video(caminho="dev/aluno_1/item_1/novo.mp4", tentativa=2)
+
+        atual = self.consultar(self.treinador)
+        anterior = self.consultar(tentativa=1)
+
+        self.assertEqual(atual.data["video"]["id"], nova.id)
+        self.assertEqual(atual.data["video"]["tentativa"], 2)
+        self.assertEqual(anterior.data["video"]["id"], self.video.id)
+
+    def test_tentativa_invalida_ou_inexistente_retorna_404(self):
+        for valor in ("abc", "99"):
+            with self.subTest(tentativa=valor):
+                resposta = self.consultar(self.treinador, tentativa=valor)
+
+                self.assertEqual(resposta.status_code, status.HTTP_404_NOT_FOUND)

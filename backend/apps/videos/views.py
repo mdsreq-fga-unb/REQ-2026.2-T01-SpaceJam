@@ -28,8 +28,10 @@ from rest_framework.exceptions import APIException
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from apps.contas.permissions import ROTA_PROTEGIDA, IsAluno
+from apps.contas.permissions import ROTA_PROTEGIDA, IsAluno, IsTreinador
 from apps.treinos.models import Treino, TreinoExercicio
+from apps.treinos.serializers import nome_do_aluno
+from apps.treinos.serializers_execucao import FeedbackAlunoSerializer
 from apps.treinos.views_execucao import _validar_acesso_treino
 
 from . import midia, storage, tentativas
@@ -389,3 +391,47 @@ class MeusVideosView(ErroPadronizadoMixin, APIView):
 
         dados = MeuVideoSerializer(videos, many=True, context={"atuais": atuais}).data
         return Response(dados, status=status.HTTP_200_OK)
+
+
+class VideoExecucaoTreinadorView(ErroPadronizadoMixin, APIView):
+    """US56 — O treinador consulta o vídeo de execução de um aluno da sua carteira.
+
+    Só treinador (CA04). O acesso à carteira é conferido por _obter_treino_e_item (CA01, RN03).
+    O link do vídeo só é gerado depois dessa conferência (CA03, RNF12).
+    Por padrão devolve a submissão atual; `?tentativa=N` consulta uma anterior.
+    """
+
+    permission_classes = [*ROTA_PROTEGIDA, IsTreinador]
+
+    def get(self, request, item_id: int):
+        treino, item = _obter_treino_e_item(request, item_id)
+        videos = item.videos.select_related("feedback_treinador")
+        tentativa = request.query_params.get("tentativa")
+        if tentativa is not None:
+            video = videos.filter(tentativa=tentativa).first() if tentativa.isdigit() else None
+        else:
+            video = videos.order_by("-tentativa").first()
+        if video is None:
+            raise VideoNaoEncontrado()
+
+        url = _no_storage(storage.gerar_url_leitura, video.caminho_storage)
+        aluno = treino.planejamento.aluno
+        feedback = getattr(item, "feedback_aluno", None)
+        return Response(
+            {
+                "alunoId": aluno.id,
+                "alunoNome": nome_do_aluno(aluno),
+                "exercicioId": item.id,
+                "exercicioNome": item.nome,
+                "treinoId": treino.id,
+                "treinoNome": treino.nome,
+                "enviadoEm": video.enviado_em,
+                "video": {
+                    **VideoExecucaoSerializer(video).data,
+                    "urlVisualizacao": url,
+                    "validadeSegundos": storage.VALIDADE_LEITURA_SEGUNDOS,
+                },
+                "feedbackAluno": FeedbackAlunoSerializer(feedback).data if feedback else None,
+            },
+            status=status.HTTP_200_OK,
+        )
