@@ -51,6 +51,16 @@ class SalvarFeedbackAlunoSerializer(serializers.Serializer):
         return value
 
 
+class SalvarFeedbackTreinadorSerializer(SalvarFeedbackAlunoSerializer):
+    """US45/US46 — Mesmas regras de texto do feedback do aluno (RNF14) + avaliação opcional (RN06)."""
+
+    avaliacao = serializers.ChoiceField(
+        choices=[TreinoExercicio.Status.CONCLUIDO, TreinoExercicio.Status.CORRIGIR],
+        required=False,
+        error_messages={"invalid_choice": "Escolha Concluído ou Corrigir/Refazer."},
+    )
+
+
 class ExercicioExecucaoSerializer(serializers.ModelSerializer):
     parametros = serializers.SerializerMethodField()
     errosComuns = serializers.CharField(source="erros_comuns", read_only=True)
