@@ -32,6 +32,7 @@ import { AssistirVideoPage } from './features/videos/AssistirVideoPage'
 import { MeusVideosPage } from './features/videos/MeusVideosPage'
 import { HistoricoTreinosPage } from './features/treinos/HistoricoTreinosPage'
 import { AssociarErrosOrientacoesPage } from './features/exercicios/AssociarErrosOrientacoesPage'
+import { FeedbacksRecebidosPage } from './features/videos/FeedbacksRecebidosPage'
 
 const PreviaIteracao4 = import.meta.env.DEV ? lazy(() => import('./pages/PreviaIteracao4')) : null
 
@@ -264,6 +265,15 @@ export default function App() {
                 <MeusVideosPage />
               </RotaProtegida>
             }
+            />
+          {/* US57 — feedbacks que o aluno recebeu do treinador */}
+          <Route
+            path="/feedbacks"
+            element={
+              <RotaProtegida papel="ALUNO">
+                <FeedbacksRecebidosPage />
+              </RotaProtegida>
+            }            
           />
           <Route
             path="/treinos/:treinoId/exercicios/:itemId/video/enviar"
