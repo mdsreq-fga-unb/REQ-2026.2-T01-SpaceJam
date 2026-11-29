@@ -1,3 +1,4 @@
+import { MarcaV2, MenuPrincipal } from '../../components/NavegacaoV2'
 import { useRef, useState } from 'react'
 import type { Usuario } from '../../types/usuario'
 import { RegistrarLesaoFormulario } from './RegistrarLesaoFormulario'
@@ -103,32 +104,9 @@ export function PerfilAlunoAcompanhado({
   return (
     <div className="perfil-acompanhado">
       <header className="perfil-acompanhado__cabecalho">
-        <div className="perfil-acompanhado__marca">
-          <picture className="perfil-acompanhado__logo">
-            <source
-              media="(min-width: 900px)"
-              srcSet="/space-jam-logo-v2-desktop.png"
-            />
-            <img
-              src="/space-jam-logo-v2-mobile.png"
-              alt=""
-              width="36"
-              height="38"
-            />
-          </picture>
+        <MarcaV2 className="perfil-acompanhado__marca" />
 
-          <span>SPACE JAM</span>
-        </div>
-
-        <nav
-          className="perfil-acompanhado__navegacao"
-          aria-label="Seções do treinador"
-        >
-          <span aria-current={emRegistro ? undefined : 'page'}>Alunos</span>
-          <span>Treinos</span>
-          <span>Biblioteca</span>
-          <span aria-current={emRegistro ? 'page' : undefined}>Conta</span>
-        </nav>
+        <MenuPrincipal className="perfil-acompanhado__navegacao" papel="TREINADOR" secao="Alunos" rotulo="Seções do treinador" />
 
         <div className="perfil-acompanhado__usuario">
           <strong>{nomeTreinador}</strong>

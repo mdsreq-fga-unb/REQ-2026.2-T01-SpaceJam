@@ -6,7 +6,7 @@ import { TituloTreino, TreinoLayout } from '../treinos/TreinoLayout'
 import { navegacaoAluno, navegacaoTreinador } from '../treinos/navegacao'
 import { formatarDuracao, formatarTamanho } from './verificacaoVideo'
 import {
-  caminhoEnvio, caminhoExercicio, caminhoMeusVideos, caminhoVideo, consultarExercicioComVideo, consultarVideo,
+  caminhoEnvio, caminhoExercicio, caminhoVideo, consultarExercicioComVideo, consultarVideo,
   consultarVideoDoAluno, formatarDataHora, formatarDiaMes, idValido, quemAvalia, rotuloDoModo, textoDoBloqueio,
   textoDoStatus,
   type ExercicioComVideo, type FeedbackDoAluno, type VideoParaAssistir,
@@ -268,7 +268,6 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
           </Link>
         )}
         <Link className="treino-botao" to={voltar}>Voltar ao exercício</Link>
-        {aluno && <Link className="treino-botao" to={caminhoMeusVideos}>Meus vídeos</Link>}
       </div>
     </section>
   )

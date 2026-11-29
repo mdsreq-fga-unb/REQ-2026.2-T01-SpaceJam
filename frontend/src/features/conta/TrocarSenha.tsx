@@ -1,3 +1,4 @@
+import { MarcaV2, MenuPrincipal } from '../../components/NavegacaoV2'
 import { useRef, useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/client'
 import type { Usuario } from '../../types/usuario'
@@ -107,19 +108,8 @@ export function TrocarSenha({ usuario, onVoltar, onTrocarSenha }: Props) {
     <div className="conta-aluno troca-senha">
       <a className="troca-senha__pular" href="#conteudo-us08">Pular para o conteúdo principal</a>
       <header className="conta-aluno__cabecalho">
-        <div className="conta-aluno__marca">
-          <picture className="conta-aluno__logo-v2">
-            <source media="(min-width: 900px)" srcSet="/space-jam-logo-v2-desktop.png" />
-            <img src="/space-jam-logo-v2-mobile.png" alt="" width="36" height="38" />
-          </picture>
-          <span className="conta-aluno__nome-marca">SPACE JAM</span>
-        </div>
-        <nav className="conta-aluno__navegacao" aria-label="Seções da conta">
-          <span aria-disabled="true">Treinos</span>
-          <span aria-disabled="true">Histórico</span>
-          <span aria-disabled="true">Feedbacks</span>
-          <span aria-current="page">Conta</span>
-        </nav>
+        <MarcaV2 className="conta-aluno__marca" />
+        <MenuPrincipal className="conta-aluno__navegacao" papel={usuario.papel} secao="Conta" rotulo="Seções da conta" />
         <div className="conta-aluno__usuario">
           <span className="conta-aluno__nome-curto">{usuario.first_name || usuario.apelido}</span>
           <div className="conta-aluno__perfil-desktop">

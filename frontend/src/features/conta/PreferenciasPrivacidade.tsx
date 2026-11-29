@@ -1,14 +1,10 @@
+import { MarcaV2, MenuPrincipal } from '../../components/NavegacaoV2'
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import type { Usuario } from '../../types/usuario'
 import { lerPreferenciasPrivacidade, salvarPreferenciasPrivacidade } from './consentimentoCookies'
 import '../alunos/MinhaContaAluno.css'
 import './PreferenciasPrivacidade.css'
-
-const SECOES = {
-  ALUNO: ['Treinos', 'Histórico', 'Feedbacks'],
-  TREINADOR: ['Alunos', 'Treinos', 'Biblioteca'],
-} as const
 
 /** US63 (CA04) / RNF16 — escolha, alteração e revogação dos cookies opcionais. */
 export function PreferenciasPrivacidade({ usuario, onVoltar }: { usuario: Usuario; onVoltar: () => void }) {
@@ -34,17 +30,8 @@ export function PreferenciasPrivacidade({ usuario, onVoltar }: { usuario: Usuari
     <div className="conta-aluno privacidade">
       <a className="privacidade__pular" href="#conteudo-privacidade">Pular para o conteúdo principal</a>
       <header className="conta-aluno__cabecalho">
-        <div className="conta-aluno__marca">
-          <picture className="conta-aluno__logo-v2">
-            <source media="(min-width: 900px)" srcSet="/space-jam-logo-v2-desktop.png" />
-            <img src="/space-jam-logo-v2-mobile.png" alt="" width="36" height="38" />
-          </picture>
-          <span className="conta-aluno__nome-marca">SPACE JAM</span>
-        </div>
-        <nav className="conta-aluno__navegacao" aria-label="Seções da conta">
-          {SECOES[usuario.papel].map(secao => <span key={secao} aria-disabled="true">{secao}</span>)}
-          <span aria-current="page">Conta</span>
-        </nav>
+        <MarcaV2 className="conta-aluno__marca" />
+        <MenuPrincipal className="conta-aluno__navegacao" papel={usuario.papel} secao="Conta" rotulo="Seções da conta" />
         <div className="conta-aluno__usuario">
           <span className="conta-aluno__nome-curto">{usuario.first_name || usuario.apelido}</span>
           <div className="conta-aluno__perfil-desktop">

@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { BotaoSubstituirVideo } from './BotaoSubstituirVideo'
 import { TEXTO_LIMITES, formatarDuracao } from './verificacaoVideo'
 import {
-  caminhoEnvio, caminhoMeusVideos, caminhoVideo, formatarDiaMes, quemAvalia, rotuloDoModo, textoDoBloqueio,
+  caminhoEnvio, caminhoVideo, formatarDiaMes, quemAvalia, rotuloDoModo, textoDoBloqueio,
   textoDoStatus, type SituacaoEnvio, type VideoExecucao,
 } from './videosApi'
 import './Videos.css'
@@ -91,7 +91,6 @@ export function CartaoVideoExecucao({
             {aluno ? 'Ver vídeo enviado' : 'Assistir ao vídeo do aluno'}
           </Link>
         )}
-        {aluno && <Link className="treino-botao" to={caminhoMeusVideos}>Meus vídeos</Link>}
       </div>
     </section>
   )

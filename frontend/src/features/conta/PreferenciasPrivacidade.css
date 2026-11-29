@@ -27,6 +27,12 @@
   margin-top: 24px;
 }
 
+.privacidade .conta-aluno__conteudo a {
+  color: var(--conta-laranja);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
 .privacidade__opcionais { display: grid; gap: 12px; min-width: 0; }
 .privacidade__opcionais h2 { font-size: 18px; font-weight: 700; line-height: 24px; }
 

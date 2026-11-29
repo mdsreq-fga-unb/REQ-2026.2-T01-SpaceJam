@@ -106,7 +106,7 @@ describe('Treino integrado às rotas das US23, US29 e US15', () => {
 
   it.each(['EM_ANDAMENTO', 'FEITO', 'CONCLUIDO'] as const)('permite ao aluno voltar ao planejamento no estado %s', async status => {
     const { pessoa } = abrirTreino('ALUNO', status)
-    await pessoa.click(await screen.findByRole('button', { name: 'Voltar ao planejamento' }))
+    await pessoa.click(await screen.findByRole('button', { name: 'Voltar aos treinos' }))
     expect(window.location.pathname).toBe('/treinos')
     expect(await screen.findByRole('heading', { name: 'Meu planejamento' })).toBeVisible()
   })

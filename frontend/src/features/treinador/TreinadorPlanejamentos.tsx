@@ -1,3 +1,4 @@
+import { MarcaV2, MenuPrincipal } from '../../components/NavegacaoV2'
 
 import { Link } from 'react-router'
 import type { Usuario } from '../../types/usuario'
@@ -24,21 +25,7 @@ export function TreinadorPlanejamentos({
   const nomeTreinador = treinador.first_name || treinador.apelido
 
   const marca = (
-    <div className="sj-planejamentos__marca">
-      <picture>
-        <source
-          media="(min-width: 900px)"
-          srcSet="/space-jam-logo-v2-desktop.png"
-        />
-        <img
-          src="/space-jam-logo-v2-mobile.png"
-          alt=""
-          width="36"
-          height="38"
-        />
-      </picture>
-      <span>SPACE JAM</span>
-    </div>
+    <MarcaV2 className="sj-planejamentos__marca" />
   )
 
   const rotaNovoPlanejamento = '/treinador/novo-planejamento'
@@ -55,22 +42,7 @@ export function TreinadorPlanejamentos({
       <aside className="sj-planejamentos__lateral">
         {marca}
 
-        <nav
-          className="sj-planejamentos__menu"
-          aria-label="Menu do treinador"
-        >
-          <Link to="/treinador/alunos">Alunos</Link>
-
-          <Link
-            to="/treinador/planejamentos"
-            aria-current="page"
-          >
-            Treinos
-          </Link>
-
-          <Link to="/exercicios">Biblioteca</Link>
-          <Link to="/">Conta</Link>
-        </nav>
+        <MenuPrincipal className="sj-planejamentos__menu" papel="TREINADOR" secao="Treinos" rotulo="Menu do treinador" />
 
         <div className="sj-planejamentos__usuario">
           <strong>{nomeTreinador}</strong>
@@ -148,22 +120,7 @@ export function TreinadorPlanejamentos({
         </main>
       </div>
 
-      <nav
-        className="sj-planejamentos__navegacao-mobile"
-        aria-label="Seções do treinador"
-      >
-        <Link to="/treinador/alunos">Alunos</Link>
-
-        <Link
-          to="/treinador/planejamentos"
-          aria-current="page"
-        >
-          Treinos
-        </Link>
-
-        <Link to="/exercicios">Biblioteca</Link>
-        <Link to="/">Conta</Link>
-      </nav>
+      <MenuPrincipal className="sj-planejamentos__navegacao-mobile" papel="TREINADOR" secao="Treinos" rotulo="Seções do treinador" />
     </div>
   )
 }

@@ -181,9 +181,6 @@
   line-height: 20px;
 }
 
-.treino-selo[data-status='feito'] {
-  color: var(--treino-laranja);
-}
 
 .treino-botao {
   display: inline-flex;
@@ -759,8 +756,6 @@
 .treino-estado-treinador .treino-selo[data-status='feito'] {
   min-height: 44px;
   padding-inline: 16px;
-  background: #20382c;
-  color: #b6ebc6;
   font-size: 16px;
   font-weight: 700;
 }

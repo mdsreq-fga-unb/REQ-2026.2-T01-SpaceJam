@@ -1,3 +1,4 @@
+import { MarcaV2, MenuPrincipal } from '../../components/NavegacaoV2'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { ApiError } from '../../api/client'
@@ -87,32 +88,9 @@ export function TreinadorNovoPlanejamento() {
       </a>
 
       <aside className="sj-novo__lateral">
-        <div className="sj-novo__marca">
-          <picture>
-            <source
-              media="(min-width: 900px)"
-              srcSet="/space-jam-logo-v2-desktop.png"
-            />
-            <img
-              src="/space-jam-logo-v2-mobile.png"
-              alt=""
-              width="36"
-              height="38"
-            />
-          </picture>
-          <span>SPACE JAM</span>
-        </div>
+        <MarcaV2 className="sj-novo__marca" />
 
-        <nav className="sj-novo__menu" aria-label="Menu do treinador">
-          <Link to="/treinador/alunos">Alunos</Link>
-
-          <Link to="/treinador/planejamentos" className="ativo">
-            Treinos
-          </Link>
-
-          <Link to="/exercicios">Biblioteca</Link>
-          <Link to="/">Conta</Link>
-        </nav>
+        <MenuPrincipal className="sj-novo__menu" papel="TREINADOR" secao="Treinos" rotulo="Menu do treinador" />
 
         <div className="sj-novo__usuario">
           <strong>{nomeTreinador}</strong>
@@ -122,15 +100,7 @@ export function TreinadorNovoPlanejamento() {
 
       <div className="sj-novo__area">
         <header className="sj-novo__cabecalho-mobile">
-          <div className="sj-novo__marca">
-            <img
-              src="/space-jam-logo-v2-mobile.png"
-              alt=""
-              width="36"
-              height="38"
-            />
-            <span>SPACE JAM</span>
-          </div>
+          <MarcaV2 className="sj-novo__marca" />
 
           <span>{nomeTreinador}</span>
         </header>
@@ -255,19 +225,7 @@ export function TreinadorNovoPlanejamento() {
         </main>
       </div>
 
-      <nav
-        className="sj-novo__navegacao-mobile"
-        aria-label="Seções do treinador"
-      >
-        <Link to="/treinador/alunos">Alunos</Link>
-
-        <Link to="/treinador/planejamentos" className="ativo">
-          Treinos
-        </Link>
-
-        <Link to="/exercicios">Biblioteca</Link>
-        <Link to="/">Conta</Link>
-      </nav>
+      <MenuPrincipal className="sj-novo__navegacao-mobile" papel="TREINADOR" secao="Treinos" rotulo="Seções do treinador" />
     </div>
   )
 }

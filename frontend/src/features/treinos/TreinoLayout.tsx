@@ -1,5 +1,5 @@
 import type { ReactNode, Ref } from 'react'
-import { Link, useInRouterContext } from 'react-router'
+import { MarcaV2, MenuPrincipal, type LinksMenu } from '../../components/NavegacaoV2'
 import type { Usuario } from '../../types/usuario'
 import '@fontsource/barlow/latin-400.css'
 import '@fontsource/barlow/latin-500.css'
@@ -12,45 +12,22 @@ export type UsuarioTreino = Pick<Usuario, 'id' | 'papel'> &
 
 interface TreinoLayoutProps {
   usuario: UsuarioTreino
-  links?: Partial<Record<'Treinos' | 'Alunos' | 'Biblioteca' | 'Conta' | 'Histórico' | 'Feedbacks', string>>
-  secaoAtiva?: 'Treinos' | 'Histórico'
+  links?: LinksMenu
+  secaoAtiva?: 'Treinos' | 'Histórico' | 'Feedbacks'
   children: ReactNode
 }
 
 export function TreinoLayout({ usuario, links, secaoAtiva = 'Treinos', children }: TreinoLayoutProps) {
   const treinador = usuario.papel === 'TREINADOR'
-  const dentroDoRoteador = useInRouterContext()
   const perfil = treinador ? 'Treinador' : 'Aluno'
   const nome = [usuario.first_name, usuario.last_name].filter(Boolean).join(' ') || usuario.apelido
-  const secoes = treinador
-    ? ['Alunos', 'Treinos', 'Biblioteca', 'Conta'] as const
-    : ['Treinos', 'Histórico', 'Feedbacks', 'Conta'] as const
 
   return (
     <div className="treino-layout">
       <header className="treino-cabecalho">
-        <div className="treino-marca">
-          <picture>
-            <source media="(min-width: 900px)" srcSet="/space-jam-logo-v2-desktop.png" />
-            <img src="/space-jam-logo-v2-mobile.png" alt="" width="36" height="38" />
-          </picture>
-          <span>SPACE JAM</span>
-        </div>
+        <MarcaV2 className="treino-marca" />
       </header>
-      <nav className="treino-navegacao" aria-label={treinador ? 'Seções do treinador' : 'Seções do aluno'}>
-        {secoes.map(secao => {
-          const destino = links?.[secao]
-          const atual = secao === secaoAtiva ? 'location' : undefined
-          // Navegação interna pelo roteador: troca a tela sem recarregar o app (nem a sessão).
-          // Fora de um roteador (alguns testes renderizam o layout sozinho), cai no <a> comum.
-          if (destino) return dentroDoRoteador
-            ? <Link key={secao} to={destino} aria-current={atual}>{secao}</Link>
-            : <a key={secao} href={destino} aria-current={atual}>{secao}</a>
-          return secao === secaoAtiva
-            ? <span key={secao} aria-current="page">{secao}</span>
-            : <span key={secao} aria-disabled="true">{secao}</span>
-        })}
-      </nav>
+      <MenuPrincipal className="treino-navegacao" papel={usuario.papel} secao={secaoAtiva} links={links} />
       <div className="treino-usuario">
         <span className="treino-usuario-curto">{usuario.first_name || usuario.apelido || perfil}</span>
         <span className="treino-usuario-nome">{nome || perfil}</span>

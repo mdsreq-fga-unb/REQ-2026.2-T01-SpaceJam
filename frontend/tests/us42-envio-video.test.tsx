@@ -40,7 +40,7 @@ describe('US42 — cartão "Vídeo da execução" no exercício', () => {
     expect(within(cartao).getByText(/MP4 ou MOV · até 60 segundos · até 50 MB/)).toBeVisible()
     expect(within(cartao).getByRole('link', { name: 'Enviar vídeo da execução' }))
       .toHaveAttribute('href', '/treinos/14/exercicios/42/video/enviar')
-    expect(within(cartao).getByRole('link', { name: 'Meus vídeos' })).toHaveAttribute('href', '/treinos/meus-videos')
+    expect(within(cartao).queryByRole('link', { name: 'Meus vídeos' })).not.toBeInTheDocument()
     expect(within(cartao).queryByRole('link', { name: 'Ver vídeo enviado' })).not.toBeInTheDocument()
     // O endereço é limpo: recarregar não reabre o exercício nem o aviso.
     await waitFor(() => expect(window.location.search).toBe(''))
@@ -55,6 +55,7 @@ describe('US42 — cartão "Vídeo da execução" no exercício', () => {
     expect(within(cartao).getByRole('button', { name: 'Substituir vídeo' })).toBeVisible()
     expect(within(cartao).getByRole('link', { name: 'Ver vídeo enviado' }))
       .toHaveAttribute('href', '/treinos/14/exercicios/42/video')
+    expect(within(cartao).queryByRole('link', { name: 'Meus vídeos' })).not.toBeInTheDocument()
   })
 
   it('"Substituir vídeo" abre o seletor da galeria no clique e leva direto à revisão da substituição', async () => {
