@@ -187,7 +187,7 @@ Os critérios também podem ser consultados dentro das fichas do catálogo. Esta
 
 ## US33 — Associar erros e orientações {#ca-us33}
 <div id="ca-us33-01" class="sj-criterion"><p><strong>CA01 (Alerta Preventivo):</strong> Dado que o treinador cadastra orientações de falhas, Quando o exercício é prescrito, Então os alertas ficam visíveis ao aluno (<a href="../regras_negocio/#rn14">RN14</a>).</p></div>
-<div id="ca-us33-02" class="sj-criterion"><p><strong>CA02 (Erro sem Orientação):</strong> Dado que o treinador associa um erro comum ao exercício, Quando deixa a orientação corretiva vazia e tenta salvar, Então o sistema destaca o campo e bloqueia o envio (<a href="../requisitos_nao_funcionais/#rnf14">RNF14</a>).</p></div>
+<div id="ca-us33-02" class="sj-criterion"><p><strong>CA02 (Erro sem Orientação):</strong> Dado que o treinador consulta pares de erro e orientação de outros exercícios, Quando um par tem a orientação corretiva vazia, Então o par fica indisponível para seleção e a API recusa associá-lo caso seja enviado (<a href="../requisitos_nao_funcionais/#rnf14">RNF14</a>).</p></div>
 <div id="ca-us33-03" class="sj-criterion"><p><strong>CA03 (Vários Erros):</strong> Dado que o exercício já tem um erro comum associado, Quando o treinador associa outro erro com sua orientação, Então o exercício passa a exibir os dois (<a href="../regras_negocio/#rn14">RN14</a>).</p></div>
 <div id="ca-us33-04" class="sj-criterion"><p><strong>CA04 (Acesso Restrito):</strong> Dado que o aluno está autenticado, Quando tenta associar erros ou orientações pela API, Então o sistema retorna erro de autorização (Erro 403) (<a href="../regras_negocio/#rn14">RN14</a>, <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a>).</p></div>
 
