@@ -165,7 +165,7 @@ As propriedades abaixo devem permanecer verdadeiras antes e após qualquer trans
 
 ### INV-05 — Restrições Técnicas de Mídia no Upload
 
-**Rastreabilidade:** [RNF06](requisitos_nao_funcionais.md#rnf06), [RNF14](requisitos_nao_funcionais.md#rnf14), [RN09](regras_negocio.md#rn09).
+**Rastreabilidade:** [RNF06](requisitos_nao_funcionais.md#rnf06), [RNF13](requisitos_nao_funcionais.md#rnf13), [RNF14](requisitos_nao_funcionais.md#rnf14), [RN09](regras_negocio.md#rn09).
 
 **Especificação formal:**
 
@@ -174,11 +174,11 @@ As propriedades abaixo devem permanecer verdadeiras antes e após qualquer trans
 \forall m \in M:\quad
 &\text{formato}(m)\in\{\texttt{.mp4},\texttt{.mov}\}\\
 &\land 0<\text{duracao}(m)\leq 60\\
-&\land 0<\text{tamanho}(m)\leq 100
+&\land 0<\text{tamanho}(m)\leq 50
 \end{aligned}
 \]
 
-**Tradução em linguagem natural:** Todo vídeo armazenado no sistema deve ter extensão `.mp4` ou `.mov`, duração maior que \(0\) e **no máximo 60 segundos**, e tamanho maior que \(0\) e **no máximo 100 MB**.
+**Tradução em linguagem natural:** Todo vídeo de execução enviado deve ter extensão `.mp4` ou `.mov`, duração maior que \(0\) e **no máximo 60 segundos**, e tamanho maior que \(0\) e **no máximo 50 MB**.
 
 ### INV-06 — Imutabilidade do Vídeo Após Feedback Avaliativo
 

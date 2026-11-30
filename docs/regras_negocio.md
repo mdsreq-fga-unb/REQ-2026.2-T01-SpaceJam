@@ -42,7 +42,7 @@ O registro da percepção de dificuldade de um exercício pelo aluno deve obedec
  
 ## RN09 · Limite de Mídia por Submissão de Exercício {#rn09}
  
-Cada submissão de execução permite exatamente **1 (um) arquivo de vídeo**, restrito aos formatos `.mp4` ou `.mov`, com duração máxima de **60 segundos** e tamanho máximo de **100 MB**. Uma nova tentativa só gera nova submissão caso o exercício seja devolvido para correção.
+Cada submissão de execução permite exatamente **1 (um) arquivo de vídeo**, restrito aos formatos `.mp4` ou `.mov`, com duração máxima de **60 segundos** e tamanho máximo de **50 MB por arquivo**. Uma nova tentativa só gera nova submissão caso o exercício seja devolvido para correção.
  
 ## RN10 · Imutabilidade de Vídeo Após Feedback {#rn10}
  

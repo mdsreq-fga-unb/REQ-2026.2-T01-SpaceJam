@@ -192,7 +192,7 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Verificação e validação:**
 
-- **Verificação (Métrica):** Testes funcionais e de simulação de rede (throttling 3G/4G) no envio de vídeos válidos (até 100 MB), comprovando a atualização contínua da barra/percentual de progresso de `1%` a `99%` durante a transferência e transição para `100%` (confirmação de conclusão) em `≤ 1,0 s` após o término do upload.
+- **Verificação (Métrica):** Testes funcionais e de simulação de rede (throttling 3G/4G) no envio de vídeos válidos (até 50 MB), comprovando a atualização contínua da barra/percentual de progresso de `1%` a `99%` durante a transferência e transição para `100%` (confirmação de conclusão) em `≤ 1,0 s` após o término do upload.
 - **Validação (Justificativa):** Evita que o atleta feche a aba, recarregue a página ou reenvie o vídeo duplicado por falta de retorno visual durante o envio de arquivos maiores em conexões móveis.
 
 **Checklist estruturado:**
@@ -357,7 +357,7 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **MVP:** Associado a RFs do MVP
 
-**Descrição:** Os vídeos de execução técnica enviados pelos atletas devem respeitar o teto máximo global de 60 segundos de duração e 100 MB de tamanho por arquivo, garantindo estabilidade no upload em redes móveis, previsibilidade de armazenamento e reprodução fluida para avaliação do treinador.
+**Descrição:** Os vídeos de execução técnica enviados pelos atletas devem respeitar o teto máximo global de 60 segundos de duração e 50 MB de tamanho por arquivo, garantindo estabilidade no upload em redes móveis, previsibilidade de armazenamento e reprodução fluida para avaliação do treinador.
 
 **Origem e perfis:**
 
@@ -370,20 +370,20 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Decisão de projeto (Justificativa técnica):**
 
-- **Dimensionamento do teto (60 s / 100 MB):** Adotou-se como referência de gravação móvel o padrão Full HD (`1080p` a `30 fps`, codecs H.264/HEVC), cuja taxa média de bits varia entre `8 e 12 Mbps` (`~60 a 90 MB` por minuto). O limite de **100 MB** acomoda uma gravação completa de **60 segundos** nesse padrão com margem de segurança, dispensando compressão prévia pelo atleta e evitando estouros de memória ou timeout em conexões móveis. Gravações acima desse teto (como `4K` ou `60 fps` prolongados) devem ser rejeitadas antes do envio (ver RNF15).
+- **Teto do MVP (60 s e 50 MB por arquivo):** O tamanho de 50 MB segue o limite aplicado no envio e na substituição de vídeos de execução. Em uma gravação de 60 segundos, o tamanho ainda depende da taxa de bits. O aplicativo informa o limite antes do envio, e o servidor verifica o arquivo recebido. [Implementação do envio](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/146)
 - **Adoção de limite único no MVP:** Embora o domínio admita execuções de durações distintas conforme o exercício (conforme esclarecido por Lucas / ata de 26/09), decidiu-se manter um **teto único global de 60 s no MVP** — suficiente para cobrir a execução completa de qualquer exercício individual sem adicionar complexidade de configuração por exercício no cadastro da biblioteca —, deixando a parametrização de duração máxima por exercício como evolução futura pós-MVP.
 
 **Verificação e validação:**
 
-- **Verificação (Métrica):** 100% dos arquivos com duração `> 60 s` ou tamanho `> 100 MB` são bloqueados antes da conclusão do upload, enquanto 100% dos vídeos válidos em `1080p @ 30 fps` (`≤ 60 s` e `≤ 100 MB`) são aceitos e persistidos sem necessidade de reprocessamento manual.
+- **Verificação (Métrica):** 100% dos arquivos com duração `> 60 s` ou tamanho `> 50 MB` são bloqueados antes da conclusão do upload, enquanto 100% dos vídeos válidos em `1080p @ 30 fps` (`≤ 60 s` e `≤ 50 MB`) são aceitos e persistidos sem necessidade de reprocessamento manual.
 - **Validação (Justificativa):** Documenta formalmente o critério técnico por trás dos parâmetros numéricos e registra a decisão de escopo do MVP, tornando o requisito reproduzível e auditável.
 
 **Checklist estruturado:**
 
 - [ ] Vídeos com duração superior a 60 segundos são rejeitados com feedback claro ao atleta
-- [ ] Arquivos com tamanho superior a 100 MB são bloqueados imediatamente no aplicativo/navegador antes do início do envio, além de serem rejeitados pelo servidor caso enviados diretamente à API, onde será feita validação redundante no servidor (segurança):
-- [ ] Vídeos gravados em dispositivos móveis no padrão 1080p a 30 fps com até 60 segundos (≤ 100 MB) são enviados e reproduzidos sem falhas
-- [ ] A decisão técnica sobre o teto único (60 s / 100 MB) e o adiamento da duração variável por exercício pós-MVP está registrada e vinculada à RN09
+- [ ] Arquivos com tamanho superior a 50 MB são bloqueados imediatamente no aplicativo/navegador antes do início do envio, além de serem rejeitados pelo servidor caso enviados diretamente à API, onde será feita validação redundante no servidor (segurança):
+- [ ] Vídeos gravados em dispositivos móveis no padrão 1080p a 30 fps com até 60 segundos (≤ 50 MB) são enviados e reproduzidos sem falhas
+- [ ] A decisão técnica sobre o teto único (60 s / 50 MB) e o adiamento da duração variável por exercício pós-MVP está registrada e vinculada à RN09
 
 ## RNF14 · Assistência e Validação no Preenchimento de Dados {#rnf14}
 
@@ -431,7 +431,7 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Verificação e validação:**
 
-- **Verificação (Métrica):** Prévia/troca local em ≤ 1,0s (até 100 MB) e 0 bytes enviados ao servidor antes da confirmação final.
+- **Verificação (Métrica):** Prévia/troca local em ≤ 1,0s (até 50 MB) e 0 bytes enviados ao servidor antes da confirmação final.
 - **Validação (Justificativa):** Evita o envio acidental de vídeos incorretos (que ficariam imutáveis após o registro de feedback pelo treinador, conforme a RN10), poupa o pacote de dados móveis do atleta e elimina custos com armazenamento temporário de rascunhos no servidor.
 
 **Checklist estruturado:**
