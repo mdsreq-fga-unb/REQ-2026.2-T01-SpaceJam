@@ -41,6 +41,12 @@ O [PR #159](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/159) 
 
 **Demonstração do aplicativo.** A devolutiva de 22/11 aprova o visual do primeiro protótipo apresentado. Em 29/11, Thiago demonstrou o aplicativo nos perfis de treinador e aluno. Lucas comentou o exemplo de exercício, a associação de erros e orientações e a possibilidade de reaproveitar treinos inteiros. O [registro da reunião](atas/2026-11-29-demonstracao-incremento.md) identifica os participantes e vincula os fluxos e encaminhamentos às minutagens da gravação. A [conferência da versão](atas/2026-11-29-demonstracao-incremento.md#versao-demonstrada) vincula o recorte a `09f22dd`, commit de referência da `develop` no horário da reunião. A URL e o SHA da instância exibida ainda precisam de confirmação. O [reteste interno do feedback](atas/2026-11-29-demonstracao-incremento.md#reteste-feedback) cobre a consulta pelo treinador. Falta registrar o retorno do uso da versão de entrega pelo cliente. [Roteiro RAD da equipe](https://docs.google.com/document/d/1pVuvSq5PfPDG7rpzu4ueUvvtmoXinEzKwGMjECMtsxI/edit) · [Primeiro protótipo](https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=133-873) · [Issue #126](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/126)
 
+### Formulários de avaliação enviados em 30/11 {#formularios-de-avaliacao}
+
+Em 30/11/2026, às 13h15, Júlia enviou seis formulários a Lucas no grupo Space Jam do WhatsApp. Quatro tratam dos protótipos das iterações 1 a 4 e dois tratam das implementações das iterações 1 e 2. Até a conferência do grupo, a devolutiva de Lucas sobre os formulários ainda estava pendente.
+
+Às 13h18, Júlia informou que enviará os formulários de implementação das iterações 3 e 4 depois do deploy, para que Lucas possa testar a versão publicada antes de responder.
+
 ## Tentativa de medir a reprodução no ambiente de entrega {#reproducao-video-hospedada}
 
 Em 30/11/2026, o endereço de demonstração compartilhado pela equipe via Cloudflare Tunnel não resolveu no DNS local nem no resolvedor público consultado (`NXDOMAIN`). O [GitHub Pages do projeto](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/) respondeu com HTTP 200 e publicou a documentação. O GitHub registrava apenas o ambiente `github-pages` e a consulta não encontrou um endereço alternativo confirmado para o aplicativo.
@@ -51,4 +57,4 @@ Com a instância disponível, abrir um vídeo fictício por **Meus vídeos** ([U
 
 ## Próximo registro de validação
 
-Confirmar a versão e a instância exibidas em 29/11. Quando a versão de entrega estiver disponível, registrar o retorno de uso por tarefa, com a versão, os participantes e os encaminhamentos. [Roteiro de tarefas](atas/2026-11-29-demonstracao-incremento.md#teste-pendente) · [Issue #126](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/126)
+Confirmar a versão e a instância exibidas em 29/11. Registrar as respostas aos formulários já enviados quando chegarem. Depois do deploy, enviar os formulários de implementação das iterações 3 e 4 e registrar o retorno de uso por tarefa, com a versão, os participantes e os encaminhamentos. [Roteiro de tarefas](atas/2026-11-29-demonstracao-incremento.md#teste-pendente) · [Issue #126](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/126)
