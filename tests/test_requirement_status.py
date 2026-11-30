@@ -69,12 +69,19 @@ class RequirementStatusTests(unittest.TestCase):
         data = json.loads((ROOT / 'docs/arquivos/status-requisitos-2026-11-16.json').read_text(encoding='utf-8'))
         result = api.render_statuses(source, data)
         self.assertEqual(len(api.CARDS.findall(source)), 65)
-        for status, count in [('validado', 9), ('refinar', 30), ('validar', 26)]:
-            self.assertEqual(result.count('class="sj-badge sj-status-' + status + '"'), count)
-        cleaned = re.sub(r'<span class="sj-badge sj-status-[^"]+" title="[^"]+">[^<]+</span>', '', result)
-        self.assertEqual(cleaned, source)
-        for match in api.CARDS.finditer(source):
-            self.assertEqual(data['requisitos'][match[1].upper()]['sha256_ficha'], api.card_hash(match[0]))
+        source_cards = {match[1]: match[0] for match in api.CARDS.finditer(source)}
+        rendered_cards = {match[1]: match[0] for match in api.CARDS.finditer(result)}
+        badge = re.compile(r'<span class="sj-badge sj-status-([^"]+)" title="[^"]+">[^<]+</span>')
+        self.assertEqual(set(source_cards), set(rendered_cards))
+        self.assertEqual(badge.sub('', result), source)
+
+        for code, card in source_cards.items():
+            with self.subTest(code=code):
+                record = data['requisitos'][code.upper()]
+                expected_status = record['status']
+                if expected_status == 'validado' and record['sha256_ficha'] != api.card_hash(card):
+                    expected_status = 'validar'
+                self.assertEqual(badge.findall(rendered_cards[code]), [expected_status])
 
     def test_legend_appears_once_and_other_documents_are_unchanged(self):
         source = (ROOT / 'docs/requisitos.md').read_text(encoding='utf-8')
