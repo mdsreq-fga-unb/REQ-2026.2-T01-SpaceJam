@@ -86,9 +86,9 @@ Em **17/09/2026**, a equipe realizou uma reunião pelo Microsoft Teams com Lucas
 
 As perguntas devem ser contextualizadas e, quando possível, acompanhadas de protótipos, imagens, fluxos ou exemplos. As respostas relevantes serão associadas ao requisito ou artefato correspondente.
 
-Quando uma decisão afetar diretamente a experiência dos atletas, a validação não ficará restrita ao treinador. A equipe buscará a participação de atletas indicados por Lucas, respeitando privacidade, consentimento para uso de imagem e, no caso de menores de idade, autorização do responsável.
+Nesta etapa (MVP), os atletas **não participam diretamente** da elicitação nem da validação. O treinador Lucas Cordeiro **representa a ótica do atleta**, como intermediário operacional e representante do contexto de uso. Também pesam os cuidados com imagem, vídeos e dados dos atletas, que são menores de idade (15 e 17 anos). No MVP, o consentimento dos responsáveis é obtido pelo Termo de Consentimento v1.0, e somente a automação desse registro na plataforma ([RF4814](requisitos.md#rf4814)) fica para o pós-MVP. Por isso, quando uma decisão afetar a experiência dos atletas, a equipe a valida com Lucas, usando telas e dados fictícios nas sessões de validação, e as necessidades dos atletas continuam registradas como hipóteses derivadas do treinador ([Seção 1.7](cenario_atual.md#necessidades-dos-atletas) e [Seção 2.6.2](solucao.md#publico-menor-e-recorte-do-piloto)).
 
-Júlia organizará essa participação com Lucas e com a referência da frente avaliada. A equipe incluirá os atletas na avaliação de navegação móvel, consulta do planejamento e histórico, envio de vídeos, privacidade, linguagem das orientações e acessibilidade. Para avaliar telas e fluxos, utilizará dados fictícios sempre que possível.
+A participação de atletas menores de idade conta com procedimento previsto no Termo de Consentimento (v1.0): o termo base pode ser preenchido e assinado pelo responsável legal (à mão ou via `gov.br`) e encaminhado ao treinador Lucas Cordeiro para arquivamento, com declaração obrigatória no cadastro, respeitando a privacidade, o uso de imagem/vídeo e a autorização do responsável. Ainda assim, a participação direta dos atletas em sessões de validação depende da intermediação de Lucas e da organização da etapa com a equipe sem validação direta registrada até o momento. Quando ocorrer, os atletas poderão avaliar a navegação móvel, a consulta do planejamento e do histórico, o envio de vídeos, a privacidade, a clareza das orientações e do feedback e a acessibilidade.
 
 ### Comunicação com professor e monitor
 
@@ -134,6 +134,8 @@ Júlia registrará o resultado na ata ou na evidência vinculada ao item. Guilhe
 
     | Data | Versão | Descrição | Autor |
     | --- | --- | --- | --- |
+    | 30/11/2026 | 0.8 | Ajuste da referência ao RF4814: o consentimento dos responsáveis no MVP é obtido pelo Termo de Consentimento v1.0, e apenas a automação do módulo parental fica para o pós-MVP. | Anderson Fernandes da Silva |
+    | 30/11/2026 | 0.7 | Alinhamento com a Visão revisada: explicitação de que não houve participação direta dos atletas na elicitação e na validação até o momento, pois o treinador Lucas Cordeiro representa a ótica do atleta nesta etapa e o envolvimento de menores de idade depende de sua intermediação e da entrega do Termo de Consentimento v1.0 assinado pelo responsável legal; a avaliação direta com atletas permanece prevista para etapa posterior mediante essa articulação. | Anderson Fernandes da Silva |
     | 11/10/2026 | 0.6 | Definição das frentes e apoios rotativos, das rotinas de comunicação e dos responsáveis e registros de validação. | Equipe Space Jam |
     | 19/09/2026 | 0.5 | Alinhamento da organização ao ciclo iterativo e incremental e ao RAD, inclusão do GitHub Projects e registro da reunião com o cliente. | Equipe Space Jam |
     | 14/09/2026 | 0.4 | Adequação da organização do trabalho e da validação, com inclusão da participação de atletas quando aplicável. | Equipe Space Jam |
