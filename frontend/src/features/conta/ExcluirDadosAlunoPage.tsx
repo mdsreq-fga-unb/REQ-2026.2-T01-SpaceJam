@@ -6,12 +6,13 @@ import { ExcluirDadosAluno, SolicitacaoExclusaoRegistrada } from './ExcluirDados
 
 export function ExcluirDadosAlunoPage() {
   const { usuario } = useAuth()
+  const { state } = useLocation()
   const navegar = useNavigate()
   const protocolo = useRef<string>(null)
   if (!usuario) return null
 
   return <ExcluirDadosAluno usuario={usuario} links={{ Treinos: '/treinos', Histórico: '/historico' }} pedirSenha
-    onManter={() => navegar('/conta/privacidade')}
+    onManter={() => navegar(state?.voltarParaConta === true ? '/' : '/conta/privacidade')}
     onSolicitar={async senha => {
       const resultado = await api<{ protocolo: string }>('/auth/excluir-conta/', {
         method: 'POST',

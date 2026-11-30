@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import type { Usuario } from '../../types/usuario'
 import { LayoutAluno } from './LayoutAluno'
 
@@ -123,7 +124,7 @@ export function MinhaContaAluno({ usuario, logout, editarDados, trocarSenha, pre
           </button>
           <button type="button" disabled={!trocarSenha} onClick={trocarSenha}>Trocar senha</button>
           <button type="button" disabled={!preferenciasPrivacidade} onClick={preferenciasPrivacidade}>Preferências de privacidade</button>
-          <button type="button" disabled>Solicitar exclusão dos dados</button>
+          <Link to="/conta/excluir" state={{ voltarParaConta: true }}>Solicitar exclusão dos dados</Link>
           <button className="conta-aluno__sair" type="button" onClick={logout}>Sair da conta</button>
         </div>
     </LayoutAluno>

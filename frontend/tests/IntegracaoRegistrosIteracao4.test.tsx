@@ -38,6 +38,23 @@ it('registra e edita a dificuldade do item sem precisar marcar o treino inteiro 
   expect(enviadosPara(fetch, 'PATCH ' + endpoint)).toEqual([{ nota: 2 }])
 })
 
+it('abre a confirmação pela conta e volta para a conta ao cancelar', async () => {
+  tokenStorage.set('sessao-de-teste')
+  const rota = 'POST /api/auth/excluir-conta/'
+  const fetch = simularApi({
+    'GET /api/auth/me/': { corpo: usuario },
+    'GET /api/contas/me/': { corpo: usuario },
+  })
+  const pessoa = abrir('/')
+  await pessoa.click(await screen.findByRole('link', { name: 'Solicitar exclusão dos dados' }))
+  expect(await screen.findByRole('heading', { name: 'Excluir meus dados' })).toBeVisible()
+  expect(screen.getByLabelText('Senha atual')).toBeRequired()
+  await pessoa.click(screen.getByRole('button', { name: 'Manter minha conta' }))
+  expect(await screen.findByRole('heading', { name: 'Minha conta' })).toBeVisible()
+  expect(enviadosPara(fetch, rota)).toEqual([])
+  expect(tokenStorage.get()).toBe('sessao-de-teste')
+})
+
 it('mostra a rejeição da senha e só encerra a sessão após confirmar a exclusão pela API', async () => {
   tokenStorage.set('sessao-de-teste', 'renovacao-de-teste')
   const rota = 'POST /api/auth/excluir-conta/'

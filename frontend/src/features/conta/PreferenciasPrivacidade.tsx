@@ -82,8 +82,8 @@ export function PreferenciasPrivacidade({ usuario, onVoltar }: { usuario: Usuari
           </div>
         </form>
         {usuario.papel === 'ALUNO' && (
-          <section className="conta-aluno__cartao">
-            <h2>Dados da sua conta</h2>
+          <section className="conta-aluno__cartao privacidade__dados" aria-labelledby="dados-da-conta">
+            <h2 id="dados-da-conta">Dados da sua conta</h2>
             <Link to="/conta/excluir">Excluir meus dados</Link>
           </section>
         )}
