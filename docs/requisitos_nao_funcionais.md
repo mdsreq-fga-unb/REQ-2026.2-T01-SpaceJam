@@ -91,18 +91,20 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Categoria:** Usabilidade
 
-**MVP:** Não aplicáveis ao MVP
+**MVP:** Obrigatório
 
-**Descrição:** A interface web deve garantir acessibilidade visual focada em daltonismo e baixa visão, aplicando paleta de cores com contraste mínimo de 4.5:1 (conforme WCAG 2.1 AA - Critério 1.4.3) e independência de cor como único meio de transmitir informação.
+**Descrição:** A interface web deve garantir acessibilidade visual focada em daltonismo e baixa visão, aplicando paleta de cores com contraste mínimo de 4,5:1 (conforme WCAG 2.1 AA - Critério 1.4.3) e independência de cor como único meio de transmitir informação.
 
 **Origem e perfis:**
 
 - Global
 - Todos os utilizadores (Visitante, Aluno e Professor)
 
-**Pendência de decisão:**
+**Decisão de escopo:**
 
-- A classificação anterior deixa acessibilidade fora do MVP. A classificação foi preservada para revisão, sem retirar as metas já declaradas nem afirmar que essa opção foi confirmada.
+- O MVP contempla um patamar mínimo obrigatório de acessibilidade, conforme registrado na seção 4.1 de `mvp.md`.
+- São obrigatórios o contraste mínimo de `4,5:1` nos componentes principais, a independência de cor como único meio de comunicação e os recursos básicos de semântica e navegação por teclado nos fluxos críticos.
+- A adequação integral à WCAG 2.1 AA e os testes assistivos com usuários permanecem no escopo evolutivo pós-MVP.
 
 **Verificação e validação:**
 
@@ -111,10 +113,17 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Checklist estruturado:**
 
-- [ ] Todos os textos e componentes interativos atendem ao contraste mínimo de 4.5:1 conforme WCAG 2.1 AA (Critério 1.4.3)
+- [ ] Os textos e componentes principais dos fluxos críticos atendem ao contraste mínimo de 4,5:1 conforme WCAG 2.1 AA (Critério 1.4.3)
 - [ ] Mensagens de erro, validações de formulário e status de execução utilizam ícones ou textos descritivos além da diferenciação por cor
 - [ ] Gráficos, indicadores de progresso e feedbacks visuais permanecem distinguíveis em simulação de daltonismo (protanopia, deuteranopia e tritanopia)
-- [ ] A decisão de escopo (inclusão no MVP ou manutenção no pós-MVP) foi formalmente revisada e confirmada pela equipe
+
+**Registro de evidências da verificação:**
+
+- **Método:** auditoria automatizada com Lighthouse Accessibility ou axe DevTools, complementada por inspeção visual das telas principais e testes de navegação por teclado nos fluxos críticos.
+- **Ambiente:** ambiente de homologação do MVP, utilizando os navegadores homologados e as principais telas dos perfis de visitante, aluno e professor.
+- **Resultado esperado:** contraste mínimo de 4,5:1 nos textos e componentes principais dos fluxos críticos, ausência de estados importantes comunicados exclusivamente por cor e navegação por teclado funcional nesses fluxos.
+- **Evidências:** relatórios do Lighthouse ou axe DevTools, registros das medições de contraste e capturas de tela dos testes de navegação por teclado.
+- **Status:** pendente de validação em ambiente de homologação, até a execução dos testes.
 
 ## RNF05 · Proteção de Dados Pessoais e Direitos do Titular (LGPD) {#rnf05}
 
@@ -182,7 +191,7 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Categoria:** Usabilidade
 
-**MVP:** Evolutivos
+**MVP:** Associados a RFs do MVP
 
 **Descrição:** A aplicação web deve exibir um indicador visual de progresso dinâmico (com porcentagem de 1% a 99%) durante a submissão do vídeo, informando o estado em tempo real até ao término (100%).
 
@@ -301,9 +310,9 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Categoria:** Desempenho
 
-**MVP:** Evolutivos
+**MVP:** Associados a RFs do MVP
 
-**Descrição:** As telas de consulta de histórico, perfil e gráficos de evolução do atleta devem carregar completamente em até 5 segundos sob simulação de limitação de rede (throttling em perfil Fast 4G no DevTools dos navegadores homologados) e sob carga nominal de até 50 requisições simultâneas ao servidor.
+**Descrição:** As telas de consulta do histórico de planejamentos e dos feedbacks recebidos pelo atleta, contempladas no MVP, devem carregar completamente em até 5 segundos, sob simulação de limitação de rede (perfil Fast 4G no DevTools dos navegadores homologados) e carga nominal de até 50 requisições simultâneas ao servidor.
 
 **Origem e perfis:**
 
@@ -312,15 +321,23 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Verificação e validação:**
 
-- **Verificação (Métrica):** Testes de desempenho combinando simulação de rede em perfil `Fast 4G` no DevTools dos navegadores homologados (RNF03) e teste de carga com `50` requisições simultâneas (ex.: k6/Locust), comprovando tempo total de carregamento completo (`Load` / renderização dos dados e gráficos) `≤ 5,0 s` no percentil 95 (`p95`) e `0%` de erros HTTP `5xx`.
-- **Validação (Justificativa):** Assegura que consultas frequentes de histórico, perfil e evolução física permaneçam responsivas mesmo em conexões móveis e durante picos simultâneos de uso em horários de treino.
+- **Verificação (Métrica):** Testes de desempenho combinando simulação de rede em perfil `Fast 4G` no DevTools dos navegadores homologados (RNF03) e teste de carga com `50` requisições simultâneas (ex.: k6/Locust), comprovando tempo total de carregamento completo das consultas de histórico de planejamentos e feedbacks `≤ 5,0 s` no percentil 95 (`p95`) e `0%` de erros HTTP `5xx`.
+- **Validação (Justificativa):** Assegura que as consultas de histórico de planejamentos e feedbacks recebidos permaneçam responsivas em conexões móveis e durante períodos de uso simultâneo.
 
 **Checklist estruturado:**
 
-- [ ] As telas de histórico, perfil e gráficos de evolução carregam completamente em até 5 segundos sob perfil Fast 4G nos navegadores homologados (RNF03)
-- [ ] A API mantém tempo de resposta dentro do orçamento e sem falhas HTTP 5xx sob carga nominal de 50 requisições simultâneas
-- [ ] Consultas de histórico e métricas de evolução utilizam paginação ou agregação otimizada para evitar gargalos de payload e banco de dados
-- [ ] Os parâmetros e resultados dos testes de desempenho (Fast 4G e 50 req/s) estão documentados e reproduzíveis
+- [ ] A consulta do histórico de planejamentos carrega completamente em até 5 segundos sob perfil Fast 4G nos navegadores homologados (RNF03)
+- [ ] A consulta dos feedbacks recebidos carrega completamente em até 5 segundos sob perfil Fast 4G nos navegadores homologados (RNF03)
+- [ ] A API mantém tempo de resposta dentro do limite estabelecido e sem falhas HTTP 5xx sob carga de 50 requisições simultâneas
+- [ ] Os parâmetros e resultados dos testes de desempenho (Fast 4G e 50 requisições simultâneas) estão documentados e reproduzíveis
+
+**Registro de evidências da verificação:**
+
+- **Método:** execução de testes de desempenho nas consultas de histórico de planejamentos e feedbacks, utilizando throttling Fast 4G no DevTools e ferramenta de teste de carga (k6 ou Locust) com 50 requisições simultâneas. Medição do tempo de carregamento completo no percentil 95 (p95) e verificação de erros HTTP 5xx.
+- **Ambiente:** ambiente de homologação do MVP, com navegadores homologados, dados representativos e servidor configurado para os testes de carga.
+- **Resultado esperado:** tempo de carregamento completo de até 5 segundos no p95 e ausência de erros HTTP 5xx durante os testes.
+- **Evidências:** relatórios dos testes de carga, registros de tempo de carregamento, configurações de throttling e logs de respostas HTTP.
+- **Status:** pendente de validação em ambiente de homologação, até a execução dos testes.
 
 ## RNF12 · Integridade e Consistência na Catalogação de Exercícios {#rnf12}
 
@@ -350,6 +367,7 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 - [ ] Após cadastrar ou editar um exercício, os dados atualizados (nome, objetivo e fundamento) refletem imediatamente nas consultas
 - [ ] A exclusão de um exercício remove-o imediatamente das listagens de busca e filtro sem gerar erros ou referências quebradas
 - [ ] Consultas por nome e filtragem por fundamento retornam exatamente os registros ativos correspondentes sem duplicidades
+
 
 ## RNF13 · Armazenamento Isolado e Proteção de Mídias {#rnf13}
 
@@ -382,7 +400,16 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 - [ ] Requisições de acesso feitas por usuários sem vínculo ativo aluno-professor são bloqueadas com HTTP 403
 - [ ] A exclusão da conta ou solicitação do titular remove definitivamente o arquivo do storage em nuvem
 
+**Registro de evidências da verificação:**
+
+- **Método:** inspeção da configuração do bucket e das políticas de acesso; teste de upload e consulta por usuário autorizado e não autorizado; inspeção do protocolo de comunicação; e teste de exclusão da mídia.
+- **Ambiente:** ambiente de homologação do MVP, com serviço de armazenamento de objetos configurado para reproduzir as condições de produção.
+- **Resultado esperado:** atendimento integral às métricas e aos itens do checklist acima.
+- **Evidências:** registros de configuração do armazenamento, respostas HTTP dos testes de autorização, comprovação da criptografia e registros do teste de exclusão.
+- **Status:** pendente de validação em ambiente de homologação, até a execução dos testes.
+
 ## RNF14 · Limites de Duração e Tamanho no Envio de Vídeos {#rnf14}
+
 
 **Categoria:** Suportabilidade / Usabilidade
 
@@ -529,3 +556,11 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 - [ ] Vídeos-base cadastrados pelo professor na biblioteca (RN14) e vídeos enviados pelos atletas permanecem recuperáveis após reinicializações
 - [ ] A aplicação de migrações de banco de dados preserva os registros existentes sem perda de dados
 - [ ] Operações de exclusão mantêm a integridade referencial do histórico conforme a RN13
+
+**Registro de evidências da verificação:**
+
+- **Método:** execução de ciclo controlado de reinicialização e redeploy dos serviços; conferência da integridade dos registros no PostgreSQL; verificação da recuperação dos vídeos no Supabase Storage; e execução de operações de exclusão para verificar a integridade referencial.
+- **Ambiente:** ambiente de homologação do MVP, com PostgreSQL e Supabase Storage configurados conforme a arquitetura da aplicação.
+- **Resultado esperado:** 100% dos registros estruturados preservados, 100% dos vídeos de teste recuperáveis após reinicialização e redeploy e nenhuma referência quebrada após operações de exclusão.
+- **Evidências:** registros de execução dos testes, consultas de conferência no PostgreSQL, comprovação da recuperação dos vídeos no Supabase Storage e resultados dos testes de exclusão.
+- **Status:** pendente de validação em ambiente de homologação, até a execução dos testes.

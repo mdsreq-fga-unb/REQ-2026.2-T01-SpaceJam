@@ -1,4 +1,4 @@
-# Critérios de aceitação
+﻿# Critérios de aceitação
 
 Os critérios também podem ser consultados dentro das fichas do catálogo. Esta página reúne seus registros de forma individualizada por história de usuário e eliminando agrupamentos.
 
@@ -169,7 +169,7 @@ Os critérios também podem ser consultados dentro das fichas do catálogo. Esta
 
 ## US42 — Enviar vídeo de execução {#ca-us42}
 <div id="ca-us42-01" class="sj-criterion"><p><strong>CA01 (Restrições de Submissão):</strong> Dado que o aluno faz upload de vídeo, Quando o arquivo excede 100MB, 60 segundos ou formato inválido, Então o sistema bloqueia e exibe erro (<a href="../requisitos_nao_funcionais/#rnf06">RNF06</a>, <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a>).</p></div>
-<div id="ca-us42-02" class="sj-criterion"><p><strong>CA02 (Progresso Visual):</strong> Dado que o arquivo cumpre as regras, Quando o upload é realizado, Então exibe barra de progresso de 1% a 99% (<a href="../requisitos_nao_funcionais/#rnf07">RNF07</a>, <a href="../requisitos_nao_funcionais/#rnf13">RNF13</a>).</p></div>
+<div id="ca-us42-02" class="sj-criterion"><p><strong>CA02 (Progresso Visual):</strong> Dado que o arquivo cumpre as regras técnicas, Quando o upload é iniciado, Então a interface exibe o progresso dinâmico de 1% a 99% e indica 100% somente após a conclusão bem-sucedida do envio (<a href="../requisitos_nao_funcionais/#rnf07">RNF07</a>).</p></div>
 
 ## US43 — Substituir vídeo enviado {#ca-us43}
 <div id="ca-us43-01" class="sj-criterion"><p><strong>CA01 (Bloqueio por Avaliação):</strong> Dado que o aluno deseja substituir o vídeo enviado, Quando o treinador já registrou feedback, Então o botão fica inativo (<a href="../regras_negocio/#rn10">RN10</a>).</p></div>
