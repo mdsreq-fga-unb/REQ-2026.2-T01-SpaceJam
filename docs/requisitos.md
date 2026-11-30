@@ -197,7 +197,7 @@
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador registre o histórico de lesões do aluno.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
-<p id="us11" class="sj-story"><strong>US11</strong> Como treinador, quero editar o histórico de lesões, objetivos e dados de aptidão física no perfil dos meus alunos, para manter a avaliação clínica deles atualizada e segura.</p>
+<p id="us11" class="sj-story"><strong>US11</strong> Como treinador, quero registrar o histórico de lesões no perfil dos meus alunos, para manter a avaliação clínica deles atualizada e segura.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP1</a><br>Treinador</p></div>
@@ -345,9 +345,9 @@
 <summary><span class="sj-requirement-id">RF2302</span><span class="sj-requirement-name">Editar planejamento de treino</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite o planejamento de treino de cada aluno.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite o nome do planejamento vigente de cada aluno e remova treinos ainda não executados. Planejamentos que já foram para o histórico não podem ser editados.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
-<p id="us19" class="sj-story"><strong>US19</strong> Como treinador, quero modificar o planejamento de treino já cadastrado, para corrigir possíveis erros ou realizar ajustes de volume de exercícios.</p>
+<p id="us19" class="sj-story"><strong>US19</strong> Como treinador, quero editar o nome do planejamento vigente e remover treinos que ainda não foram executados, para corrigir erros e ajustar o volume de treinos do aluno.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE 2 - CP3</a><br>Treinador</p></div>
