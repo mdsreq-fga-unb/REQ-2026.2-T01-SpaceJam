@@ -230,6 +230,13 @@ describe('Preferências de privacidade (CA04 / RNF16)', () => {
     expect(document.cookie).toBe('')
   })
 
+  it('leva o foco à seção de cookies ao abrir a Política de Privacidade', async () => {
+    const { pessoa } = sessao(aluno)
+    await pessoa.click(await screen.findByRole('link', { name: 'Política de Privacidade' }))
+    expect(window.location.hash).toBe('#cookies')
+    expect(document.activeElement?.id).toBe('cookies')
+  })
+
   it('permite, salva com confirmação e depois revoga', async () => {
     const { pessoa } = sessao(aluno)
     await screen.findByRole('heading', { name: 'Preferências de privacidade' })

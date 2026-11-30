@@ -1,5 +1,5 @@
-import { Fragment } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Fragment, useEffect } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { CascaTermos } from './CascaTermos'
 import {
   contarPendencias,
@@ -48,11 +48,21 @@ function Bloco({ bloco }: { bloco: BlocoDocumento }) {
  */
 export function DocumentoLegalPage({ documento: chave }: { documento: keyof typeof DOCUMENTOS }) {
   const navegar = useNavigate()
+  const { hash } = useLocation()
   const documento: DocumentoLegal = DOCUMENTOS[chave]
   const outro = chave === 'termos' ? POLITICA_DE_PRIVACIDADE : TERMOS_DE_USO
   const pendencias = contarPendencias(documento)
   const { documentos } = useTermosVigentes()
   const versaoDivergente = documentos && documentos.versao !== VERSAO_DOCUMENTOS_LEGAIS
+
+  useEffect(() => {
+    const secao = documento.secoes.find(item => '#' + item.id === hash)
+    const alvo = secao && document.getElementById(secao.id)
+    if (!alvo) return
+
+    alvo.focus({ preventScroll: true })
+    alvo.scrollIntoView?.()
+  }, [documento, hash])
 
   function voltar() {
     // Aberta pelo link do aceite (nova aba), a página só tem a si mesma no histórico.
@@ -93,7 +103,7 @@ export function DocumentoLegalPage({ documento: chave }: { documento: keyof type
         <ol>{documento.secoes.map(secao => <li key={secao.id}><a href={`#${secao.id}`}>{secao.titulo}</a></li>)}</ol>
       </nav>
 
-      {documento.secoes.map(secao => <section key={secao.id} id={secao.id} className="termos-doc__secao" aria-labelledby={`${secao.id}-titulo`}>
+      {documento.secoes.map(secao => <section key={secao.id} id={secao.id} tabIndex={-1} className="termos-doc__secao" aria-labelledby={`${secao.id}-titulo`}>
         <h2 id={`${secao.id}-titulo`}>{secao.titulo}</h2>
         {secao.blocos.map((bloco, indice) => <Bloco key={indice} bloco={bloco} />)}
       </section>)}

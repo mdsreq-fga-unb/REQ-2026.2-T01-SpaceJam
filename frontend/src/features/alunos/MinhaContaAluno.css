@@ -223,7 +223,7 @@
   margin: 24px auto 0;
 }
 
-.conta-aluno__acoes button {
+.conta-aluno__acoes > :is(button, a) {
   height: 48px;
   min-height: 48px;
   padding: 11px 16px;
@@ -234,6 +234,7 @@
   font-size: 16px;
   line-height: 24px;
   text-align: center;
+  text-decoration: none;
 }
 
 .conta-aluno__acoes button:disabled {
@@ -509,7 +510,7 @@ body:has(.conta-aluno),
     margin: 24px 0 0;
   }
 
-  .conta-aluno__acoes button {
+  .conta-aluno__acoes > :is(button, a) {
     width: 100%;
     min-width: 0;
     height: auto;

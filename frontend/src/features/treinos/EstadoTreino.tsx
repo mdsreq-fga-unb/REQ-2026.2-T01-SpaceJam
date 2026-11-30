@@ -54,7 +54,7 @@ function CartaoAluno({ contexto, status }: { contexto: ContextoTreino; status: E
   return (
     <section className="treino-hero" aria-label="Progresso do treino">
       <img className="treino-hero-quadra" src="/treinos/quadra.svg" width="151" height="195" alt="" />
-      <span className="treino-hero-selo">
+      <span className="treino-hero-selo estado-treino-cor" data-status={status}>
         <span aria-hidden="true">● </span>{status === 'feito' ? 'FEITO · EM AVALIAÇÃO' : rotulos[status].toUpperCase()}
       </span>
       <h2>{nome}</h2>
@@ -110,7 +110,7 @@ export function EstadoTreino({
 
   const voltarAoPlanejamento = onVoltarPlanejamento && (
     <button className="treino-botao" type="button" onClick={onVoltarPlanejamento}>
-      Voltar ao planejamento
+      {aluno ? 'Voltar aos treinos' : 'Voltar ao planejamento'}
     </button>
   )
 
@@ -134,7 +134,7 @@ export function EstadoTreino({
   const tituloDoTreino = contexto?.titulo || contexto?.nome || 'Treino'
   const resumoTreinador = [contexto?.alunoNome, tituloDoTreino].filter(Boolean).join(' · ')
   const erroEnvio = erro && <p className="treino-erro" role="alert">{erro}</p>
-  const selo = <span className="treino-selo" data-status={estado}>{rotulos[estado]}</span>
+  const selo = <span className="treino-selo estado-treino-cor" data-status={estado}>{rotulos[estado]}</span>
 
   if (!aluno && tela === 'confirmar' && estado !== 'concluido' && onConcluir) {
     return (

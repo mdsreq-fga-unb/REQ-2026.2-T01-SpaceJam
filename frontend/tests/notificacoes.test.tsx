@@ -127,8 +127,10 @@ describe('US48 CA01 — atualização periódica da contagem', () => {
       [CONTAGEM]: { status: 401, corpo: { detail: 'Sessão expirada.', code: 'NAO_AUTENTICADO' } },
     })
     await waitFor(() => expect(chamadas(fetch, CONTAGEM)).toBe(1))
+    // A chamada já foi registrada, mas o 401 ainda precisa ser processado pelo provedor.
+    await act(async () => { await vi.advanceTimersByTimeAsync(0) })
 
-    await act(async () => { vi.advanceTimersByTime(INTERVALO_NOTIFICACOES_MS * 3) })
+    await act(async () => { await vi.advanceTimersByTimeAsync(INTERVALO_NOTIFICACOES_MS * 3) })
     act(() => definirVisibilidade('visible'))
 
     expect(chamadas(fetch, CONTAGEM)).toBe(1)

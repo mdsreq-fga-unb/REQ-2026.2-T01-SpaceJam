@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { BotaoSubstituirVideo } from './BotaoSubstituirVideo'
 import { TEXTO_LIMITES, formatarDuracao } from './verificacaoVideo'
 import {
-  caminhoEnvio, caminhoMeusVideos, caminhoVideo, formatarDiaMes, quemAvalia, rotuloDoModo, textoDoBloqueio,
+  caminhoEnvio, caminhoVideo, formatarDiaMes, quemAvalia, rotuloDoModo, textoDoBloqueio,
   textoDoStatus, type SituacaoEnvio, type VideoExecucao,
 } from './videosApi'
 import './Videos.css'
@@ -28,7 +28,6 @@ export function CartaoVideoExecucao({
   aluno, treinoId, exercicioId, treinadorNome, video, envio, aviso, esconderFeedback,
 }: CartaoVideoExecucaoProps) {
   const titulo = useId()
-  const descricaoAvaliado = useId()
   const motivoBloqueio = useId()
   const treinador = quemAvalia(treinadorNome)
   const podeEnviar = aluno && envio?.permitido && envio.modo
@@ -64,22 +63,10 @@ export function CartaoVideoExecucao({
         </p>
       )}
 
-      {aluno && envio?.modo === 'NOVA_TENTATIVA' && (
-        video?.status === 'AVALIADO' ? (
-          <div className="treino-cartao treino-aviso video-cartao-bloqueio" role="note">
-            <h3>Vídeo avaliado</h3>
-            <p id={descricaoAvaliado}>
-              O vídeo desta avaliação permanece no histórico. Ele não pode ser substituído depois do feedback.
-            </p>
-            <button className="treino-botao" type="button" disabled aria-describedby={descricaoAvaliado}>
-              Substituir vídeo avaliado
-            </button>
-          </div>
-        ) : (
-          <p className="video-cartao-nota">
-            O exercício foi devolvido para correção. Envie uma nova tentativa: a anterior fica no histórico com o feedback.
-          </p>
-        )
+      {podeEnviar && envio.modo === 'NOVA_TENTATIVA' && (
+        <p className="video-cartao-nota">
+          O exercício foi devolvido para correção. Envie uma nova tentativa: a anterior fica no histórico com o feedback.
+        </p>
       )}
       {bloqueio && (
         <div className="treino-cartao treino-aviso video-cartao-bloqueio" role="note">
@@ -107,7 +94,6 @@ export function CartaoVideoExecucao({
             {aluno ? 'Ver vídeo enviado' : 'Assistir ao vídeo do aluno'}
           </Link>
         )}
-        {aluno && <Link className="treino-botao" to={caminhoMeusVideos}>Meus vídeos</Link>}
       </div>
     </section>
   )

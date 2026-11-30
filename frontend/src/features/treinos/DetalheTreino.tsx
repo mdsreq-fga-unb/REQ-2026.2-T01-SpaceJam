@@ -208,7 +208,7 @@ export function DetalheTreino({
           )}
           {treinoId !== undefined && videoExecucao !== undefined && (
             <CartaoVideoExecucao aluno={aluno} treinoId={treinoId} exercicioId={id} treinadorNome={treinadorNome}
-              video={videoExecucao} envio={envioVideo} aviso={avisoVideo} />
+              video={videoExecucao} envio={envioVideo} aviso={avisoVideo} esconderFeedback={aluno} />
           )}
           {(selecionado.dificuldade !== undefined || feedbackSelecionado !== undefined) && (
             <div className="registros-pilha">

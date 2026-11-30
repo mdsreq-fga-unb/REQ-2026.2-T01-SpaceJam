@@ -98,21 +98,6 @@
   line-height: 20px;
 }
 
-.detalhes-planejamento__cartao[data-status='EM_ANDAMENTO'] .detalhes-planejamento__status,
-.detalhes-planejamento__cartao[data-status='CORRIGIR_REFAZER'] .detalhes-planejamento__status {
-  background: #402520;
-  color: #ffb092;
-}
-
-.detalhes-planejamento__cartao[data-status='FEITO'] .detalhes-planejamento__status {
-  background: #3a2a1c;
-  color: #ffc59a;
-}
-
-.detalhes-planejamento__cartao[data-status='CONCLUIDO'] .detalhes-planejamento__status {
-  background: #20382c;
-  color: #b6ebc6;
-}
 
 .detalhes-planejamento__link {
   color: #ff9a6c;

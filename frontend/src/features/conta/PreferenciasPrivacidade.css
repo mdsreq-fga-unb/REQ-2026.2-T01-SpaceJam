@@ -22,9 +22,19 @@
 .privacidade__formulario {
   display: grid;
   gap: 24px;
+}
+
+.privacidade__formulario,
+.privacidade__dados {
   max-width: 600px;
   min-width: 0;
   margin-top: 24px;
+}
+
+.privacidade .conta-aluno__conteudo a {
+  color: var(--conta-laranja);
+  text-decoration: underline;
+  text-underline-offset: .18em;
 }
 
 .privacidade__opcionais { display: grid; gap: 12px; min-width: 0; }

@@ -111,7 +111,7 @@ export function TreinadorDetalhesPlanejamento() {
                     <article className="detalhes-planejamento__cartao" data-status={treino.status}>
                       <strong>{treino.nome}</strong>
                       <span>
-                        <span className="detalhes-planejamento__status">{rotuloDoTreino(treino)}</span>
+                        <span className="detalhes-planejamento__status estado-treino-cor" data-status={treino.status}>{rotuloDoTreino(treino)}</span>
                         {' · '}{quantidadeDeExercicios(treino.total_exercicios)}
                       </span>
                       <Link className="detalhes-planejamento__link" to={'/treinos/' + treino.id}

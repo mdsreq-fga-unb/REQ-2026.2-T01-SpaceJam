@@ -32,7 +32,7 @@ function prescricaoDoExercicio(exercicio: ExercicioPrescrito) {
 }
 
 function StatusDoTreino({ treino }: { treino: TreinoPrescrito }) {
-  return <span className="meu-planejamento__status" data-status={treino.status}>{treino.status_display}</span>
+  return <span className="meu-planejamento__status estado-treino-cor" data-status={treino.status}>{treino.status_display}</span>
 }
 
 function ListaDeTreinos({ planejamento }: { planejamento: PlanejamentoDoAluno | null }) {

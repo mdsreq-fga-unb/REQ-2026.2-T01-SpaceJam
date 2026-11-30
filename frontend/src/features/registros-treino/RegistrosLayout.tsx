@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { MarcaV2, MenuPrincipal, type LinksMenu } from '../../components/NavegacaoV2'
 import type { Usuario } from '../../types/usuario'
 import '@fontsource/barlow/latin-400.css'
 import '@fontsource/barlow/latin-500.css'
@@ -10,13 +11,8 @@ import './Registros.css'
 export type UsuarioRegistros = Pick<Usuario, 'id' | 'papel'> &
   Partial<Pick<Usuario, 'first_name' | 'last_name' | 'apelido'>>
 
-type Secao = 'Alunos' | 'Treinos' | 'Histórico' | 'Feedbacks' | 'Biblioteca' | 'Conta'
-export type LinksRegistros = Partial<Record<Secao, string>>
-
-const secoes = {
-  ALUNO: ['Treinos', 'Histórico', 'Feedbacks', 'Conta'],
-  TREINADOR: ['Alunos', 'Treinos', 'Biblioteca', 'Conta'],
-} as const
+type Secao = keyof LinksMenu
+export type LinksRegistros = LinksMenu
 
 interface RegistrosLayoutProps {
   usuario?: UsuarioRegistros
@@ -44,24 +40,10 @@ export function RegistrosLayout({
     <div className={['conta-aluno', 'registros-layout', !usuario && 'registros-layout--visitante'].filter(Boolean).join(' ')}>
       <a className="registros-pular" href={'#' + conteudo}>Pular para o conteúdo principal</a>
       <header className="conta-aluno__cabecalho">
-        <div className="conta-aluno__marca">
-          <picture className="conta-aluno__logo-v2">
-            <source media="(min-width: 900px)" srcSet="/space-jam-logo-v2-desktop.png" />
-            <img src="/space-jam-logo-v2-mobile.png" alt="" width="36" height="38" />
-          </picture>
-          <span className="conta-aluno__nome-marca">SPACE JAM</span>
-        </div>
+        <MarcaV2 className="conta-aluno__marca" />
         {usuario && (
           <>
-            <nav className="conta-aluno__navegacao" aria-label={'Seções · ' + perfil}>
-              {secoes[usuario.papel].map(secao => {
-                if (secao === ativo) return <span key={secao} aria-current="page">{secao}</span>
-                const destino = links?.[secao]
-                return destino
-                  ? <a key={secao} href={destino}>{secao}</a>
-                  : <span key={secao} aria-disabled="true">{secao}</span>
-              })}
-            </nav>
+            <MenuPrincipal className="conta-aluno__navegacao" papel={usuario.papel} secao={ativo} links={links} />
             <div className="conta-aluno__usuario">
               <span className="conta-aluno__nome-curto">{usuario.first_name || usuario.apelido || perfil}</span>
               <div className="conta-aluno__perfil-desktop"><strong>{nome}</strong><span>{perfil}</span></div>

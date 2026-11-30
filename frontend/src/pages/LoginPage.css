@@ -257,9 +257,9 @@ body:has(.login-v2),
 }
 
 .login-v2__erro {
-  border-color: #f4d5dc;
-  background: #350716;
-  color: #f4d5dc;
+  border-color: #e7a59b;
+  background: #362021;
+  color: #ffcec5;
 }
 
 .login-v2__aviso {

@@ -1,3 +1,4 @@
+import { MarcaV2, MenuPrincipal } from '../../components/NavegacaoV2'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import type { Usuario } from '../../types/usuario'
@@ -58,13 +59,7 @@ export function AlunosAcompanhados({
   }
 
   const marca = (
-    <div className="sj52__marca">
-      <picture className="sj52__marca-imagem">
-        <source media="(min-width: 900px)" srcSet="/space-jam-logo-v2-desktop.png" />
-        <img src="/space-jam-logo-v2-mobile.png" alt="" width="36" height="38" />
-      </picture>
-      <span>SPACE JAM</span>
-    </div>
+    <MarcaV2 className="sj52__marca" />
   )
 
   return (
@@ -74,12 +69,7 @@ export function AlunosAcompanhados({
       </a>
       <aside className="sj52__lateral">
         {marca}
-        <nav className="sj52__menu" aria-label="Menu do treinador">
-          <span aria-current="page">Alunos</span>
-          <Link to="/treinador/planejamentos">Treinos</Link>
-          <Link to="/exercicios">Biblioteca</Link>
-          <Link to="/">Conta</Link>
-        </nav>
+        <MenuPrincipal className="sj52__menu" papel="TREINADOR" secao="Alunos" rotulo="Menu do treinador" />
         <div className="sj52__usuario-lateral">
           <strong>{nomeTreinador}</strong>
           <span>Treinador</span>
@@ -199,12 +189,7 @@ export function AlunosAcompanhados({
         </main>
       </div>
 
-      <nav className="sj52__navegacao-mobile" aria-label="Seções do treinador">
-        <span aria-current="page">Alunos</span>
-        <Link to="/treinador/planejamentos">Treinos</Link>
-        <Link to="/exercicios">Biblioteca</Link>
-        <Link to="/">Conta</Link>
-      </nav>
+      <MenuPrincipal className="sj52__navegacao-mobile" papel="TREINADOR" secao="Alunos" rotulo="Seções do treinador" />
     </div>
   )
 }

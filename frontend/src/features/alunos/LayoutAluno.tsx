@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router'
+import { MarcaV2, MenuPrincipal } from '../../components/NavegacaoV2'
 import type { Usuario } from '../../types/usuario'
 import { SinoNotificacoes } from '../notificacoes/SinoNotificacoes'
 import './MinhaContaAluno.css'
@@ -17,22 +17,9 @@ export function LayoutAluno({ usuario, secao, children }: LayoutAlunoProps) {
   return (
     <div className="conta-aluno">
       <header className="conta-aluno__cabecalho">
-        <div className="conta-aluno__marca">
-          <picture className="conta-aluno__logo-v2">
-            <source media="(min-width: 900px)" srcSet="/space-jam-logo-v2-desktop.png" />
-            <img src="/space-jam-logo-v2-mobile.png" alt="" width="36" height="38" />
-          </picture>
-          <span className="conta-aluno__nome-marca">SPACE JAM</span>
-        </div>
-
+        <MarcaV2 className="conta-aluno__marca" />
         <SinoNotificacoes />
-
-        <nav className="conta-aluno__navegacao" aria-label="Seções do sistema">
-          <Link to="/treinos" aria-current={secao === 'Treinos' ? 'page' : undefined}>Treinos</Link>
-          <Link to="/historico">Histórico</Link>
-          <Link to="/feedbacks">Feedbacks</Link>
-          <Link to="/" aria-current={secao === 'Conta' ? 'page' : undefined}>Conta</Link>
-        </nav>
+        <MenuPrincipal className="conta-aluno__navegacao" papel="ALUNO" secao={secao} rotulo="Seções do sistema" />
 
         <div className="conta-aluno__usuario">
           <span className="conta-aluno__nome-curto">{nomeCurto}</span>

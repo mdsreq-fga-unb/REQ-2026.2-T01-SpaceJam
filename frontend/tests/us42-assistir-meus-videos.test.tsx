@@ -51,6 +51,9 @@ describe('US42 — assistir ao vídeo enviado (CA04)', () => {
       .toHaveAttribute('href', '/treinos/14/exercicios/42/video?tentativa=1')
     expect(screen.getByRole('link', { name: 'Enviar nova tentativa' }))
       .toHaveAttribute('href', '/treinos/14/exercicios/42/video/enviar')
+    expect(screen.getByRole('link', { name: 'Voltar ao exercício' }))
+      .toHaveAttribute('href', '/treinos/14?exercicio=42')
+    expect(screen.queryByRole('link', { name: 'Meus vídeos' })).not.toBeInTheDocument()
   })
 
   it('consulta uma tentativa anterior sem oferecer novo envio', async () => {
