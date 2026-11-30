@@ -233,6 +233,14 @@ O aviso do exercício devolvido foi corrigido no [PR #151](https://github.com/md
 
 No commit da confirmação, passaram 460 testes de frontend, com 13 ignorados. Lint e build de produção passaram.
 
+#### Tentativa de medir a reprodução no ambiente de entrega {#reproducao-video-hospedada}
+
+Em 30/11/2026, o endereço de demonstração compartilhado pela equipe via Cloudflare Tunnel não resolveu no DNS local nem no resolvedor público consultado (`NXDOMAIN`). O [GitHub Pages do projeto](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/) respondeu com HTTP 200 e publicou a documentação. O GitHub registrava apenas o ambiente `github-pages` e a consulta não encontrou um endereço alternativo confirmado para o aplicativo.
+
+O aplicativo ainda não foi publicado no ambiente de entrega. A medição ficou **pendente de hospedagem** e o tempo até o primeiro quadro é desconhecido. Os ensaios locais de upload e de carregamento das telas não fornecem essa medida.
+
+Com a instância disponível, abrir um vídeo fictício por **Meus vídeos** ([US55 CA03](criterios_aceitacao.md#ca-us55-03)) e medir, com o cache desativado e Fast 4G, o intervalo entre a ação de abrir e reproduzir o vídeo e o primeiro quadro efetivamente apresentado. Registrar a versão publicada, o tamanho do arquivo e os tempos por tentativa. O alvo de 5 segundos para esse ensaio de reprodução é distinto do escopo da [RNF10](requisitos_nao_funcionais.md#rnf10), que mede o carregamento completo de telas sob concorrência.
+
 ### Retornos do cliente e DoD06 {#retornos-cliente}
 
 As atas preservam retornos do cliente nas datas registradas. A correspondência abaixo é por significado; não constitui aceite de todas as condições das fichas atuais.
