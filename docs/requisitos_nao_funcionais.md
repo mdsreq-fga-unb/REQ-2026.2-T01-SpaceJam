@@ -289,7 +289,7 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 - [ ] As telas de histórico, perfil e gráficos de evolução carregam completamente em até 5 segundos sob perfil Fast 4G nos navegadores homologados (RNF03)
 - [ ] A API mantém tempo de resposta dentro do orçamento e sem falhas HTTP 5xx sob carga nominal de 50 requisições simultâneas
 - [ ] Consultas de histórico e métricas de evolução utilizam paginação ou agregação otimizada para evitar gargalos de payload e banco de dados
-- [ ] Os parâmetros e resultados dos testes de desempenho (Fast 4G e 50 req/s) estão documentados e reproduzíveis
+- [ ] Os parâmetros e resultados dos testes de desempenho (Fast 4G e 50 requisições simultâneas) estão documentados e reproduzíveis
 
 ## RNF11 · Integridade e Consistência na Catalogação de Exercícios {#rnf11}
 
