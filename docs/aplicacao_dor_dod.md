@@ -75,7 +75,7 @@ O registro de preparação datado de 08/11 informa que antecedeu o levantamento.
 | DoD05 | Publicação e disponibilidade conferidas. O PR #74 foi integrado em `docs`, o deploy foi concluído e os três destinos foram verificados em 27/11. O registro ainda precisa identificar a atribuição da conferência. [Evidência de publicação](#dod05-publicacao). |
 | DoD06 | Não se aplica à análise delimitada: ela não altera compromissos nem apresenta requisitos como validados. Qualquer decisão posterior de escopo exige o retorno pertinente. |
 
-**Resultado:** entrega documental executada, com conclusão pelo DoD pendente de revisão e disponibilidade. A existência deste registro não comprova aprovação da equipe ou aceite do cliente.
+**Resultado:** análise executada e publicação conferida. A conclusão pelo DoD depende da revisão independente e do registro de quem conferiu a publicação.
 
 ## Conferência atual {#conferencia-atual}
 
@@ -265,11 +265,13 @@ O registro de conformidade da dupla, compartilhado em 28/11, relaciona escopo, c
 | Aceite de ambiente | Resultado registrado | Verificação restante |
 | --- | --- | --- |
 | [US51 CA04](criterios_aceitacao.md#ca-us51-04) | 50 consultas simultâneas à API em rede local, com 100 respostas HTTP válidas e máximo de 2,42 s. | Medir o carregamento da tela completa no ambiente de entrega, com Fast 4G e as condições da RNF10. |
-| [US64 CA03](criterios_aceitacao.md#ca-us64-03) | A exclusão removeu o registro do vídeo do PostgreSQL e o arquivo do armazenamento simulado. | Após integrar a US42, repetir com conta fictícia e vídeo no Supabase. Confirmar a remoção e a perda de acesso. |
+| [US64 CA03](criterios_aceitacao.md#ca-us64-03) | A exclusão removeu o registro do vídeo do PostgreSQL e o arquivo do armazenamento simulado. | Com a US42 no ambiente de entrega, repetir com conta fictícia e vídeo no Supabase. Confirmar a remoção e a perda de acesso. |
 
 O merge comprova a integração do código à `develop`. Os dois aceites permanecem pendentes no DoD do produto. Os compromissos de RNFs e o recorte de MVP seguem [em conciliação](#conciliacao-rnfs).
 
 ### #126 · Verificação de correções e validação com o cliente {#verificacao-validacao-126}
+
+Em 27/11/2026, Luiz comparou catálogo, regras, critérios e representação informal da branch `docs` no commit `be5c5f4`. A verificação interna abaixo registra achados, correções e pontos a retestar. A demonstração ao cliente foi registrada separadamente. [Versão documental examinada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/tree/be5c5f43c0d4c9b2a946088de0fe4aaeda0e8a74/docs)
 
 | Achado | Correção ou encaminhamento | Verificação e situação |
 | --- | --- | --- |
@@ -277,7 +279,9 @@ O merge comprova a integração do código à `develop`. Os dois aceites permane
 | Na revisão da [US19 CA03](criterios_aceitacao.md#ca-us19-03), confirmar uma remoção já persistia a exclusão antes de salvar. | A remoção passa a valer ao salvar. Cancelar descarta a alteração. | O PR #142 testou remoção seguida de cancelamento, persistência ao salvar e preservação do feedback do aluno. A suíte de treinos registrou 140 testes aprovados com PostgreSQL. [PR #142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/142) |
 | O cenário narrativo atribuía ao atleta o estado “Concluído”. A RN06 descreve estados por exercício e a RN07 descreve estados por treino. | O cenário passa a distinguir a dificuldade por exercício, o treino marcado como “Feito” pelo aluno e a conclusão pelo treinador. | A [representação atualizada](representacao_informal.md#2-historias-do-dia-a-dia) aponta para os critérios de US13, US29 e US15. Falta conciliar os estados nos demais artefatos. [PR #132](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/132) · [PR #145](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/145) |
 
-A devolutiva de 22/11 aprova o visual do primeiro protótipo apresentado. Em 29/11, Thiago demonstrou o aplicativo nos perfis de treinador e aluno. Lucas comentou o exemplo de exercício, a associação de erros e orientações e a possibilidade de reaproveitar treinos inteiros. O [registro da reunião](atas/2026-11-29-demonstracao-incremento.md) identifica os participantes e vincula os fluxos e encaminhamentos às minutagens da gravação. Ainda falta registrar o commit e o endereço da versão exibida, vincular o retorno ao RAD e registrar os resultados das tarefas executadas por Lucas na versão de entrega. [Roteiro RAD da equipe](https://docs.google.com/document/d/1pVuvSq5PfPDG7rpzu4ueUvvtmoXinEzKwGMjECMtsxI/edit) · [Primeiro protótipo](https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=133-873) · [Issue #126](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/126)
+**Critérios e referências a acompanhar.** O [CA01 da US29](criterios_aceitacao.md#ca-us29-01) verifica o resultado de marcar o treino como “Feito”. O [CA02 da US21](criterios_aceitacao.md#ca-us21-02) verifica a listagem dos planejamentos anteriores com seus treinos. Os demais critérios cobrem desempenho, lista vazia e acesso. O [catálogo](requisitos.md#rf1215) preserva RF01211 como código histórico. A US11 atual trata de lesões e aptidão. A conclusão pelo treinador se relaciona a RF1215/US15 e a marcação pelo aluno a RF2312/US29. Falta conciliar as referências restantes em regras, fichas e representações. [RN06](regras_negocio.md#rn06) · [RN07](regras_negocio.md#rn07) · [US11](criterios_aceitacao.md#ca-us11) · [US15](criterios_aceitacao.md#ca-us15) · [RF2312](requisitos.md#rf2312)
+
+**Validação com o cliente.** A devolutiva de 22/11 aprova o visual do primeiro protótipo apresentado. Em 29/11, Thiago demonstrou o aplicativo nos perfis de treinador e aluno. Lucas comentou o exemplo de exercício, a associação de erros e orientações e a possibilidade de reaproveitar treinos inteiros. O [registro da reunião](atas/2026-11-29-demonstracao-incremento.md) identifica os participantes e vincula os fluxos e encaminhamentos às minutagens da gravação. Ainda falta registrar o commit e o endereço da versão exibida, vincular o retorno ao RAD e registrar os resultados das tarefas executadas por Lucas na versão de entrega. [Roteiro RAD da equipe](https://docs.google.com/document/d/1pVuvSq5PfPDG7rpzu4ueUvvtmoXinEzKwGMjECMtsxI/edit) · [Primeiro protótipo](https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=133-873) · [Issue #126](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/126)
 
 ## Pendências para concluir as issues {#pendencias}
 
