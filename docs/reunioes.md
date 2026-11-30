@@ -17,6 +17,7 @@ As atas preservam discussões e encaminhamentos da data de cada encontro. Para c
 | 05/10/2026 | Reunião da equipe | [Consultar ata](atas/2026-10-05-equipe.md) |
 | 08/10/2026 | Reunião com Lucas | [Consultar ata](atas/2026-10-08-lucas.md) |
 | 16/11/2026 | Reunião da equipe | [Consultar registro de consulta](#reuniao-equipe-2026-11-16) |
+| 29/11/2026 | Demonstração do incremento com Lucas | [Consultar registro e minutagens](atas/2026-11-29-demonstracao-incremento.md) |
 
 ## Reunião da equipe — 16/11/2026 {#reuniao-equipe-2026-11-16}
 
@@ -350,6 +351,7 @@ Para caracterizar uma rodada completa de RAD, cada ciclo deverá relacionar:
 | Prototipação inicial | Protótipo de baixa fidelidade | Reação positiva registrada no WhatsApp, sem critérios específicos documentados | Não identificados na evidência disponível | Protótipo de alta fidelidade disponível, sem vínculo causal comprovado com o feedback | Rastreabilidade incompleta |
 | Refinamento de permissões | Requisitos e regras discutidos com Lucas | Dúvidas sobre visibilidade, edição e acesso aos dados | Consolidação das regras na matriz de permissões | Matriz consolidada de permissões e acessos | Refinamento de requisitos documentado; alteração correspondente no protótipo a identificar |
 | Revisão técnica | Incrementos de cadastro, autenticação e biblioteca de exercícios | Problemas e melhorias identificados na revisão por pares | Correções e pendências registradas | Novas versões de implementação ainda precisam ser vinculadas às correções | Refinamento técnico parcialmente documentado |
+| Demonstração de 29/11 | Aplicativo apresentado nos perfis de treinador e aluno, commit a identificar | Lucas reagiu à associação de erros e orientações e sugeriu reutilizar um treino inteiro para outro atleta | Sugestão encaminhada para etapa futura | A versão de entrega ainda será avaliada | [Demonstração e retorno registrados](atas/2026-11-29-demonstracao-incremento.md), com teste de uso pendente |
 
 A existência de versões de protótipos, reuniões e registros de revisão não é considerada, isoladamente, comprovação de ciclos completos de RAD. As relações entre feedback, modificação e nova versão serão registradas conforme as evidências forem identificadas.
 
