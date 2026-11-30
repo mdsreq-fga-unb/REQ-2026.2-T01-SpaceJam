@@ -6,7 +6,11 @@ Os registros distinguem preparação, execução, revisão e validação. Um cri
 
 ## Resumo da conferência {#resumo}
 
-**Entrega em revisão.** Os atendimentos abaixo valem para o recorte e a versão indicados. As tabelas indicam o alcance das verificações registradas.
+**#115 · Evidências para revisão.** O registro reúne avaliações de histórias reais, versões, atribuições, resultados dos critérios e encaminhamentos. A US33 tem uma decisão datada de integração.
+
+**#116 · Evidências para revisão.** A US35 tem entrega técnica integrada, revisão independente, correção rastreável, retestes e evidência dos critérios aplicáveis à versão examinada.
+
+Os resultados abaixo valem para o recorte e a versão de cada registro.
 
 | Entrega ou histórias | Resultado documentado | Observações |
 | --- | --- | --- |
@@ -15,7 +19,7 @@ Os registros distinguem preparação, execução, revisão e validação. Um cri
 | [US01–US05, US30, US38 e US39](#conferencia-iteracao1) | No PDF de DoR01–DoR05: US01 não pronta; US02/03/30/38 prontas nos critérios avaliados; US04/05/39 com os registros e ressalvas indicados. | Faixas de esforço registradas no Miro. A RN16 era o bloqueio registrado para a US01. |
 | [Frontend de US01–US05, PR #77, `29397dd`](#disponibilidade-historias) | DoD01/03/04 com comprovação parcial; DoD02/05 não atendidos; DoD06 depende do objetivo de validação. Os 54 testes locais usam respostas simuladas. | Integração, critérios de aceitação restantes e revisão independente. As histórias não estão concluídas. |
 | [Upload e desempenho](#conciliacao-rnfs) | Critérios e RNFs conferidos. Os ensaios mediram a barra de progresso e os tempos de carregamento de telas. | Resultados obtidos em ambiente local. |
-| [Iteração 4 e conferência de 29/11](#evidencias-iteracao4) | Atribuição das histórias, integração do PR #145 e retestes de correções registrados. | A devolutiva sobre o uso da versão de entrega integra a validação da #126. |
+| [Iteração 4 e conferência de 29/11](#evidencias-iteracao4) | Atribuição das histórias, integração do PR #145 e retestes de correções registrados. | A prontidão e a conclusão são avaliadas no recorte de cada registro. |
 
 A [conferência do DoD05 no site](#dod05-publicacao) registra a publicação da análise documental. [Consultar o acompanhamento da revisão](#pendencias).
 
@@ -233,14 +237,6 @@ O aviso do exercício devolvido foi corrigido no [PR #151](https://github.com/md
 
 No commit da confirmação, passaram 460 testes de frontend, com 13 ignorados. Lint e build de produção passaram.
 
-#### Tentativa de medir a reprodução no ambiente de entrega {#reproducao-video-hospedada}
-
-Em 30/11/2026, o endereço de demonstração compartilhado pela equipe via Cloudflare Tunnel não resolveu no DNS local nem no resolvedor público consultado (`NXDOMAIN`). O [GitHub Pages do projeto](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/) respondeu com HTTP 200 e publicou a documentação. O GitHub registrava apenas o ambiente `github-pages` e a consulta não encontrou um endereço alternativo confirmado para o aplicativo.
-
-O aplicativo ainda não foi publicado no ambiente de entrega. A tentativa terminou antes da abertura do player. Os ensaios locais de upload e de carregamento das telas não fornecem essa medida.
-
-Com a instância disponível, abrir um vídeo fictício por **Meus vídeos** ([US55 CA03](criterios_aceitacao.md#ca-us55-03)) e medir, com o cache desativado e Fast 4G, o intervalo entre a ação de abrir e reproduzir o vídeo e o primeiro quadro efetivamente apresentado. Registrar a versão publicada, o tamanho do arquivo e os tempos por tentativa. O alvo de 5 segundos para esse ensaio de reprodução é distinto do escopo da [RNF10](requisitos_nao_funcionais.md#rnf10), que mede o carregamento completo de telas sob concorrência.
-
 ### Retornos do cliente e DoD06 {#retornos-cliente}
 
 As atas preservam retornos do cliente nas datas registradas. A correspondência abaixo é por significado; não constitui aceite de todas as condições das fichas atuais.
@@ -296,6 +292,8 @@ O registro de conformidade da dupla, compartilhado em 28/11, relaciona escopo, c
 
 **Conferência de 30/11.** O Backlog proposto no #152 materializa a atribuição das cinco histórias e as registra em validação. Nessa proposta, US12, US13 e US14 aparecem na Iteração 4 e US51 e US64 aparecem na Iteração 5. Já os PRs de frontend e backend abrangem as cinco histórias na mesma integração. A diferença de agrupamento fica registrada com as respectivas fontes. As aberturas dos PRs em 27/11 (frontend) e 28/11 (backend) datam a apresentação do trabalho para integração. [Backlog proposto no #152](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/0867a332281ad3ac499cf259cbdf64e55d55ac15/docs/backlog.md#L126-L151) · [Frontend #139](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/139) · [Backend #144](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/144)
 
+O [calendário proposto no #153](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/153) vincula o Backlog e o MVP ao cronograma C8–C12. Use as datas como referência do planejamento. As datas dos PRs e os registros da planilha documentam os momentos observados de apresentação para integração. A decisão abaixo pertence à etapa de integração da US33.
+
 ### #115 · Decisão de integrar a US33 {#dor-us33-integracao}
 
 Em 27/11/2026, Thiago comunicou a conclusão do backend e autorizou Luiz a iniciar a integração da US33. O recorte partiu da prévia do frontend em `3d4b842` e do contrato da API em `8c7f3e3`. A conferência de 30/11 reúne os registros da decisão e da implementação. [Frontend #140](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/140) · [Backend #141](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/141)
@@ -315,7 +313,7 @@ Em 27/11/2026, Thiago comunicou a conclusão do backend e autorizou Luiz a inici
 
 **Exemplo principal · PR #135.** Anderson pediu no grupo da equipe uma revisão da US35. Na [US35 CA03](criterios_aceitacao.md#ca-us35-03), Luiz revisou em 27/11 o commit `911445a` de Anderson no PR #135 e confirmou com PostgreSQL que a prescrição preservava título e descrição do vídeo-base. O revisor identificou que os campos ainda faltavam na resposta e na tela do aluno. O commit `2376981` corrigiu os dois pontos e acrescentou testes. Anderson pediu uma nova conferência no grupo, e Luiz integrou o PR depois da correção. Em 30/11, as três suítes de frontend de detalhe de treino, tela e API da demonstração passaram (21 testes, commit `684936d`). Na versão integrada `004b2c5`, passaram 19 testes de API com SQLite, incluindo os cenários de cadastro, atualização, prescrição, leitura pelo aluno e acesso restrito. [Merge do PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/004b2c5cc860dc4910c0f1b12e539b232990c66c) · [Revisão do PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/135#issuecomment-7220913084) · [Correção e evidências](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/135#issuecomment-7221969463) · [Versão testada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/684936d688e1f02d4a5cd4c60b145acc4b12095a)
 
-**Alcance do exemplo.** A revisão por outro integrante (DoD02), os testes do critério (DoD03) e a integração (DoD05) têm evidência para esse recorte da US35. A ficha liga o [RF2418](requisitos.md#rf2418) aos critérios da [US35](criterios_aceitacao.md#ca-us35) e o CA03 à [RN14](regras_negocio.md#rn14).
+**Alcance do exemplo.** A revisão por outro integrante (DoD02), os testes do critério (DoD03) e a integração (DoD05) têm evidência para esse recorte da US35. A ficha liga o [RF2418](requisitos.md#rf2418) aos critérios da [US35](criterios_aceitacao.md#ca-us35) e registra a [RN14](regras_negocio.md#rn14) para os acessos e a [RN23](regras_negocio.md#rn23) para o conteúdo preservado na prescrição.
 
 | Critério da US35 | Evidência na versão integrada `004b2c5` |
 | --- | --- |
@@ -323,6 +321,8 @@ Em 27/11/2026, Thiago comunicou a conclusão do backend e autorizou Luiz a inici
 | [CA02](criterios_aceitacao.md#ca-us35-02) | A atualização substitui os textos e a alteração de um campo preserva o outro. |
 | [CA03](criterios_aceitacao.md#ca-us35-03) | A prescrição copia os metadados e o detalhe do treino devolve os valores ao aluno. A renderização também foi retestada no frontend em `684936d`. |
 | [CA04](criterios_aceitacao.md#ca-us35-04) | A tentativa de alterar os campos com perfil de aluno recebe 403 e os textos ficam intactos. |
+
+**Complemento da #112.** O [PR #156](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/156) explicita na proposta que a URL, o título e a descrição são opcionais. Os testes da versão integrada cobrem cadastro sem URL, limpeza dos textos e alteração isolada de um campo. Quando os metadados são preenchidos, o aluno consulta a cópia da prescrição, conforme a RN23.
 
 [Testes da biblioteca](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/004b2c5cc860dc4910c0f1b12e539b232990c66c/backend/apps/exercicios/tests.py#L1246) · [Teste da consulta pelo aluno](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/004b2c5cc860dc4910c0f1b12e539b232990c66c/backend/apps/treinos/tests_execucao.py#L68)
 
@@ -350,37 +350,8 @@ O merge registra a integração do código à `develop`. Os resultados acima se 
 
 **Escopo dos aceites de mídia e desempenho.** O CA02 da US42 cobra a barra durante a transferência. O término em 100% e a confirmação em até 1 segundo pertencem ao ensaio da RNF07, com reteste local na branch de correção. Os CAs de desempenho que já citam 5 segundos continuam exigindo medição. O ensaio completo da RNF10 acrescenta Fast 4G, carga concorrente e o cálculo do p95. As proteções básicas da RNF12 já são obrigatórias no MVP.
 
-### #126 · Verificação de correções e validação com o cliente {#verificacao-validacao-126}
-
-A verificação interna compara o que o catálogo, a regra, a história, o critério e a representação dizem sobre o mesmo comportamento. Registra o problema, o ajuste e o resultado da conferência. A validação com o cliente registra o retorno sobre os fluxos avaliados e as decisões que resultaram desse retorno.
-
-Em 27/11/2026, Luiz comparou catálogo, regras, critérios e representação informal da branch `docs` no commit `be5c5f4`. A verificação interna abaixo registra achados, correções e pontos a retestar. A demonstração ao cliente foi registrada separadamente. [Versão documental examinada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/tree/be5c5f43c0d4c9b2a946088de0fe4aaeda0e8a74/docs)
-
-| Achado | Correção ou encaminhamento | Verificação e situação |
-| --- | --- | --- |
-| A [US37 CA03](criterios_aceitacao.md#ca-us37-03) exige preservar erros e orientações nos treinos já prescritos. | A prescrição criada na US24 guarda os dados do exercício no momento da inclusão, conforme a [RN23](regras_negocio.md#rn23). | Em 27/11, na `develop` em `6f2c875`, a API com PostgreSQL manteve os dois pares originais nas consultas de aluno e treinador. A nova prescrição, criada depois de editar um par e remover outro, trouxe somente o par atualizado. O teste equivalente da US37 ainda estava ignorado. [PR #106](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/106) · [PR #136](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/136) · [Versão testada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/6f2c875cf5fc5cb7530cccb95032deec4728459b) |
-| Na revisão da [US19 CA03](criterios_aceitacao.md#ca-us19-03), confirmar uma remoção já persistia a exclusão antes de salvar. | A remoção passa a valer ao salvar. Cancelar descarta a alteração. | O PR #142 testou remoção seguida de cancelamento, persistência ao salvar e preservação do feedback do aluno. A suíte de treinos registrou 140 testes aprovados com PostgreSQL. [PR #142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/142) |
-| O cenário narrativo atribuía ao atleta o estado “Concluído”. A RN06 descreve estados por exercício e a RN07 descreve estados por treino. | O cenário passa a distinguir a dificuldade por exercício, o treino marcado como “Feito” pelo aluno e a conclusão pelo treinador. | A [representação atualizada](representacao_informal.md#2-historias-do-dia-a-dia) aponta para os critérios de US13, US29 e US15. A representação formal também passou a distinguir avaliação do exercício e conclusão do treino, conforme a conferência abaixo. [PR #132](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/132) · [PR #145](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/145) |
-| A [US42 CA02](criterios_aceitacao.md#ca-us42-02) vinculava o progresso do envio a RNF07 e RNF12 no commit `be5c5f4`. | A [RNF07](requisitos_nao_funcionais.md#rnf07) fica no CA02. A [RNF12](requisitos_nao_funcionais.md#rnf12), de privacidade, segue na [US42 CA04](criterios_aceitacao.md#ca-us42-04). | Corrigidos os vínculos entre os critérios e os requisitos. O progresso do upload foi conferido no [ensaio local](#ensaio-local-rnf07-rnf10). |
-
-#### Resultado principal nos critérios selecionados {#resultado-principal-126}
-
-Em 30/11, a revisão relacionou a ficha e o CA que cobre o comportamento principal nos fluxos inspecionados. As versões e o alcance da evidência estão registrados abaixo.
-
-| História | Critério principal conferido | Evidência e encaminhamento |
-| --- | --- | --- |
-| [RF1215/US15](requisitos.md#rf1215) e [RF2312/US29](requisitos.md#rf2312) | [US15 CA01](criterios_aceitacao.md#ca-us15-01) e [US29 CA01](criterios_aceitacao.md#ca-us29-01) | A conclusão pelo treinador e a marcação **Feito** pelo aluno são ações distintas conforme a RN07. A representação informal usa a mesma distinção. [PR #132](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/132) · [Reteste de US29](atas/2026-11-29-demonstracao-incremento.md#reteste-feedback) |
-| [RF2304/US21](requisitos.md#rf2304) | [CA02](criterios_aceitacao.md#ca-us21-02) | Exige listar os planejamentos anteriores com seus treinos. O caso funcional fica separado do prazo de carga do CA01. [Implementação e testes no PR #142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/142) |
-| [RF2416/US33](requisitos.md#rf2416) | [CA03](criterios_aceitacao.md#ca-us33-03) e [CA02](criterios_aceitacao.md#ca-us33-02) | 17 testes de API passaram em `09f22dd` com SQLite. A associação preservou os pares existentes, criou cópias independentes e recusou par sem orientação. O CA02 foi alinhado ao fluxo de seleção de pares já cadastrados. Um par sem orientação fica indisponível para seleção e a API recusa a associação caso ele seja enviado. [Testes de associação](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/09f22dddf4318c7f42d27ed4013e3eb91c9bcc4c/backend/apps/exercicios/tests.py#L1576) |
-| [RF3501/US42](requisitos.md#rf3501) | [CA01](criterios_aceitacao.md#ca-us42-01) e [CA02](criterios_aceitacao.md#ca-us42-02) | O limite anterior de 100 MB foi ajustado para os 50 MB que o aplicativo aplica na versão `12dc3db`. Foram alinhados o CA de envio e o [CA de substituição](criterios_aceitacao.md#ca-us43-03), a [RN09](regras_negocio.md#rn09), as fichas de mídia e o [invariante de upload](representacao_formal.md#inv-05-restricoes-tecnicas-de-midia-no-upload). O [PR #146](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/146) registra também o progresso de um envio real. |
-| [RF3610/US51](requisitos.md#rf3610) | [CA01](criterios_aceitacao.md#ca-us51-01) e [CA03](criterios_aceitacao.md#ca-us51-03) | A API retornou o feedback editado ao treinador vinculado no treino concluído. O [ensaio local](#ensaio-local-rnf07-rnf10) cumpriu cinco segundos com rede emulada e carga simultânea. O resultado se limita ao ensaio local. [Reteste de US51](atas/2026-11-29-demonstracao-incremento.md#reteste-feedback) |
-
-**Conferência das referências em 30/11.** O RF01211 consta como código histórico vinculado ao [RF1215](requisitos.md#rf1215). O Backlog proposto no #152 usa os pares RF1215/US15 e RF2312/US29. A [US11 atual](criterios_aceitacao.md#ca-us11) trata do histórico de lesões e dos dados de avaliação do aluno. A [representação formal](representacao_formal.md#op-03-avaliacao-do-exercicio) passou a distinguir o estado do treino do estado do exercício prescrito. O teste da US45 consulta um exercício devolvido enquanto o treino continua *Em andamento*, e a US15 tem uma operação própria para concluir ou devolver o treino. A revisão documental registra essa distinção na versão integrada; o aceite da regra com o cliente segue separado. [Backlog proposto](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/0867a332281ad3ac499cf259cbdf64e55d55ac15/docs/backlog.md#L114-L116) · [Teste de estados da US45](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/7eb596f06e62a99811d722c4bc386ad1f3e8a898/backend/apps/videos/tests.py#L1439-L1448) · [Testes da US15](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/7eb596f06e62a99811d722c4bc386ad1f3e8a898/backend/apps/treinos/tests_execucao.py#L170-L197)
-
-**Validação com o cliente.** A devolutiva de 22/11 aprova o visual do primeiro protótipo apresentado. Em 29/11, Thiago demonstrou o aplicativo nos perfis de treinador e aluno. Lucas comentou o exemplo de exercício, a associação de erros e orientações e a possibilidade de reaproveitar treinos inteiros. O [registro da reunião](atas/2026-11-29-demonstracao-incremento.md) identifica os participantes e vincula os fluxos e encaminhamentos às minutagens da gravação. A [conferência da versão](atas/2026-11-29-demonstracao-incremento.md#versao-demonstrada) vincula o recorte a `09f22dd`, commit de referência da `develop` no horário da reunião. A URL e o SHA da instância exibida ainda precisam de confirmação. O [reteste interno do feedback](atas/2026-11-29-demonstracao-incremento.md#reteste-feedback) cobre a consulta pelo treinador. Falta registrar o retorno do uso da versão de entrega pelo cliente. [Roteiro RAD da equipe](https://docs.google.com/document/d/1pVuvSq5PfPDG7rpzu4ueUvvtmoXinEzKwGMjECMtsxI/edit) · [Primeiro protótipo](https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=133-873) · [Issue #126](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/126)
+O [PR #158](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/158) detalha a confirmação de envio e os vínculos de vídeo e feedback. O teto de **50 MB por vídeo de execução** segue a versão testada no envio e na substituição. O progresso de 1% a 99% durante o envio permanece no CA02. A exibição de 100% após a confirmação foi retestada na branch de correção. O [PR #157](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/157) também adota 50 MB. A justificativa do RNF13 aqui usa o limite de 50 MB aplicado no produto.
 
 ## Acompanhamento da revisão {#pendencias}
 
-**Revisão das evidências.** Os registros de prontidão e conclusão documentam os casos conferidos na [#115](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/115) e na [#116](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/116). O encerramento cabe à monitoria.
-
-**Validação da #126.** A demonstração de 29/11 tem commit de referência e retorno inicial documentados. O próximo registro depende da confirmação da versão exibida e do [teste de uso com o cliente na versão de entrega](atas/2026-11-29-demonstracao-incremento.md#teste-pendente). [Issue #126](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/126)
+As evidências disponíveis da [#115](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/115) e da [#116](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/116) podem ser encaminhadas para revisão. A [#126](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/126) reúne separadamente a verificação dos artefatos e a validação da versão de entrega.
