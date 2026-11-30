@@ -71,7 +71,7 @@ describe('contrato de acesso do backend', () => {
     await pessoa.click(screen.getByRole('checkbox', { name: /aceito/i }))
     await pessoa.click(screen.getByRole('button', { name: 'Cadastre-se', exact: true }))
     expect(await screen.findByText(/conta.*criada/i)).toBeTruthy()
-    expect(enviadosPara(requisicoes, 'POST /api/auth/cadastro/aluno/')).toEqual([{ nome: 'Aluno', sobrenome: 'Teste', apelido: 'aluno', email: 'aluno@example.com', senha: 'Senha#2026', codigo_treinador: 'TRN-ABC123', data_nascimento: '2000-01-01', altura: '1.85', peso: '80.5', envergadura: '1.9', frequencia_semanal: 3, objetivos: 'Melhorar o arremesso', aceite_termos: true }])
+    expect(enviadosPara(requisicoes, 'POST /api/auth/cadastro/aluno/')).toEqual([{ nome: 'Aluno', sobrenome: 'Teste', apelido: 'aluno', email: 'aluno@example.com', senha: 'Senha#2026', codigo_treinador: 'TRN-ABC123', data_nascimento: '2000-01-01', altura: '1.85', peso: '80.5', envergadura: '1.9', frequencia_semanal: 3, objetivos: 'Melhorar o arremesso', aceite_termos: true, consentimento_responsavel: false }])
     expect(localStorage.length).toBe(0)
   })
   it('mostra o código de convite devolvido pelo cadastro do treinador', async () => {
@@ -101,15 +101,6 @@ describe('contrato de acesso do backend', () => {
     expect((screen.getByRole('checkbox', { name: /aceito/i }) as HTMLInputElement).disabled).toBe(true)
     expect(enviadosPara(requisicoes, 'POST /api/auth/cadastro/treinador/')).toEqual([])
     expect(screen.queryByText(/conta.*criada/i)).toBeNull()
-  })
-  it('não transforma uma marcação simples em comprovação do consentimento de menores', async () => {
-    const requisicoes = simularApi()
-    const pessoa = abrir('/cadastro/aluno')
-    await preencherCadastro(pessoa, 'aluno', '2015-01-01')
-    await pessoa.click(screen.getByRole('checkbox', { name: /aceito/i }))
-    await pessoa.click(screen.getByRole('button', { name: 'Cadastre-se', exact: true }))
-    expect(screen.getByRole('alert').textContent).toMatch(/responsável/i)
-    expect(enviadosPara(requisicoes, 'POST /api/auth/cadastro/aluno/')).toEqual([])
   })
   it('exige renovar termos antes de mostrar a conta e só prossegue após confirmação do servidor', async () => {
     tokenStorage.set('access-teste')

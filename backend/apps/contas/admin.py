@@ -40,8 +40,8 @@ class UsuarioAdmin(UserAdmin):
     list_display = ("username", "email", "first_name", "last_name", "papel", "codigo_convite", "treinador", "is_active")
     list_filter = ("papel", "is_active")
     inlines = [PerfilAlunoInline, HistoricoAceiteTermosInline]
-    # Cache do aceite vigente: só o fluxo de aceite (US63) altera esses campos.
-    readonly_fields = ("versao_termos_aceita", "data_aceite_termos")
+    # Cache do aceite vigente e data da confirmação do responsável (RN16): definidos só pelos fluxos.
+    readonly_fields = ("versao_termos_aceita", "data_aceite_termos", "data_consentimento_responsavel")
     fieldsets = UserAdmin.fieldsets + (
         (
             "Basquete & LGPD",
@@ -55,6 +55,7 @@ class UsuarioAdmin(UserAdmin):
                     "versao_termos_aceita",
                     "data_aceite_termos",
                     "consentimento_responsavel",
+                    "data_consentimento_responsavel",
                 )
             },
         ),

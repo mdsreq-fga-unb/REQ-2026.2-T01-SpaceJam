@@ -8,6 +8,7 @@ import { api, ApiError, tokenStorage } from '../src/api/client'
 import { CHAVE_PREFERENCIAS_PRIVACIDADE } from '../src/features/conta/consentimentoCookies'
 import type { Usuario } from '../src/types/usuario'
 import { abrir, enviadosPara, preencherCadastro, simularApi, termosIndisponiveis, termosVigentes } from './apoio'
+import { LINK_TERMO_CONSENTIMENTO_MENOR } from '../src/features/termos/documentosLegais'
 
 const aluno: Usuario = {
   id: 2, apelido: 'aluno', first_name: 'Aluno', last_name: 'Teste', email: 'aluno@example.com', telefone: '',
@@ -83,19 +84,28 @@ describe('CA01 — aceite explícito com documentos e versão vigentes', () => {
     expect(screen.getByRole('heading', { name: 'Resumo' })).toBeTruthy()
     expect(screen.getByRole('navigation', { name: 'Sumário' })).toBeTruthy()
     expect(screen.queryByText(/rascunho provisório/i)).toBeNull()
-    // Pendências institucionais/jurídicas ficam visíveis e contadas, sem esconder o texto.
-    expect(screen.getByRole('note').textContent).toMatch(/Versão em validação.*\d+ pontos destacados/i)
-    expect(document.querySelectorAll('mark.termos-doc__pendente').length).toBeGreaterThan(0)
+    // Versão oficial 1.0: sem pendências institucionais ou jurídicas em aberto.
+    expect(screen.queryByText(/Versão em validação/i)).toBeNull()
+    expect(document.querySelectorAll('mark.termos-doc__pendente')).toHaveLength(0)
+    expect(screen.getAllByText(/30\/11\/2026/).length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: outro }).getAttribute('href')).toBe(caminhoOutro)
     await pessoa.click(screen.getByRole('button', { name: 'Voltar' }))
     expect(await screen.findByRole('heading', { name: 'Login' })).toBeTruthy()
   })
 
-  it('reflete no texto as regras implementadas (maioridade, aceite e cookies)', () => {
+  it('reflete no texto as regras implementadas (menores, dados sensíveis, controlador e cookies)', () => {
     simularApi()
     abrir('/politica-de-privacidade')
     expect(screen.getByRole('heading', { name: /Crianças e adolescentes/ })).toBeTruthy()
-    expect(screen.getAllByText(/apenas maiores de 18 anos/i).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/Termo de Consentimento para Tratamento de Dados de Atleta Menor de 18 Anos/).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('link', { name: /Modelo do Termo de Consentimento/ })[0].getAttribute('href'))
+      .toBe(LINK_TERMO_CONSENTIMENTO_MENOR)
+    expect(screen.getAllByText(/dado pessoal sensível/i).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/Lucas Cordeiro Ferreira/).length).toBeGreaterThan(0)
+    // CPF do controlador mascarado, sem virar negrito na renderização.
+    expect(document.body.textContent).toContain('CPF: 078.***.***-36')
+    expect(document.body.textContent).not.toMatch(/078\.\d{3}\.\d{3}-36/)
+    expect(screen.getAllByText(/l\.cordeiro\.f213@gmail\.com/).length).toBeGreaterThan(0)
     expect(screen.getByText(/não grava cookies/i)).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Preferências de privacidade' }).getAttribute('href')).toBe('/conta/privacidade')
   })
