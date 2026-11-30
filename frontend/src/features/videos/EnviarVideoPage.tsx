@@ -18,7 +18,7 @@ import './EnviarVideo.css'
 
 
 type Tela =
-  | 'selecao' | 'verificando' | 'invalido' | 'previa' | 'enviando' | 'falha' | 'erro' | 'bloqueado' | 'sessao'
+  | 'selecao' | 'verificando' | 'invalido' | 'previa' | 'enviando' | 'confirmado' | 'falha' | 'erro' | 'bloqueado' | 'sessao'
 
 interface ArquivoPronto {
   arquivo: File
@@ -61,6 +61,8 @@ const textoDaEtapa: Record<EtapaEnvio, string> = {
   enviando: 'Enviando o vídeo',
   confirmando: 'Confirmando com o servidor…',
 }
+
+const TEMPO_CONFIRMACAO_MS = 600
 
 function criarPrevia(arquivo: File) {
   return typeof URL.createObjectURL === 'function' ? URL.createObjectURL(arquivo) : null
@@ -158,6 +160,14 @@ function FluxoDeEnvio({ treinoId, itemId, dados, modo }: {
     if (urlPrevia.current) URL.revokeObjectURL?.(urlPrevia.current)
   }, [])
 
+  useEffect(() => {
+    if (tela !== 'confirmado') return
+    const tempo = window.setTimeout(() => {
+      navegar(voltar, { state: { avisoVideo: mensagem } })
+    }, TEMPO_CONFIRMACAO_MS)
+    return () => window.clearTimeout(tempo)
+  }, [mensagem, navegar, tela, voltar])
+
   function trocarPrevia(url: string | null) {
     if (urlPrevia.current) URL.revokeObjectURL?.(urlPrevia.current)
     urlPrevia.current = url
@@ -211,7 +221,9 @@ function FluxoDeEnvio({ treinoId, itemId, dados, modo }: {
         onProgresso: valor => { ultimaFracao = valor; setFracao(valor) },
         signal: controle.signal,
       })
-      navegar(voltar, { state: { avisoVideo: avisoDeSucesso(video.modo, treino.treinadorNome) } })
+      if (controle.signal.aborted) return
+      setMensagem(avisoDeSucesso(video.modo, treino.treinadorNome))
+      setTela('confirmado')
     } catch (erro) {
       if (cancelado(erro)) {
         if (cancelamentoPedido.current) {
@@ -389,16 +401,19 @@ function FluxoDeEnvio({ treinoId, itemId, dados, modo }: {
     )
   }
 
-  if (tela === 'enviando' && pronto) {
-    // A barra para em 99% até o servidor confirmar: 100% só quando o vídeo existe (CA02).
-    const porcentagem = etapa === 'preparando' ? 0 : etapa === 'confirmando' ? 99 : Math.min(99, Math.round(fracao * 100))
+  if ((tela === 'enviando' || tela === 'confirmado') && pronto) {
+    const confirmado = tela === 'confirmado'
+    // A transferência pode terminar antes de a API confirmar o vídeo.
+    const progressoDoEnvio = etapa === 'preparando' ? 0 : etapa === 'confirmando' ? 99 : Math.min(99, Math.round(fracao * 100))
+    const porcentagem = confirmado ? 100 : progressoDoEnvio
     const enviadoMb = formatarTamanho(Math.min(fracao, 1) * pronto.arquivo.size)
     return (
-      <section className="treino-tela video-tela" aria-busy="true">
-        <TituloTreino titulo={textos.enviando} detalhe="Mantenha esta tela aberta." tituloRef={titulo} />
+      <section className="treino-tela video-tela" aria-busy={!confirmado}>
+        <TituloTreino titulo={confirmado ? 'Envio confirmado' : textos.enviando}
+          detalhe={confirmado ? 'Voltando ao exercício…' : 'Mantenha esta tela aberta.'} tituloRef={titulo} />
         <div className="treino-colunas">
           <section className="treino-cartao video-progresso">
-            <h2 aria-live="polite">{textoDaEtapa[etapa]}</h2>
+            {!confirmado && <h2 aria-live="polite">{textoDaEtapa[etapa]}</h2>}
             <progress max={100} value={porcentagem} aria-label="Progresso do envio" />
             <p className="video-progresso-numeros">
               <strong>{porcentagem}%</strong>
@@ -407,17 +422,21 @@ function FluxoDeEnvio({ treinoId, itemId, dados, modo }: {
           </section>
           <section className="treino-cartao">
             <h2>{pronto.arquivo.name}</h2>
-            <p>Aguarde a confirmação antes de sair. Se você fechar o app agora, o envio é interrompido.</p>
-            {modo === 'SUBSTITUICAO' && <p>Seu vídeo atual continua salvo até o novo envio terminar.</p>}
+            {!confirmado && (
+              <p>Aguarde a confirmação antes de sair. Se você fechar o app agora, o envio é interrompido.</p>
+            )}
+            {!confirmado && modo === 'SUBSTITUICAO' && <p>Seu vídeo atual continua salvo até o novo envio terminar.</p>}
           </section>
         </div>
-        <div className="treino-acoes">
-          <button ref={botaoCancelar} className="treino-botao" type="button" disabled={etapa === 'confirmando'}
-            onClick={() => setConfirmarCancelamento(true)}>
-            Cancelar envio
-          </button>
-        </div>
-        {confirmarCancelamento && (
+        {!confirmado && (
+          <div className="treino-acoes">
+            <button ref={botaoCancelar} className="treino-botao" type="button" disabled={etapa === 'confirmando'}
+              onClick={() => setConfirmarCancelamento(true)}>
+              Cancelar envio
+            </button>
+          </div>
+        )}
+        {!confirmado && confirmarCancelamento && (
           <div className="video-dialogo-fundo">
             <div className="treino-cartao video-dialogo" role="alertdialog" aria-modal="true"
               aria-labelledby="video-cancelar-titulo" aria-describedby="video-cancelar-texto" onKeyDown={teclaNoDialogo}>

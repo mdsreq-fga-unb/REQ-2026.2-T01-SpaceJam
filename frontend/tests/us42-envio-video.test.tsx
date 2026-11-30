@@ -144,6 +144,16 @@ describe('US42 — envio do vídeo', () => {
       [UPLOAD_URL]: solicitacaoAceita,
       [CONFIRMAR]: { corpo: { ...video(), modo: 'NOVO' }, status: 201 },
     })
+    let liberarConfirmacao!: () => void
+    const confirmacaoPendente = new Promise<void>(resolver => { liberarConfirmacao = resolver })
+    const responder = fetch.getMockImplementation()
+    if (!responder) throw new Error('API de teste sem respostas configuradas')
+    fetch.mockImplementation(async (url, opcoes) => {
+      if (url === '/api/treinos/exercicios/42/video/' && opcoes?.method === 'POST') {
+        await confirmacaoPendente
+      }
+      return responder(url, opcoes)
+    })
     await pessoa.click(await screen.findByRole('link', { name: 'Enviar vídeo da execução' }))
     const titulo = await screen.findByRole('heading', { name: 'Enviar vídeo da execução' })
     await waitFor(() => expect(titulo).toHaveFocus())
@@ -166,6 +176,12 @@ describe('US42 — envio do vídeo', () => {
     expect(enviadosPara(fetch, UPLOAD_URL)).toHaveLength(0)
 
     await pessoa.click(screen.getByRole('button', { name: 'Confirmar envio' }))
+    const barra = await screen.findByRole('progressbar', { name: 'Progresso do envio' })
+    await waitFor(() => expect(enviadosPara(fetch, CONFIRMAR)).toHaveLength(1))
+    expect(barra).toHaveAttribute('value', '99')
+    liberarConfirmacao()
+    await waitFor(() => expect(barra).toHaveAttribute('value', '100'))
+    expect(screen.getByRole('heading', { name: 'Envio confirmado' })).toBeVisible()
     expect(await screen.findByText('Vídeo enviado. Lucas já pode assistir.')).toHaveAttribute('role', 'status')
     expect(screen.getByRole('heading', { name: 'Drible alternado' })).toBeVisible()
     expect(window.location.pathname).toBe('/treinos/14')
