@@ -94,7 +94,7 @@ O feedback do aluno faz parte do histórico do treino. Depois que o treino é co
 
 ## RN22 · Dados Obrigatórios do Exercício {#rn22}
  
-Todo exercício da biblioteca deve ter nome, fundamento e objetivo preenchidos. Já orientações, erros comuns e vídeo base são opcionais. O fundamento é escolhido de uma lista fechada: Arremesso, Drible, Passe, Defesa, Rebote e Condicionamento físico.
+Todo exercício da biblioteca deve ter nome, fundamento e objetivo preenchidos. Já orientações, erros comuns e vídeo base são opcionais. O fundamento é escolhido de uma lista fechada: Arremesso, Drible, Passe, Defesa, Rebote e Condicionamento físico. O título e a descrição do vídeo-base também são opcionais e independentes entre si, podendo ser preenchidos, alterados ou deixados vazios, independentemente da existência de uma URL de vídeo-base.
  
 ## RN23 · Preservação do Exercício Prescrito {#rn23}
  
