@@ -81,6 +81,7 @@ function CartaoDoVideo({ treinoId, exercicio, treinadorNome }: {
       {video.feedbackTreinador && (
         <blockquote className="meus-videos-feedback">
           <p>{video.feedbackTreinador.texto}</p>
+          {video.feedbackTreinador.editadoEm && <footer>Feedback editado</footer>}
         </blockquote>
       )}
       {substituicaoTravada && (

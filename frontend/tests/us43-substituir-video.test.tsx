@@ -50,7 +50,8 @@ describe('US43 CA01 — "Substituir vídeo" inativo depois do feedback', () => {
     })
     const cartao = await screen.findByRole('region', { name: 'Vídeo da execução' })
     await conferirBotaoTravado(cartao, pessoa, 'Substituir vídeo', /já deu feedback sobre este vídeo/)
-    expect(within(cartao).getByText(feedbackLucas.texto)).toBeVisible()
+    const feedback = screen.getByRole('region', { name: 'Feedback de Lucas' })
+    expect(within(feedback).getByText(feedbackLucas.texto)).toBeVisible()
   })
 
   it('em Meus vídeos: visível, desabilitado e com o motivo', async () => {

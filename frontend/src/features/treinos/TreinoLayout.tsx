@@ -1,6 +1,8 @@
 import type { ReactNode, Ref } from 'react'
+import { useInRouterContext } from 'react-router'
 import { MarcaV2, MenuPrincipal, type LinksMenu } from '../../components/NavegacaoV2'
 import type { Usuario } from '../../types/usuario'
+import { SinoNotificacoes } from '../notificacoes/SinoNotificacoes'
 import '@fontsource/barlow/latin-400.css'
 import '@fontsource/barlow/latin-500.css'
 import '@fontsource/barlow/latin-700.css'
@@ -19,6 +21,7 @@ interface TreinoLayoutProps {
 
 export function TreinoLayout({ usuario, links, secaoAtiva = 'Treinos', children }: TreinoLayoutProps) {
   const treinador = usuario.papel === 'TREINADOR'
+  const dentroDoRoteador = useInRouterContext()
   const perfil = treinador ? 'Treinador' : 'Aluno'
   const nome = [usuario.first_name, usuario.last_name].filter(Boolean).join(' ') || usuario.apelido
 
@@ -26,6 +29,7 @@ export function TreinoLayout({ usuario, links, secaoAtiva = 'Treinos', children 
     <div className="treino-layout">
       <header className="treino-cabecalho">
         <MarcaV2 className="treino-marca" />
+        {!treinador && dentroDoRoteador && <SinoNotificacoes />}
       </header>
       <MenuPrincipal className="treino-navegacao" papel={usuario.papel} secao={secaoAtiva} links={links} />
       <div className="treino-usuario">

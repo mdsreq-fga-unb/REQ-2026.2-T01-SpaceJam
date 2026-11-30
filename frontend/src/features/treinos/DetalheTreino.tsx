@@ -6,6 +6,7 @@ import { CartaoDificuldade, type NotaDificuldade } from '../registros-treino/Reg
 import { TituloTreino, TreinoLayout, type UsuarioTreino } from './TreinoLayout'
 import { CartaoVideoExecucao } from '../videos/CartaoVideoExecucao'
 import type { SituacaoEnvio, VideoExecucao } from '../videos/videosApi'
+import { FeedbackTreinadorCartao } from '../videos/FeedbackTreinadorCartao'
 
 interface ExercicioDoTreino {
   id: number
@@ -16,7 +17,6 @@ interface ExercicioDoTreino {
   resumo?: string
   situacao?: string
   feito?: boolean
-  feedbackTreinador?: string
   orientacoes?: string
   errosComuns?: string
   errosOrientacoes?: { erro: string; orientacao_corretiva: string }[]
@@ -203,9 +203,12 @@ export function DetalheTreino({
               )}
             </section>
           )}
+          {aluno && videoExecucao && (
+            <FeedbackTreinadorCartao feedback={videoExecucao.feedbackTreinador} treinadorNome={treinadorNome} />
+          )}
           {treinoId !== undefined && videoExecucao !== undefined && (
             <CartaoVideoExecucao aluno={aluno} treinoId={treinoId} exercicioId={id} treinadorNome={treinadorNome}
-              video={videoExecucao} envio={envioVideo} aviso={avisoVideo} />
+              video={videoExecucao} envio={envioVideo} aviso={avisoVideo} esconderFeedback={aluno} />
           )}
           {(selecionado.dificuldade !== undefined || feedbackSelecionado !== undefined) && (
             <div className="registros-pilha">
@@ -293,10 +296,10 @@ export function DetalheTreino({
                     <FeedbackExercicio alunoId={alunoId} usuario={usuario} statusTreino={status}
                       feedback={exercicio.feedback} />
                   )}
-                  {aluno && status === 'concluido' && exercicio.feedbackTreinador && (
+                  {aluno && status === 'concluido' && exercicio.videoExecucao?.feedbackTreinador && (
                     <section className="treino-cartao">
                       <h2>{treinadorNome ? `Feedback de ${treinadorNome}` : 'Feedback do treinador'}</h2>
-                      <p>{exercicio.feedbackTreinador}</p>
+                      <p>{exercicio.videoExecucao.feedbackTreinador.texto}</p>
                     </section>
                   )}
                 </li>

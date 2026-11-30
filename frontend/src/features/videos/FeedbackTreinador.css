@@ -1,0 +1,49 @@
+/* US45/US46 — Avaliar execução e editar o feedback do treinador. */
+
+.feedback-treinador-campos {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.feedback-avaliacao {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.feedback-avaliacao legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.feedback-avaliacao legend span,
+.feedback-avaliacao p {
+  color: var(--treino-secundario);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.feedback-avaliacao-opcoes {
+  display: grid;
+  gap: 12px;
+}
+
+.feedback-avaliacao-opcoes [aria-pressed='true'] {
+  border-color: var(--treino-laranja);
+  background: linear-gradient(to right, #791710, #d63f1e);
+  color: #fff;
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .feedback-avaliacao-opcoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

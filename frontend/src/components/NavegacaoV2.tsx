@@ -5,7 +5,7 @@ import '@fontsource/barlow/latin-700.css'
 import '@fontsource/barlow-condensed/latin-700.css'
 
 const rotas = {
-  ALUNO: { Treinos: '/treinos', Histórico: '/historico', Feedbacks: null, Conta: '/' },
+  ALUNO: { Treinos: '/treinos', Histórico: '/historico', Feedbacks: '/feedbacks', Conta: '/' },
   TREINADOR: { Alunos: '/treinador/alunos', Treinos: '/treinador/planejamentos', Biblioteca: '/exercicios', Conta: '/' },
 } as const
 
@@ -35,14 +35,13 @@ export function MenuPrincipal({ className, papel, secao, rotulo, links }: {
   links?: LinksMenu
 }) {
   const dentroDoRoteador = useInRouterContext()
-  const itens = Object.entries(rotas[papel]) as [SecaoMenu, string | null][]
+  const itens = Object.entries(rotas[papel]) as [SecaoMenu, string][]
 
   return (
     <nav className={className + ' menu-v2'} aria-label={rotulo ?? nomesMenus[papel]}>
       {itens.map(([titulo, rota]) => {
         const destino = links?.[titulo] ?? rota
         const atual = titulo === secao ? 'page' : undefined
-        if (!destino) return <span key={titulo} className="menu-v2__item" aria-disabled="true">{titulo}</span>
         return dentroDoRoteador
           ? <Link key={titulo} className="menu-v2__item" to={destino} aria-current={atual}>{titulo}</Link>
           : <a key={titulo} className="menu-v2__item" href={destino} aria-current={atual}>{titulo}</a>

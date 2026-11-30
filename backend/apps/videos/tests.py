@@ -18,7 +18,7 @@ from apps.contas.models import Usuario
 from apps.contas.termos import versao_vigente
 from apps.treinos.models import FeedbackAluno, Planejamento, Treino, TreinoExercicio
 
-from . import midia, storage
+from . import midia, storage, tentativas
 from .models import FeedbackTreinador, VideoExecucao
 from .views import SALT_COMPROVANTE
 
@@ -927,6 +927,18 @@ class MeusVideosApiTests(BaseVideo, APITestCase):
         self.assertFalse(por_tentativa[1]["atual"])
         self.assertIsNone(por_tentativa[1]["envio"])
 
+        self.assertEqual(
+            por_tentativa[1]["feedbackTreinador"]["texto"],
+            "Cotovelo alinhado, boa finalização.",
+        )
+        self.assertEqual(por_tentativa[1]["status"], "AVALIADO")
+
+        self.assertIsNone(por_tentativa[2]["feedbackTreinador"])
+        self.assertEqual(
+            por_tentativa[2]["status"],
+            "AGUARDANDO_AVALIACAO",
+        )
+
     def test_filtra_por_treino(self):
         self.criar_video(caminho="dev/a/1.mp4")
         self.criar_video(caminho="dev/b/1.mp4", item=self.item_b)
@@ -937,19 +949,73 @@ class MeusVideosApiTests(BaseVideo, APITestCase):
         self.assertEqual(self.listar(treino="x").data, [])
 
     def test_rn03_aluno_ve_so_os_proprios_videos(self):
-        self.criar_video(caminho="dev/a/1.mp4")
-        planejamento = Planejamento.objects.create(
-            aluno=self.outro_aluno, treinador=self.treinador, nome="Outro"
-        )
-        treino = Treino.objects.create(planejamento=planejamento, nome="Treino C")
-        item = TreinoExercicio.objects.create(
-            treino=treino, ordem=1, nome="Passe", objetivo="Passe", fundamento="PASSE",
-            series=1, repeticoes=1,
-        )
-        self.criar_video(caminho="dev/c/1.mp4", item=item, aluno=self.outro_aluno)
+        video_beatriz = self.criar_video(caminho="dev/a/1.mp4")
+        self.avaliar(video_beatriz, texto="Feedback exclusivo da Beatriz.")
 
-        self.assertEqual(len(self.listar().data), 1)
-        self.assertEqual(len(self.listar(usuario=self.outro_aluno).data), 1)
+        planejamento = Planejamento.objects.create(
+            aluno=self.outro_aluno,
+            treinador=self.treinador,
+            nome="Outro",
+        )
+        treino = Treino.objects.create(
+            planejamento=planejamento,
+            nome="Treino C",
+        )
+        item = TreinoExercicio.objects.create(
+            treino=treino,
+            ordem=1,
+            nome="Passe",
+            objetivo="Passe",
+            fundamento="PASSE",
+            series=1,
+            repeticoes=1,
+        )
+        video_carlos = self.criar_video(
+            caminho="dev/c/1.mp4",
+            item=item,
+            aluno=self.outro_aluno,
+        )
+        self.avaliar(video_carlos, texto="Feedback exclusivo do Carlos.")
+
+        resposta_beatriz = self.listar()
+        resposta_carlos = self.listar(usuario=self.outro_aluno)
+
+        self.assertEqual(len(resposta_beatriz.data), 1)
+        self.assertEqual(len(resposta_carlos.data), 1)
+
+        self.assertEqual(
+            resposta_beatriz.data[0]["feedbackTreinador"]["texto"],
+            "Feedback exclusivo da Beatriz.",
+        )
+        self.assertEqual(
+            resposta_carlos.data[0]["feedbackTreinador"]["texto"],
+            "Feedback exclusivo do Carlos.",
+        )
+
+    def test_ca02_aluno_nao_pode_alterar_ou_excluir_feedback(self):
+        video = self.criar_video(caminho="dev/a/1.mp4")
+        self.avaliar(video, texto="Feedback que deve permanecer intacto.")
+        self.client.force_authenticate(user=self.aluno)
+
+        respostas = [
+            self.client.post(self.url, {}, format="json"),
+            self.client.put(self.url, {}, format="json"),
+            self.client.patch(self.url, {}, format="json"),
+            self.client.delete(self.url, {}, format="json"),
+        ]
+
+        for resposta in respostas:
+            self.assertEqual(
+                resposta.status_code,
+                status.HTTP_405_METHOD_NOT_ALLOWED,
+            )
+
+        consulta = self.client.get(self.url)
+
+        self.assertEqual(
+            consulta.data[0]["feedbackTreinador"]["texto"],
+            "Feedback que deve permanecer intacto.",
+        )
 
     def test_sem_videos_responde_lista_vazia(self):
         self.assertEqual(self.listar().data, [])
@@ -1140,3 +1206,243 @@ class VideoExecucaoTreinadorApiTests(BaseVideo, APITestCase):
                 resposta = self.consultar(self.treinador, tentativa=valor)
 
                 self.assertEqual(resposta.status_code, status.HTTP_404_NOT_FOUND)
+
+
+class FeedbackTreinadorApiTests(BaseVideo, APITestCase):
+    """US45 (RF3604) e US46 (RF3605) — O treinador registra e edita o feedback do vídeo."""
+
+    TEXTO = "Mantenha o olhar à frente e reduza a altura do drible."
+
+    def setUp(self):
+        self.criar_cenario()
+        self.video = self.criar_video()
+        self.url = reverse("video-feedback-treinador", kwargs={"item_id": self.item.id})
+
+    def registrar(self, usuario=None, **dados):
+        self.client.force_authenticate(user=usuario or self.treinador)
+        return self.client.post(self.url, {"texto": self.TEXTO, **dados}, format="json")
+
+    def editar(self, usuario=None, **dados):
+        self.client.force_authenticate(user=usuario or self.treinador)
+        return self.client.patch(self.url, dados, format="json")
+
+    def situacao(self):
+        self.item.refresh_from_db()
+        self.treino.refresh_from_db()
+        return tentativas.situacao_envio(self.treino, self.item, tentativas.video_atual(self.item))
+
+    # --- US45 CA01: feedback anexado ao vídeo e ao exercício (RN11) ---
+
+    def test_us45_ca01_registra_feedback_na_submissao_atual(self):
+        self.criar_video(caminho="dev/aluno_1/item_1/novo.mp4", tentativa=2)
+
+        resposta = self.registrar()
+
+        self.assertEqual(resposta.status_code, status.HTTP_201_CREATED)
+        feedback = FeedbackTreinador.objects.get()
+        self.assertEqual(feedback.video.tentativa, 2)
+        self.assertEqual(feedback.video.item_treino, self.item)
+        self.assertEqual(feedback.treinador, self.treinador)
+        self.assertEqual(resposta.data["texto"], self.TEXTO)
+        self.assertIsNone(resposta.data["editadoEm"])
+        self.assertEqual(resposta.data["exercicioStatus"], TreinoExercicio.Status.A_FAZER)
+
+    # --- US45 CA02: texto obrigatório (RNF14) ---
+
+    def test_us45_ca02_texto_vazio_ou_so_espacos_e_barrado(self):
+        for texto in ("", "   \n "):
+            with self.subTest(texto=texto):
+                resposta = self.registrar(texto=texto)
+
+                self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertEqual(resposta.data["code"], "FEEDBACK_INVALIDO")
+                self.assertEqual(resposta.data["detail"], "Escreva um feedback antes de salvar.")
+                self.assertIn("texto", resposta.data["campos"])
+        self.assertFalse(FeedbackTreinador.objects.exists())
+
+    def test_us45_ca02_texto_acima_do_limite_e_barrado(self):
+        resposta = self.registrar(texto="a" * 1001)
+
+        self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertFalse(FeedbackTreinador.objects.exists())
+
+    # --- US45 CA03: vídeo imutável depois do feedback (RN10) ---
+
+    @mock.patch("apps.videos.storage.gerar_url_upload")
+    def test_us45_ca03_aluno_nao_substitui_video_avaliado(self, gerar_url_upload):
+        self.registrar()
+        self.client.force_authenticate(user=self.aluno)
+
+        resposta = self.client.post(
+            reverse("video-execucao-upload-url", kwargs={"item_id": self.item.id}),
+            {"nomeArquivo": "nova.mp4", "tipo": "video/mp4", "tamanhoBytes": MB, "duracaoSegundos": 20},
+            format="json",
+        )
+
+        self.assertEqual(resposta.status_code, status.HTTP_409_CONFLICT)
+        self.assertEqual(resposta.data["code"], "VIDEO_AVALIADO")
+        gerar_url_upload.assert_not_called()
+
+    # --- US45 CA04: exclusividade do treinador (RN11, RNF08, RN03) ---
+
+    def test_us45_ca04_aluno_recebe_403(self):
+        resposta = self.registrar(self.aluno)
+
+        self.assertEqual(resposta.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(resposta.data["code"], "SEM_PERMISSAO")
+        self.assertFalse(FeedbackTreinador.objects.exists())
+
+    def test_us45_ca04_treinador_de_outra_carteira_recebe_403(self):
+        resposta = self.registrar(self.outro_treinador)
+
+        self.assertEqual(resposta.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertFalse(FeedbackTreinador.objects.exists())
+
+    def test_sem_login_nao_registra(self):
+        resposta = self.client.post(self.url, {"texto": self.TEXTO}, format="json")
+
+        self.assertIn(resposta.status_code, (status.HTTP_401_UNAUTHORIZED, status.HTTP_403_FORBIDDEN))
+
+    # --- US45 CA05: avaliação do exercício (RN06, RN09) ---
+
+    def test_us45_ca05_corrigir_libera_nova_tentativa(self):
+        resposta = self.registrar(avaliacao="CORRIGIR")
+
+        self.assertEqual(resposta.data["exercicioStatus"], TreinoExercicio.Status.CORRIGIR)
+        self.assertEqual(self.situacao().modo, tentativas.NOVA_TENTATIVA)
+
+    def test_us45_ca05_concluido_encerra_envios_do_exercicio(self):
+        self.registrar(avaliacao="CONCLUIDO")
+
+        self.assertEqual(self.situacao().bloqueio, tentativas.EXERCICIO_CONCLUIDO)
+
+    def test_us45_ca05_sem_avaliacao_o_status_nao_muda(self):
+        TreinoExercicio.objects.filter(pk=self.item.pk).update(status=TreinoExercicio.Status.FEITO)
+
+        self.registrar()
+
+        self.item.refresh_from_db()
+        self.assertEqual(self.item.status, TreinoExercicio.Status.FEITO)
+
+    def test_us45_ca05_avaliacao_invalida_e_barrada(self):
+        resposta = self.registrar(avaliacao="FEITO")
+
+        self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("avaliacao", resposta.data["campos"])
+
+    # --- US45: situações recusadas ---
+
+    def test_segundo_registro_no_mesmo_video_recebe_409(self):
+        self.registrar()
+
+        resposta = self.registrar(texto="Outro texto.")
+
+        self.assertEqual(resposta.status_code, status.HTTP_409_CONFLICT)
+        self.assertEqual(resposta.data["code"], "FEEDBACK_JA_REGISTRADO")
+        self.assertEqual(FeedbackTreinador.objects.get().texto, self.TEXTO)
+
+    def test_sem_video_retorna_404(self):
+        self.video.delete()
+
+        resposta = self.registrar()
+
+        self.assertEqual(resposta.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(resposta.data["code"], "VIDEO_NAO_ENCONTRADO")
+
+    def test_treino_concluido_recebe_409(self):
+        Treino.objects.filter(pk=self.treino.pk).update(status=Treino.Status.CONCLUIDO)
+
+        resposta = self.registrar()
+
+        self.assertEqual(resposta.status_code, status.HTTP_409_CONFLICT)
+        self.assertEqual(resposta.data["code"], "TREINO_CONCLUIDO")
+        self.assertFalse(FeedbackTreinador.objects.exists())
+
+    def test_exclusao_nao_existe(self):
+        self.registrar()
+
+        resposta = self.client.delete(self.url)
+
+        self.assertEqual(resposta.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
+        self.assertTrue(FeedbackTreinador.objects.exists())
+
+    # --- US46 CA01: edição exclusiva do treinador (RN11) ---
+
+    def test_us46_ca01_treinador_edita_texto(self):
+        self.registrar()
+
+        resposta = self.editar(texto="Abaixe o quadril antes de mudar de direção.")
+
+        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
+        feedback = FeedbackTreinador.objects.get()
+        self.assertEqual(feedback.texto, "Abaixe o quadril antes de mudar de direção.")
+        self.assertIsNotNone(feedback.editado_em)
+        self.assertIsNotNone(resposta.data["editadoEm"])
+
+    def test_us46_ca01_aluno_recebe_403(self):
+        self.registrar()
+
+        resposta = self.editar(self.aluno, texto="Texto do aluno.")
+
+        self.assertEqual(resposta.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(FeedbackTreinador.objects.get().texto, self.TEXTO)
+
+    def test_us46_ca01_so_o_autor_edita(self):
+        self.avaliar(self.video)
+        Usuario.objects.filter(pk=self.aluno.pk).update(treinador=self.outro_treinador)
+
+        resposta = self.editar(self.outro_treinador, texto="Outro treinador.")
+
+        self.assertEqual(resposta.status_code, status.HTTP_403_FORBIDDEN)
+
+    def test_us46_edita_a_avaliacao_do_exercicio_sem_marcar_texto_editado(self):
+        self.registrar(avaliacao="CORRIGIR")
+
+        resposta = self.editar(texto=self.TEXTO, avaliacao="CONCLUIDO")
+
+        self.assertEqual(resposta.data["exercicioStatus"], TreinoExercicio.Status.CONCLUIDO)
+        self.assertIsNone(FeedbackTreinador.objects.get().editado_em)
+
+    # --- US46 CA02: validação na edição (RNF14) ---
+
+    def test_us46_ca02_texto_apagado_mantem_o_anterior(self):
+        self.registrar()
+
+        resposta = self.editar(texto="   ")
+
+        self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(resposta.data["code"], "FEEDBACK_INVALIDO")
+        feedback = FeedbackTreinador.objects.get()
+        self.assertEqual(feedback.texto, self.TEXTO)
+        self.assertIsNone(feedback.editado_em)
+
+    # --- US46: situações recusadas ---
+
+    def test_editar_sem_feedback_retorna_404(self):
+        resposta = self.editar(texto="Nada para editar.")
+
+        self.assertEqual(resposta.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(resposta.data["code"], "FEEDBACK_NAO_ENCONTRADO")
+
+    def test_editar_com_treino_concluido_recebe_409(self):
+        self.registrar()
+        Treino.objects.filter(pk=self.treino.pk).update(status=Treino.Status.CONCLUIDO)
+
+        resposta = self.editar(texto="Tarde demais.")
+
+        self.assertEqual(resposta.status_code, status.HTTP_409_CONFLICT)
+        self.assertEqual(FeedbackTreinador.objects.get().texto, self.TEXTO)
+
+    # --- Leitura pelo treinador (US56) traz o que a tela de avaliação precisa ---
+
+    @mock.patch("apps.videos.storage.gerar_url_leitura", return_value="https://storage.test/ver")
+    def test_consulta_do_treinador_traz_status_do_exercicio_e_do_treino(self, _leitura):
+        self.registrar(avaliacao="CORRIGIR")
+
+        resposta = self.client.get(
+            reverse("video-execucao-treinador", kwargs={"item_id": self.item.id})
+        )
+
+        self.assertEqual(resposta.data["exercicioStatus"], TreinoExercicio.Status.CORRIGIR)
+        self.assertEqual(resposta.data["treinoStatus"], Treino.Status.EM_ANDAMENTO)
+        self.assertEqual(resposta.data["video"]["feedbackTreinador"]["texto"], self.TEXTO)

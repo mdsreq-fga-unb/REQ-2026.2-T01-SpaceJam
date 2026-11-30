@@ -29,13 +29,19 @@ class VideoExecucaoAdmin(admin.ModelAdmin):
 
 @admin.register(FeedbackTreinador)
 class FeedbackTreinadorAdmin(admin.ModelAdmin):
-    """RN10 — Enquanto a US45 não tem rota própria, o feedback pode ser lançado aqui para testes.
-
-    O `clean()` do modelo garante texto não vazio e que o treinador é o da carteira do aluno.
-    """
+    """Só consulta: registrar e editar passam pela API (US45/US46), que avisa o aluno (US48)."""
 
     list_display = ("video", "treinador", "criado_em", "editado_em")
     list_select_related = ("video__item_treino", "video__aluno", "treinador")
-    raw_id_fields = ("video",)
     search_fields = ("video__aluno__username", "video__item_treino__nome", "treinador__username")
-    readonly_fields = ("criado_em", "editado_em")
+    readonly_fields = [campo.name for campo in FeedbackTreinador._meta.fields]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        # RN10 — apagar o feedback destravaria um vídeo já avaliado (RF3606 é Posterior).
+        return False

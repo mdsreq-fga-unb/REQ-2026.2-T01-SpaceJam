@@ -67,6 +67,8 @@ it('mostra a rejeição da senha e só encerra a sessão após confirmar a exclu
   })
   const pessoa = abrir('/conta/privacidade')
   await pessoa.click(await screen.findByRole('link', { name: 'Excluir meus dados' }))
+  expect(screen.getByRole('link', { name: 'Feedbacks' })).toHaveAttribute('href', '/feedbacks')
+  expect(screen.getByRole('link', { name: 'Conta' })).toHaveAttribute('aria-current', 'page')
   const senha = await screen.findByLabelText('Senha atual')
   await pessoa.type(senha, 'Senha-incorreta')
   await pessoa.click(screen.getByRole('button', { name: 'Confirmar exclusão dos meus dados' }))

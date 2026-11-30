@@ -3,4 +3,4 @@ export const navegacaoTreinador = {
   Conta: '/', Alunos: '/treinador/alunos', Biblioteca: '/exercicios', Treinos: '/treinador/planejamentos',
 }
 
-export const navegacaoAluno = { Conta: '/', Treinos: '/treinos', Histórico: '/historico' }
+export const navegacaoAluno = { Conta: '/', Treinos: '/treinos', Histórico: '/historico', Feedbacks: '/feedbacks' }

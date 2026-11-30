@@ -19,11 +19,13 @@ interface CartaoVideoExecucaoProps {
   envio?: SituacaoEnvio
   /** Confirmação do envio que acabou de terminar (H1). */
   aviso?: string
+  /** US57 — O aluno vê o feedback do treinador em cartão próprio; aqui ele não se repete. */
+  esconderFeedback?: boolean
 }
 
 /** US42 — Vídeo da execução no exercício do treino: status, limites e a próxima ação. */
 export function CartaoVideoExecucao({
-  aluno, treinoId, exercicioId, treinadorNome, video, envio, aviso,
+  aluno, treinoId, exercicioId, treinadorNome, video, envio, aviso, esconderFeedback,
 }: CartaoVideoExecucaoProps) {
   const titulo = useId()
   const motivoBloqueio = useId()
@@ -40,15 +42,16 @@ export function CartaoVideoExecucao({
 
       {video ? (
         <div className="video-cartao-dados">
-          <span className="video-status" data-status={video.status}>{textoDoStatus(video.status, treinadorNome)}</span>
+          <span className="video-status" data-status={video.status}>{textoDoStatus(video.status, treinadorNome, !aluno)}</span>
           <p>
             {video.tentativa > 1 && <>Tentativa {video.tentativa} · </>}
             {formatarDuracao(video.duracaoSegundos)} · enviado em {formatarDiaMes(video.substituidoEm ?? video.enviadoEm)}
             {video.substituido && ' (substituído)'}
           </p>
-          {video.feedbackTreinador && (
+          {video.feedbackTreinador && !esconderFeedback && (
             <blockquote className="video-cartao-feedback">
               <p className="treino-feedback-texto">{video.feedbackTreinador.texto}</p>
+              {video.feedbackTreinador.editadoEm && <footer>Feedback editado</footer>}
             </blockquote>
           )}
         </div>
@@ -60,7 +63,7 @@ export function CartaoVideoExecucao({
         </p>
       )}
 
-      {aluno && envio?.modo === 'NOVA_TENTATIVA' && (
+      {podeEnviar && envio.modo === 'NOVA_TENTATIVA' && (
         <p className="video-cartao-nota">
           O exercício foi devolvido para correção. Envie uma nova tentativa: a anterior fica no histórico com o feedback.
         </p>

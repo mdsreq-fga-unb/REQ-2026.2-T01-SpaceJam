@@ -103,7 +103,8 @@ describe('US42 — cartão "Vídeo da execução" no exercício', () => {
     })
     const cartao = await screen.findByRole('region', { name: 'Vídeo da execução' })
     expect(within(cartao).getByText('Avaliado por Lucas')).toBeVisible()
-    expect(within(cartao).getByText(feedbackLucas.texto)).toBeVisible()
+    expect(screen.getAllByText(feedbackLucas.texto)).toHaveLength(1)
+    expect(within(cartao).queryByText(feedbackLucas.texto)).not.toBeInTheDocument()
     expect(within(cartao).getByRole('note')).toHaveTextContent('Vídeo já avaliado')
     expect(within(cartao).getByRole('note')).toHaveTextContent('só é liberado se o exercício for devolvido para correção')
     expect(within(cartao).queryByRole('link', { name: /Substituir|Enviar/ })).not.toBeInTheDocument()
@@ -119,6 +120,7 @@ describe('US42 — cartão "Vídeo da execução" no exercício', () => {
     const cartao = await screen.findByRole('region', { name: 'Vídeo da execução' })
     expect(within(cartao).getByText(/devolvido para correção/)).toBeVisible()
     expect(within(cartao).getByRole('link', { name: 'Enviar nova tentativa' })).toBeVisible()
+    expect(within(cartao).queryByRole('button', { name: /Substituir vídeo/ })).not.toBeInTheDocument()
   })
 
   it('para o treinador, só oferece assistir (CA04)', async () => {

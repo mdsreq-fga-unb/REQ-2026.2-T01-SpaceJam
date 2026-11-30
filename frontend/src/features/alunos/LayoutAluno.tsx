@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { MarcaV2, MenuPrincipal } from '../../components/NavegacaoV2'
 import type { Usuario } from '../../types/usuario'
+import { SinoNotificacoes } from '../notificacoes/SinoNotificacoes'
 import './MinhaContaAluno.css'
 
 type LayoutAlunoProps = {
@@ -17,6 +18,7 @@ export function LayoutAluno({ usuario, secao, children }: LayoutAlunoProps) {
     <div className="conta-aluno">
       <header className="conta-aluno__cabecalho">
         <MarcaV2 className="conta-aluno__marca" />
+        <SinoNotificacoes />
         <MenuPrincipal className="conta-aluno__navegacao" papel="ALUNO" secao={secao} rotulo="Seções do sistema" />
 
         <div className="conta-aluno__usuario">
