@@ -187,6 +187,9 @@ O link de envio vale para um único caminho, escolhido pelo Django, não sobresc
 4. `GET /api/treinos/exercicios/<item_id>/video/` (aluno dono ou treinador da carteira, CA04). Responde o vídeo atual e `urlVisualizacao`, válida por 10 minutos (se vencer, chame de novo). `?tentativa=N` traz uma submissão anterior.
 5. `GET /api/treinos/meus-videos/` (só aluno). Lista todos os vídeos do aluno, de todos os treinos (filtro opcional `?treino=<id>`), com `exercicioNome`, `treinoId`, `treinoNome`, `tentativa`, `status` (`AGUARDANDO_AVALIACAO` ou `AVALIADO`), `feedbackTreinador`, `atual` e, no vídeo atual de cada exercício, `envio` (abaixo). Tentativas antigas vêm com `atual: false` e `envio: null`.
 
+6. `GET /api/treinos/exercicios/<item_id>/video-aluno/` (só treinador da carteira, US56). Traz aluno, exercício, treino, o vídeo com `urlVisualizacao`, `feedbackAluno`, `exercicioStatus` e `treinoStatus`. `?tentativa=N` traz uma submissão anterior.
+7. `POST` / `PATCH /api/treinos/exercicios/<item_id>/video/feedback/` (só treinador da carteira). Detalhes em "Feedback do treinador" abaixo.
+
 `<item_id>` é o `exercicios[].id` de `GET /api/treinos/<treino_id>/`, que também traz por exercício `status`, `videoExecucao` (vídeo da submissão atual ou `null`) e `envioVideo`.
 
 ### O que o aluno pode fazer (`envioVideo` / `envio`)
@@ -202,7 +205,7 @@ O link de envio vale para um único caminho, escolhido pelo Django, não sobresc
 | Exercício validado como "Concluído" (RN06) | — | `EXERCICIO_CONCLUIDO` | nenhum |
 | Treino concluído (RN07) | — | `TREINO_CONCLUIDO` | nenhum |
 
-Cada submissão tem um único vídeo (`VideoExecucao.tentativa`, único por exercício). Uma nova tentativa não apaga a anterior: ela fica no histórico com o feedback recebido. O feedback do treinador (`FeedbackTreinador`, um por vídeo) já existe no banco; as rotas para o treinador registrar e editar são da US45/US46. Até lá, ele pode ser lançado pelo admin para testes.
+Cada submissão tem um único vídeo (`VideoExecucao.tentativa`, único por exercício). Uma nova tentativa não apaga a anterior: ela fica no histórico com o feedback recebido. O feedback do treinador (`FeedbackTreinador`, um por vídeo) é registrado e editado pela rota da US45/US46; no admin ele é só consulta.
 
 ### Limites (RN09, RNF06, RNF13)
 
@@ -226,9 +229,22 @@ Arquivo recusado no passo 3 é apagado do Storage antes da resposta.
 | `404` | `NAO_ENCONTRADO` / `VIDEO_NAO_ENCONTRADO` | Exercício inexistente / exercício sem vídeo (ou tentativa inexistente) |
 | `409` | `VIDEO_AVALIADO` | Treinador já registrou feedback (RN10), inclusive se avaliou enquanto o arquivo subia |
 | `409` | `EXERCICIO_CONCLUIDO` / `TREINO_CONCLUIDO` | Exercício validado / treino concluído pelo treinador |
+| `400` | `FEEDBACK_INVALIDO` | Feedback do treinador vazio, só com espaços, acima de 1.000 caracteres ou com `avaliacao` inválida (vem `campos`) |
+| `404` | `FEEDBACK_NAO_ENCONTRADO` | Edição sem feedback registrado na submissão atual |
+| `409` | `FEEDBACK_JA_REGISTRADO` | Segundo registro no mesmo vídeo (use a edição) |
 | `503` | `ARMAZENAMENTO_INDISPONIVEL` | Storage fora do ar ou `.env` sem as variáveis `SUPABASE_*` |
 
 Qualquer erro que o app não trate de forma específica pode cair na tela genérica "Não foi possível concluir", usando `detail` como texto.
+
+### Feedback do treinador (US45/US46)
+
+`exercicios/<item_id>/video/feedback/` age sempre sobre a **submissão atual** do exercício. Só o treinador da carteira do aluno usa a rota (RN11, RN03); aluno recebe `403`.
+
+- `POST` (US45) com `{ "texto", "avaliacao"? }` → `201`. `texto`: obrigatório, sem ser só espaços, até 1.000 caracteres (RNF14). `avaliacao` (opcional): `CONCLUIDO` ou `CORRIGIR`, grava o status do exercício (RN06). `CORRIGIR` libera uma nova tentativa de vídeo; sem `avaliacao`, o status não muda.
+- `PATCH` (US46) com os mesmos campos → `200`. Só o autor edita (`403` para outro treinador). Texto inválido devolve `400` e mantém o anterior. `editadoEm` só muda quando o texto muda.
+- Resposta: `{ "id", "texto", "criadoEm", "editadoEm", "exercicioStatus" }`.
+- Com o treino concluído, as duas respondem `409 TREINO_CONCLUIDO`. Não há exclusão: o RF3606 segue como Posterior, e `DELETE` responde `405`.
+- Registrar o feedback trava o vídeo para o aluno (RN10, `VIDEO_AVALIADO`). Registrar, ou editar mudando algo, gera uma notificação ao aluno (abaixo).
 
 ### Configuração e cuidados
 
@@ -236,3 +252,16 @@ Qualquer erro que o app não trate de forma específica pode cair na tela genér
 - O bucket é **privado** e sem policies, com o mesmo limite de tamanho de `VIDEO_MAX_BYTES` e os tipos `video/mp4, video/quicktime`.
 - Apagar a ficha do vídeo (edição ou exclusão do treino, exclusão da conta) apaga o arquivo do Storage (`apps/videos/signals.py`, RN05), incluindo todas as tentativas.
 - **Envios não confirmados (RNF15):** se o app sobe o arquivo e fecha antes do passo 3, o arquivo fica sem ficha. `python manage.py limpar_videos_orfaos` (ou `--simular`) apaga os que têm mais de 2 horas, só na pasta `SUPABASE_PREFIXO`. Rode periodicamente (ex.: cron diário).
+
+## API: Notificações (US48, US46 CA03)
+
+Avisos in-app ao aluno quando o treinador registra ou edita o feedback de um vídeo dele. O código fica em `apps/notificacoes/`. Só o aluno dono do vídeo recebe (RN03, RNF09), e cada usuário só enxerga as próprias notificações.
+
+| Rota | Resposta | Uso |
+| --- | --- | --- |
+| `GET /api/notificacoes/contagem/` | `{ "naoLidas" }` | Consultada pelo app a cada 60 s com a aba visível e ao voltar ao app |
+| `GET /api/notificacoes/` | `{ "naoLidas", "itens" }` (20 mais recentes) | Ao abrir o sino. Cada item: `id`, `tipo` (`FEEDBACK_REGISTRADO` ou `FEEDBACK_EDITADO`), `lida`, `criadaEm`, `treinadorNome`, `treinoId`, `exercicioId`, `exercicioNome`, `tentativa` |
+| `PATCH /api/notificacoes/<id>/lida/` | `204` | Ao abrir o aviso. Notificação de outro usuário: `404` |
+| `POST /api/notificacoes/lidas/` | `204` | "Marcar todas como lidas" |
+
+Se o aluno ainda não leu o aviso de um feedback e o treinador o edita, o mesmo aviso é reaproveitado (passa a "editado" e sobe para o topo), em vez de acumular alertas repetidos. Não há envio em tempo real (sem WebSocket).

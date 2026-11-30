@@ -16,7 +16,6 @@ interface ExercicioDoTreino {
   resumo?: string
   situacao?: string
   feito?: boolean
-  feedbackTreinador?: string
   orientacoes?: string
   errosComuns?: string
   errosOrientacoes?: { erro: string; orientacao_corretiva: string }[]
@@ -293,10 +292,10 @@ export function DetalheTreino({
                     <FeedbackExercicio alunoId={alunoId} usuario={usuario} statusTreino={status}
                       feedback={exercicio.feedback} />
                   )}
-                  {aluno && status === 'concluido' && exercicio.feedbackTreinador && (
+                  {aluno && status === 'concluido' && exercicio.videoExecucao?.feedbackTreinador && (
                     <section className="treino-cartao">
                       <h2>{treinadorNome ? `Feedback de ${treinadorNome}` : 'Feedback do treinador'}</h2>
-                      <p>{exercicio.feedbackTreinador}</p>
+                      <p>{exercicio.videoExecucao.feedbackTreinador.texto}</p>
                     </section>
                   )}
                 </li>

@@ -97,3 +97,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.meus-videos-feedback footer {
+  margin-top: 4px;
+  color: var(--treino-secundario);
+  font-size: 13px;
+}

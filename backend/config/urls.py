@@ -10,6 +10,8 @@ urlpatterns = [
     path("api/", include("apps.exercicios.urls")),
     # US42 — vídeos de execução, pendurados no exercício do treino.
     path("api/treinos/", include("apps.videos.urls")),
+    # US48 — avisos ao aluno sobre o feedback do treinador.
+    path("api/notificacoes/", include("apps.notificacoes.urls")),
 ]
 
 if settings.DEBUG:

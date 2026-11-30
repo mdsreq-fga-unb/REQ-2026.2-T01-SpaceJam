@@ -1,0 +1,163 @@
+/* US48 — Sino de notificações do aluno (TreinoLayout e LayoutAluno). */
+
+.sino {
+  position: relative;
+  margin-left: auto;
+}
+
+.sino-botao {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #f2f2f2;
+  cursor: pointer;
+}
+
+.sino-botao:hover,
+.sino-botao[aria-expanded='true'] {
+  background: #28282c;
+}
+
+.sino-botao:focus-visible {
+  outline: 2px solid #ff9a6c;
+  outline-offset: 2px;
+}
+
+.sino-contador {
+  position: absolute;
+  top: 6px;
+  right: 4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #c4381c;
+  color: #fff;
+  font: 700 12px/20px Barlow, sans-serif;
+  text-align: center;
+}
+
+.sino-painel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  gap: 12px;
+  width: min(340px, calc(100vw - 32px));
+  max-height: min(480px, 70dvh);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid #454549;
+  border-radius: 12px;
+  background: #1d1d20;
+  color: #f2f2f2;
+  font: 400 16px/24px Barlow, sans-serif;
+  text-align: left;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+}
+
+.sino-painel-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sino-acao {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ff9a6c;
+  font: 500 14px/20px Barlow, sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sino-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sino-painel h2 {
+  font: 700 18px/24px Barlow, sans-serif;
+}
+
+.sino-painel p {
+  color: #c2c2c4;
+}
+
+.sino-lista {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sino-lista a {
+  display: grid;
+  gap: 2px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #28282c;
+  color: #f2f2f2;
+  text-decoration: none;
+}
+
+.sino-lista [data-lida='false'] a {
+  box-shadow: inset 3px 0 0 #ff9a6c;
+  font-weight: 500;
+}
+
+.sino-lista [data-lida='true'] a {
+  background: transparent;
+  color: #c2c2c4;
+}
+
+.sino-lista small {
+  color: #c2c2c4;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+@media (max-width: 899px) {
+  /* No celular o sino fica perto da borda direita: o painel ocupa a largura da tela, abaixo do cabeçalho. */
+  .sino-painel {
+    position: fixed;
+    top: 76px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Na barra lateral, o sino fica no canto e o painel abre sobre o conteúdo. */
+  /* O cabeçalho de LayoutAluno já é fixed (serve de referência); o do TreinoLayout precisa disto. */
+  .treino-cabecalho {
+    position: relative;
+  }
+
+  .treino-cabecalho > .sino,
+  .conta-aluno__cabecalho > .sino {
+    position: absolute;
+    top: 20px;
+    right: 12px;
+  }
+
+  .sino-painel {
+    right: auto;
+    left: 0;
+  }
+}

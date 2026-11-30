@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { api, ApiError } from '../../api/client'
 import { useAuth } from '../../auth/useAuth'
-import type { SituacaoEnvio, VideoExecucao } from '../videos/videosApi'
+import { useNotificacoes } from '../notificacoes/contexto'
+import { listarNotificacoes, marcarLida, textoNotificacao, type Notificacao } from '../notificacoes/notificacoesApi'
+import { caminhoVideo, type SituacaoEnvio, type VideoExecucao } from '../videos/videosApi'
 import { DetalheTreino, type ConsultaTreino } from './DetalheTreino'
 import type { StatusTreino } from './EstadoTreino'
 import type { AlteracaoFeedback, FeedbackAluno } from './FeedbackExercicio'
@@ -54,6 +56,30 @@ function useRetornoDoVideo() {
   }, [local.pathname, local.search, local.state, navegar])
 
   return retorno
+}
+
+/** US48 — Aviso não lido de feedback deste treino, para o destaque "Você tem um feedback". */
+function useAvisoFeedback(treinoId: number, aluno: boolean) {
+  const notificacoes = useNotificacoes()
+  const ativo = aluno && notificacoes !== null
+  const [aviso, setAviso] = useState<Notificacao>()
+
+  useEffect(() => {
+    if (!ativo) return
+    const controle = new AbortController()
+    listarNotificacoes(controle.signal).then(({ itens }) => {
+      if (!controle.signal.aborted) setAviso(itens.find(item => !item.lida && item.treinoId === treinoId))
+    }).catch(() => undefined) // sem o destaque, o sino continua avisando
+    return () => controle.abort()
+  }, [ativo, treinoId])
+
+  return aviso && notificacoes ? {
+    aviso,
+    marcarComoLido: () => {
+      notificacoes.descontar()
+      void marcarLida(aviso.id).catch(() => undefined).finally(notificacoes.atualizar)
+    },
+  } : undefined
 }
 
 const dataCurta = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeZone: 'UTC' })
@@ -170,7 +196,11 @@ function TelaTreino({ usuario, id }: { usuario: UsuarioTreino; id: number }) {
   }
 
   const aluno = usuario.papel === 'ALUNO'
-  return <DetalheTreino usuario={usuario} consulta={consulta} navegacao={aluno ? navegacaoAluno : navegacaoTreino}
+  const feedbackNovo = useAvisoFeedback(id, aluno)
+  const consultaComAviso = feedbackNovo && consulta.estado === 'disponivel'
+    ? { ...consulta, avisoFeedback: textoNotificacao(feedbackNovo.aviso) }
+    : consulta
+  return <DetalheTreino usuario={usuario} consulta={consultaComAviso} navegacao={aluno ? navegacaoAluno : navegacaoTreino}
     onMarcarFeito={aluno ? () => enviarStatus('feito', 'FEITO') : undefined}
     onDesfazerFeito={aluno ? () => enviarStatus('feito', 'EM_ANDAMENTO') : undefined}
     onDevolver={!aluno ? () => enviarStatus('concluir', 'CORRIGIR_REFAZER') : undefined}
@@ -181,6 +211,10 @@ function TelaTreino({ usuario, id }: { usuario: UsuarioTreino; id: number }) {
         : undefined}
     onSalvarFeedback={aluno ? salvarFeedback : undefined}
     onSalvarDificuldade={aluno ? salvarDificuldade : undefined}
+    onVerFeedback={feedbackNovo && (() => {
+      feedbackNovo.marcarComoLido()
+      navegar(caminhoVideo(feedbackNovo.aviso.treinoId, feedbackNovo.aviso.exercicioId))
+    })}
     treinoId={id} exercicioInicial={retornoDoVideo.exercicio} avisoVideo={retornoDoVideo.aviso}
   />
 }

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { Usuario } from '../../types/usuario'
+import { SinoNotificacoes } from '../notificacoes/SinoNotificacoes'
 import './MinhaContaAluno.css'
 
 type LayoutAlunoProps = {
@@ -23,6 +24,8 @@ export function LayoutAluno({ usuario, secao, children }: LayoutAlunoProps) {
           </picture>
           <span className="conta-aluno__nome-marca">SPACE JAM</span>
         </div>
+
+        <SinoNotificacoes />
 
         <nav className="conta-aluno__navegacao" aria-label="Seções do sistema">
           <Link to="/treinos" aria-current={secao === 'Treinos' ? 'page' : undefined}>Treinos</Link>
