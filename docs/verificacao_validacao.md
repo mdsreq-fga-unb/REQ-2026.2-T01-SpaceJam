@@ -61,6 +61,10 @@ Em 30/11/2026, às 13h15, Júlia enviou seis formulários a Lucas no grupo Space
 
 Às 13h18, Júlia informou que enviará os formulários de implementação das iterações 3 e 4 depois do deploy, para que Lucas possa testar a versão publicada antes de responder.
 
+### Adiamento dos testes físicos {#adiamento-testes-fisicos}
+
+Em 30/11/2026, entre 19h50 e 19h52, na conversa do grupo da equipe no WhatsApp, a equipe confirmou que o módulo de testes físicos ficou fora do MVP atual. A discussão registrou que o módulo foi concebido pela perspectiva do treinador e que, até aquela data, não houve validação com alunos. O registro documenta uma decisão de escopo e o limite da validação realizada. [Decisão no documento do MVP](mvp.md#requisitos-fora-do-mvp) · [Consulta dos resultados pelo treinador (US62)](requisitos.md#us62)
+
 ## Tentativa de medir a reprodução no ambiente de entrega {#reproducao-video-hospedada}
 
 Em 30/11/2026, o endereço de demonstração compartilhado pela equipe via Cloudflare Tunnel não resolveu no DNS local nem no resolvedor público consultado (`NXDOMAIN`). O [GitHub Pages do projeto](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/) respondeu com HTTP 200 e publicou a documentação. O GitHub registrava apenas o ambiente `github-pages` e a consulta não encontrou um endereço alternativo confirmado para o aplicativo.
