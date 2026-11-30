@@ -19,6 +19,8 @@ Os resultados abaixo valem para o recorte e a versão de cada registro.
 | [US01–US05, US30, US38 e US39](#conferencia-iteracao1) | No PDF de DoR01–DoR05: US01 não pronta; US02/03/30/38 prontas nos critérios avaliados; US04/05/39 com os registros e ressalvas indicados. | Faixas de esforço registradas no Miro. A RN16 era o bloqueio registrado para a US01. |
 | [Frontend de US01–US05, PR #77, `29397dd`](#disponibilidade-historias) | DoD01/03/04 com comprovação parcial; DoD02/05 não atendidos; DoD06 depende do objetivo de validação. Os 54 testes locais usam respostas simuladas. | Integração, critérios de aceitação restantes e revisão independente. As histórias não estão concluídas. |
 | [Upload e desempenho](#conciliacao-rnfs) | Critérios e RNFs conferidos. Os ensaios mediram a barra de progresso e os tempos de carregamento de telas. | Resultados obtidos em ambiente local. |
+| [US36, US55, US56 e US57](#dor-biblioteca-videos) | Conferências retrospectivas de DoR com escopo, cenários e dependências. | A US55 registra DoR02 parcial. |
+| [US62, conferência de 30/11](#dor-us62-pre-construcao) | DoR aplicado a uma história adiada e ainda fora da construção. | O cadastro de testes físicos precisa entrar no planejamento antes da consulta. |
 | [Iteração 4 e conferência de 29/11](#evidencias-iteracao4) | Atribuição das histórias, integração do PR #145 e retestes de correções registrados. | A prontidão e a conclusão são avaliadas no recorte de cada registro. |
 
 A [conferência do DoD05 no site](#dod05-publicacao) registra a publicação da análise documental. [Consultar o acompanhamento da revisão](#pendencias).
@@ -308,6 +310,32 @@ Em 27/11/2026, Thiago comunicou a conclusão do backend e autorizou Luiz a inici
 | DoR06 | Thiago entregou o backend e Luiz assumiu o frontend e a integração. O [quadrante de valor e esforço no Miro](https://miro.com/app/board/uXjVHrFoSVo=/) situa a US33 na faixa de esforço 3–5. |
 
 **Decisão registrada.** Seguir com a integração do frontend ao contrato do backend e encaminhar a confirmação da cópia independente para a validação com o cliente. O [PR #143](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/143) preserva o escopo, os resultados de teste e essa pendência. A decisão se aplica à integração, etapa posterior à construção do frontend e do backend.
+
+### #115 · Conferências de DoR da biblioteca e de vídeos {#dor-biblioteca-videos}
+
+Os PDFs do grupo Evidências descrevem o resultado da conferência de histórias que já tinham implementação ou testes à época do registro. As datas abaixo são as de compartilhamento dos PDFs. Os PRs identificam as entregas correspondentes. As fichas permitem acompanhar o escopo, os critérios, as dependências e a atribuição de cada história.
+
+| História e fonte | O que o registro demonstra |
+| --- | --- |
+| [US36 · Documentar erros e orientações](criterios_aceitacao.md#ca-us36), PDF compartilhado em 27/11/2026 | Define o escopo do treinador e da consulta pelo aluno, documenta as validações do par erro/orientação e identifica a biblioteca como dependência. O PDF registra a pessoa responsável. [PR #138](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/138) |
+| [US55 · Consultar próprios vídeos enviados](criterios_aceitacao.md#ca-us55), PDF compartilhado em 28/11/2026 | Registra quatro cenários verificáveis, entre eles consulta exclusiva dos próprios vídeos e reprodução protegida. Identifica a dependência do envio de vídeo e do armazenamento privado. O PDF assinala **DoR02 parcial** e identifica a dupla responsável. [PR #146](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/146) |
+| [US57 · Consultar feedback recebido](criterios_aceitacao.md#ca-us57), PDF compartilhado em 29/11/2026 | Delimita acesso somente para leitura e feedback próprio de cada tentativa. Identifica dependências no envio de vídeo, na consulta dos próprios vídeos e no registro de feedback pelo treinador. Inclui roteiro de verificação da interface. [PR #149](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/149) |
+| [US56 · Consultar vídeos de alunos](criterios_aceitacao.md#ca-us56), PDF compartilhado em 30/11/2026 | Documenta acesso restrito à carteira do treinador, contexto do exercício, reprodução protegida e dependências de envio e armazenamento. Registra a decisão de exibir duração, tamanho e formato, pois o modelo não guarda o nome do arquivo. [PR #147](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/147) |
+
+### #115 · Conferência antes da construção da US62 {#dor-us62-pre-construcao}
+
+**Data da conferência:** 30/11/2026. **Item:** [RF4811/US62 · Consultar resultados de testes físicos de aluno](requisitos.md#us62). O backlog classifica o item como **Adiado**, fora do MVP. Na revisão da versão de referência do aplicativo, não foi localizada uma implementação do fluxo de testes físicos. [Documentação examinada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/tree/be5c5f43c0d4c9b2a946088de0fe4aaeda0e8a74/docs) · [Versão do aplicativo consultada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/b1fa33cd9787e332984a23a056881d47b2ef4264)
+
+| Critério | Resultado da conferência |
+| --- | --- |
+| DoR01 | Atendido. O treinador precisa acompanhar a evolução dos alunos da sua carteira pelo histórico de testes físicos. |
+| DoR02 | Atendido. O backlog registra Q3, *Could Have*, fora do MVP, e a ficha vincula o item a OE4–CP8. |
+| DoR03 | Parcial. O [CA01](criterios_aceitacao.md#ca-us62-01) permite verificar a exibição do histórico. Antes da construção, detalhar o que a consulta deve mostrar quando o aluno não tem testes e como verificar a restrição à carteira. |
+| DoR04 | Parcial. A [RN03](regras_negocio.md#rn03) delimita a carteira do treinador. O formato dos resultados depende da definição do módulo de testes físicos. |
+| DoR05 | Bloqueado. A consulta depende dos resultados registrados pelo [RF1216](requisitos.md#rf1216), que também está adiado. |
+| DoR06 | Fora do planejamento da iteração atual. O backlog registra CT 2,25 e mantém o item adiado. |
+
+**Encaminhamento da conferência:** manter a história fora da construção, conforme o adiamento do módulo documentado pela equipe. Reavaliar o DoR quando o formato da avaliação física for definido e o registro dos testes entrar no planejamento. [Decisão de escopo do MVP](mvp.md#requisitos-fora-do-mvp)
 
 ### #116 · DoD aplicado à entrega da US35 {#dod-iteracao4-116}
 
