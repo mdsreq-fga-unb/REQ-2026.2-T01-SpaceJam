@@ -10,15 +10,31 @@ interface BotaoSubstituirVideoProps {
   className: string
   /** Nome acessível quando o texto do botão sozinho é ambíguo (ex.: lista de Meus vídeos). */
   rotuloAcessivel?: string
+  /**
+   * US43 CA01 — id do texto que explica por que a troca está travada (vídeo já avaliado).
+   * Com ele, o botão aparece desabilitado e descrito por esse motivo, sem seletor de arquivo.
+   */
+  motivoId?: string
 }
 
 /**
  * US42 CA05 — "Substituir vídeo" abre o seletor da galeria no próprio clique, como
  * "Escolher da galeria" e "Escolher outro vídeo", e leva o arquivo direto para a revisão.
+ * US43 CA01 — Depois do feedback do treinador, o botão continua visível, mas inativo (RN10).
  */
-export function BotaoSubstituirVideo({ treinoId, itemId, className, rotuloAcessivel }: BotaoSubstituirVideoProps) {
+export function BotaoSubstituirVideo({
+  treinoId, itemId, className, rotuloAcessivel, motivoId,
+}: BotaoSubstituirVideoProps) {
   const seletor = useRef<HTMLInputElement>(null)
   const navegar = useNavigate()
+
+  if (motivoId) {
+    return (
+      <button className={className} type="button" disabled aria-describedby={motivoId} aria-label={rotuloAcessivel}>
+        {rotuloDoModo.SUBSTITUICAO}
+      </button>
+    )
+  }
 
   function abrir() {
     if (!seletor.current) return

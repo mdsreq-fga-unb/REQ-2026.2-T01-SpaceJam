@@ -9,6 +9,8 @@ confere o arquivo que chegou e guarda a ficha (VideoExecucao).
     3. POST exercicios/<id>/video/              → confirma: cria, substitui ou abre nova tentativa
     4. GET  exercicios/<id>/video/              → dados do vídeo + link de 10 min
     5. GET  meus-videos/                        → todos os vídeos do aluno e o que ele pode fazer
+    6. GET  exercicios/<id>/video-aluno/        → treinador assiste ao vídeo do aluno (US56)
+    7. POST/PATCH exercicios/<id>/video/feedback/ → treinador registra/edita o feedback (US45/US46)
 
 O que cada envio pode fazer (novo, substituição, nova tentativa ou bloqueio) está em
 `tentativas.situacao_envio` (RN06, RN07, RN09, RN10).
@@ -20,25 +22,28 @@ import math
 
 from django.conf import settings
 from django.core import signing
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import status
-from rest_framework.exceptions import APIException
+from rest_framework.exceptions import APIException, PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.contas.permissions import ROTA_PROTEGIDA, IsAluno, IsTreinador
+from apps.notificacoes.models import Notificacao
+from apps.notificacoes.servicos import notificar_feedback
 from apps.treinos.models import Treino, TreinoExercicio
 from apps.treinos.serializers import nome_do_aluno
-from apps.treinos.serializers_execucao import FeedbackAlunoSerializer
+from apps.treinos.serializers_execucao import FeedbackAlunoSerializer, SalvarFeedbackTreinadorSerializer
 from apps.treinos.views_execucao import _validar_acesso_treino
 
 from . import midia, storage, tentativas
-from .models import VideoExecucao
+from .models import FeedbackTreinador, VideoExecucao
 from .serializers import (
     TIPOS_PERMITIDOS,
     ConfirmarEnvioSerializer,
+    FeedbackTreinadorSerializer,
     MeuVideoSerializer,
     SolicitarEnvioSerializer,
     VideoExecucaoSerializer,
@@ -103,6 +108,34 @@ class VideoNaoEncontrado(ErroVideo):
     status_code = status.HTTP_404_NOT_FOUND
     default_code = "VIDEO_NAO_ENCONTRADO"
     default_detail = "Nenhum vídeo foi enviado para este exercício."
+
+
+class FeedbackInvalido(ErroVideo):
+    """US45 CA02 / US46 CA02 — texto vazio, só espaços ou longo demais (RNF14)."""
+
+    status_code = status.HTTP_400_BAD_REQUEST
+    default_code = "FEEDBACK_INVALIDO"
+    default_detail = "Escreva um feedback antes de salvar."
+
+
+class FeedbackJaRegistrado(ErroVideo):
+    status_code = status.HTTP_409_CONFLICT
+    default_code = "FEEDBACK_JA_REGISTRADO"
+    default_detail = "Este vídeo já foi avaliado. Use a edição para alterar o feedback."
+
+
+class FeedbackNaoEncontrado(ErroVideo):
+    status_code = status.HTTP_404_NOT_FOUND
+    default_code = "FEEDBACK_NAO_ENCONTRADO"
+    default_detail = "Nenhum feedback foi registrado para este vídeo."
+
+
+class TreinoConcluidoFeedback(ErroVideo):
+    """RN07 — depois da conclusão formal, a avaliação do treino fica fechada."""
+
+    status_code = status.HTTP_409_CONFLICT
+    default_code = tentativas.TREINO_CONCLUIDO
+    default_detail = "Este treino já foi concluído, então o feedback não pode mais ser alterado."
 
 
 class ArmazenamentoIndisponivel(ErroVideo):
@@ -259,6 +292,9 @@ class VideoExecucaoView(ErroPadronizadoMixin, APIView):
         )
 
     def post(self, request, item_id: int):
+        # US43 CA04 — Autoria primeiro: quem não é dono do treino recebe 403,
+        # antes de qualquer análise do comprovante (RN03, RNF09).
+        _obter_treino_e_item(request, item_id)
         serializer = ConfirmarEnvioSerializer(data=request.data)
         if not serializer.is_valid():
             raise ComprovanteInvalido()
@@ -274,7 +310,6 @@ class VideoExecucaoView(ErroPadronizadoMixin, APIView):
             raise ComprovanteInvalido()
 
         caminho = envio["caminho"]
-        _obter_treino_e_item(request, item_id)
         ja_confirmado = (
             VideoExecucao.objects.select_related("feedback_treinador")
             .filter(caminho_storage=caminho, item_treino_id=item_id)
@@ -432,6 +467,94 @@ class VideoExecucaoTreinadorView(ErroPadronizadoMixin, APIView):
                     "validadeSegundos": storage.VALIDADE_LEITURA_SEGUNDOS,
                 },
                 "feedbackAluno": FeedbackAlunoSerializer(feedback).data if feedback else None,
+                # US45/US46 — a tela de avaliação preenche a edição e decide o que oferecer.
+                "exercicioStatus": item.status,
+                "treinoStatus": treino.status,
             },
             status=status.HTTP_200_OK,
+        )
+
+
+class FeedbackTreinadorView(ErroPadronizadoMixin, APIView):
+    """US45 (RF3604 — POST) e US46 (RF3605 — PATCH) — Feedback do treinador na submissão atual.
+
+    Só treinador (RN11, RNF08) e só da própria carteira (RN03, RNF09), conferido por
+    _obter_treino_e_item. O feedback trava o vídeo para o aluno (RN10). A `avaliacao`
+    opcional valida o exercício como Concluído ou o devolve para Corrigir/Refazer (RN06).
+    Não há exclusão: o RF3606 segue como Posterior.
+    """
+
+    permission_classes = [*ROTA_PROTEGIDA, IsTreinador]
+
+    def post(self, request, item_id: int):
+        dados = self._validar(request)
+        try:
+            with transaction.atomic():
+                item = self._obter_para_alterar(request, item_id)
+                video = tentativas.video_atual(item)
+                if video is None:
+                    raise VideoNaoEncontrado()
+                if video.foi_avaliado:
+                    raise FeedbackJaRegistrado()
+                feedback = FeedbackTreinador.objects.create(
+                    video=video, treinador=request.user, texto=dados["texto"]
+                )
+                self._aplicar_avaliacao(item, dados)
+                notificar_feedback(feedback, Notificacao.Tipo.FEEDBACK_REGISTRADO)
+        except IntegrityError as erro:  # outro registro chegou primeiro
+            raise FeedbackJaRegistrado() from erro
+        return self._responder(feedback, item, status.HTTP_201_CREATED)
+
+    def patch(self, request, item_id: int):
+        dados = self._validar(request)
+        with transaction.atomic():
+            item = self._obter_para_alterar(request, item_id)
+            video = tentativas.video_atual(item)
+            feedback = video.feedback if video else None
+            if feedback is None:
+                raise FeedbackNaoEncontrado()
+            if feedback.treinador_id != request.user.id:
+                raise PermissionDenied("Só quem registrou o feedback pode editá-lo.")
+
+            texto_mudou = feedback.texto != dados["texto"]
+            if texto_mudou:
+                feedback.texto = dados["texto"]
+                feedback.editado_em = timezone.now()
+                feedback.save(update_fields=["texto", "editado_em"])
+            avaliacao_mudou = self._aplicar_avaliacao(item, dados)
+            # US46 CA03 / US48 CA02 — o aluno só é avisado quando algo mudou de fato.
+            if texto_mudou or avaliacao_mudou:
+                notificar_feedback(feedback, Notificacao.Tipo.FEEDBACK_EDITADO)
+        return self._responder(feedback, item, status.HTTP_200_OK)
+
+    @staticmethod
+    def _validar(request):
+        serializer = SalvarFeedbackTreinadorSerializer(data=request.data)
+        if not serializer.is_valid():
+            campos = {campo: [str(m) for m in msgs] for campo, msgs in serializer.errors.items()}
+            raise FeedbackInvalido(next(iter(campos.values()))[0], campos=campos)
+        return serializer.validated_data
+
+    @staticmethod
+    def _obter_para_alterar(request, item_id):
+        treino, item = _obter_treino_e_item(request, item_id, bloquear=True)
+        if treino.esta_concluido:
+            raise TreinoConcluidoFeedback()
+        return item
+
+    @staticmethod
+    def _aplicar_avaliacao(item, dados):
+        """Grava a avaliação do exercício (RN06), se veio e é diferente. Diz se mudou."""
+        avaliacao = dados.get("avaliacao")
+        if not avaliacao or item.status == avaliacao:
+            return False
+        item.status = avaliacao
+        item.save(update_fields=["status"])
+        return True
+
+    @staticmethod
+    def _responder(feedback, item, codigo):
+        return Response(
+            {**FeedbackTreinadorSerializer(feedback).data, "exercicioStatus": item.status},
+            status=codigo,
         )

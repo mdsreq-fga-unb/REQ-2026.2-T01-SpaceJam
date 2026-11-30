@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "apps.exercicios",  # CP4 — biblioteca de exercícios
     "apps.treinos",     # CP2, CP3 — planejamento, status, dificuldade
     "apps.videos",      # CP5, CP6, CP8 — vídeos de execução e feedback
+    "apps.notificacoes",  # CP6 — avisos ao aluno sobre o feedback (US48)
 ]
 
 MIDDLEWARE = [

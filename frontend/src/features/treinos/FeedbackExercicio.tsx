@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { ApiError } from '../../api/client'
 import type { Usuario } from '../../types/usuario'
+import { CampoFeedback, validarFeedback } from './CampoFeedback'
 import type { StatusTreino } from './EstadoTreino'
 import './Treino.css'
 
@@ -31,12 +32,7 @@ interface FormularioFeedbackProps {
   telaPropria?: boolean
 }
 
-const limiteTexto = 1000
-
 export function FormularioFeedback({ feedback, onSalvar, onFechar, telaPropria }: FormularioFeedbackProps) {
-  const campo = useId()
-  const descricao = useId()
-  const aviso = useId()
   const textarea = useRef<HTMLTextAreaElement>(null)
   const envioEmCurso = useRef(false)
   const [texto, setTexto] = useState(feedback?.texto ?? '')
@@ -51,10 +47,7 @@ export function FormularioFeedback({ feedback, onSalvar, onFechar, telaPropria }
     if (envioEmCurso.current) return
     setErroEnvio('')
 
-    const tamanho = Array.from(texto).length
-    const erro = !texto.trim()
-      ? 'Escreva um feedback antes de salvar.'
-      : tamanho > limiteTexto ? 'Use no máximo 1.000 caracteres.' : ''
+    const erro = validarFeedback(texto)
     setErroCampo(erro)
     if (erro) {
       textarea.current?.focus()
@@ -79,21 +72,13 @@ export function FormularioFeedback({ feedback, onSalvar, onFechar, telaPropria }
 
   return (
     <form className={`treino-feedback-form${telaPropria ? ' treino-feedback-form--tela' : ''}`} onSubmit={enviar} aria-busy={salvando}>
-      <div className="treino-feedback-campo">
-        <label htmlFor={campo}>Conte como foi o exercício <span aria-hidden="true">*</span></label>
-        <div className="treino-texto">
-          <textarea id={campo} ref={textarea} value={texto} rows={4} readOnly={salvando} aria-required="true"
-            aria-invalid={Boolean(erroCampo)} aria-describedby={erroCampo ? `${descricao} ${aviso}` : descricao}
-            onChange={(evento) => {
-              setTexto(evento.target.value)
-              setErroCampo('')
-              setErroEnvio('')
-            }} />
-          <p id={descricao}>Máximo de 1.000 caracteres. Não é permitido enviar apenas espaços.</p>
-          {erroCampo && <p className="treino-erro" id={aviso} role="alert">{erroCampo}</p>}
-          {erroEnvio && <p className="treino-erro" role="alert">{erroEnvio}</p>}
-        </div>
-      </div>
+      <CampoFeedback rotulo="Conte como foi o exercício" valor={texto} erro={erroCampo} erroEnvio={erroEnvio}
+        somenteLeitura={salvando} textareaRef={textarea}
+        onChange={(valor) => {
+          setTexto(valor)
+          setErroCampo('')
+          setErroEnvio('')
+        }} />
       {telaPropria && (
         <section className="treino-cartao treino-feedback-regra">
           <h2>Um registro por exercício</h2>

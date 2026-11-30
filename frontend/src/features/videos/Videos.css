@@ -110,3 +110,18 @@ a.treino-atalho {
 a.treino-atalho:hover {
   text-decoration: underline;
 }
+
+/* US43 CA01 — "Substituir vídeo" travado depois do feedback: visível, mas inativo.
+   O padrão global de botão desabilitado usa cursor de espera; aqui não há nada carregando. */
+.treino-botao:disabled,
+.treino-atalho:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+  text-decoration: none;
+}
+
+.meus-videos-motivo {
+  margin: 0;
+  color: var(--sj52-secundario, #b9b9c0);
+  font-size: .9rem;
+}

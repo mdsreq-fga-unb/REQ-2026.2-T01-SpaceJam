@@ -95,7 +95,7 @@ class FeedbackTreinador(models.Model):
     A simples existência deste registro torna o vídeo imutável para o aluno (RN10).
     Fica preso ao vídeo (e não só ao exercício) porque cada submissão é avaliada à
     parte: numa nova tentativa (RN09/RN06) o vídeo novo começa sem feedback.
-    As rotas de registro e edição pelo treinador são da US45/US46.
+    Registrado e editado pelo treinador nas rotas da US45/US46 (FeedbackTreinadorView).
     """
 
     video = models.OneToOneField(

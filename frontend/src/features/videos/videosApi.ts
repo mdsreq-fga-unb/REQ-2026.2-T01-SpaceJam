@@ -70,6 +70,9 @@ export const caminhoExercicio = (treinoId: number, itemId: number) => `/treinos/
 export const caminhoEnvio = (treinoId: number, itemId: number) => `/treinos/${treinoId}/exercicios/${itemId}/video/enviar`
 export const caminhoVideo = (treinoId: number, itemId: number, tentativa?: number) =>
   `/treinos/${treinoId}/exercicios/${itemId}/video${tentativa ? `?tentativa=${tentativa}` : ''}`
+/** US45/US46 — tela do treinador para registrar ou editar o feedback. */
+export const caminhoFeedback = (treinoId: number, itemId: number) =>
+  `/treinos/${treinoId}/exercicios/${itemId}/feedback`
 
 /** Id numérico vindo da URL, ou null se for inválido. */
 export function idValido(valor?: string) {
@@ -93,7 +96,9 @@ export function quemAvalia(treinadorNome?: string) {
   return treinadorNome || 'seu treinador'
 }
 
-export function textoDoStatus(status: StatusVideo, treinadorNome?: string) {
+/** Selo do vídeo. Para o treinador, que é quem avalia, fala com ele ("sua avaliação"). */
+export function textoDoStatus(status: StatusVideo, treinadorNome?: string, paraTreinador = false) {
+  if (paraTreinador) return status === 'AVALIADO' ? 'Avaliado por você' : 'Aguardando sua avaliação'
   if (status === 'AVALIADO') return treinadorNome ? `Avaliado por ${treinadorNome}` : 'Avaliado pelo treinador'
   return treinadorNome ? `Aguardando a avaliação de ${treinadorNome}` : 'Aguardando avaliação do treinador'
 }
@@ -190,12 +195,43 @@ export interface VideoDoAluno {
   enviadoEm: string
   video: VideoParaAssistir
   feedbackAluno: FeedbackDoAluno | null
+  /** US45/US46 — status do exercício (avaliação) e do treino, para a tela de avaliação. */
+  exercicioStatus: StatusExercicio
+  treinoStatus: 'EM_ANDAMENTO' | 'FEITO' | 'CORRIGIR_REFAZER' | 'CONCLUIDO'
 }
 
 /** US56 — Só o treinador da carteira (CA01); aluno recebe 403 (CA04). Sem `tentativa`, traz o atual. */
 export function consultarVideoDoAluno(itemId: number, tentativa?: number, signal?: AbortSignal) {
   const filtro = tentativa ? `?tentativa=${tentativa}` : ''
   return api<VideoDoAluno>(`/treinos/exercicios/${itemId}/video-aluno/${filtro}`, { signal })
+}
+
+// --- Feedback do treinador (US45/US46) ---
+
+export type StatusExercicio = 'A_FAZER' | 'FEITO' | 'CONCLUIDO' | 'CORRIGIR'
+/** RN06 — avaliação opcional do exercício junto com o feedback. */
+export type AvaliacaoExercicio = Extract<StatusExercicio, 'CONCLUIDO' | 'CORRIGIR'>
+
+export const rotuloAvaliacao: Record<AvaliacaoExercicio, string> = {
+  CONCLUIDO: 'Concluído',
+  CORRIGIR: 'Corrigir / Refazer',
+}
+
+export interface DadosFeedbackTreinador {
+  texto: string
+  avaliacao?: AvaliacaoExercicio
+}
+
+export type FeedbackSalvo = FeedbackTreinador & { exercicioStatus: StatusExercicio }
+
+const caminhoFeedbackApi = (itemId: number) => `/treinos/exercicios/${itemId}/video/feedback/`
+
+/** US45 — registra o feedback na submissão atual. US46 — edita o que o próprio treinador registrou. */
+export function salvarFeedbackTreinador(itemId: number, dados: DadosFeedbackTreinador, editar: boolean) {
+  return api<FeedbackSalvo>(caminhoFeedbackApi(itemId), {
+    method: editar ? 'PATCH' : 'POST',
+    body: JSON.stringify(dados),
+  })
 }
 
 export function listarMeusVideos(signal?: AbortSignal) {

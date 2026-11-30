@@ -6,12 +6,13 @@ import { TituloTreino, TreinoLayout } from '../treinos/TreinoLayout'
 import { navegacaoAluno, navegacaoTreinador } from '../treinos/navegacao'
 import { formatarDuracao, formatarTamanho } from './verificacaoVideo'
 import {
-  caminhoEnvio, caminhoExercicio, caminhoMeusVideos, caminhoVideo, consultarExercicioComVideo, consultarVideo,
+  caminhoEnvio, caminhoExercicio, caminhoFeedback, caminhoMeusVideos, caminhoVideo, consultarExercicioComVideo, consultarVideo,
   consultarVideoDoAluno, formatarDataHora, formatarDiaMes, idValido, quemAvalia, rotuloDoModo, textoDoBloqueio,
   textoDoStatus,
   type ExercicioComVideo, type FeedbackDoAluno, type VideoParaAssistir,
 } from './videosApi'
 import { BotaoSubstituirVideo } from './BotaoSubstituirVideo'
+import { PlayerVideo } from './PlayerVideo'
 import './Videos.css'
 import './AssistirVideo.css'
 
@@ -19,6 +20,8 @@ import './AssistirVideo.css'
 interface DadosAluno {
   nome: string
   feedback: FeedbackDoAluno | null
+  /** US45/US46 — com o treino concluído, o feedback não pode mais ser registrado nem editado. */
+  treinoConcluido: boolean
 }
 
 type Consulta =
@@ -33,7 +36,12 @@ async function buscarVideo(
 ): Promise<{ video: VideoParaAssistir; dadosAluno: DadosAluno | null }> {
   if (aluno) return { video: await consultarVideo(itemId, tentativa, signal), dadosAluno: null }
   const resposta = await consultarVideoDoAluno(itemId, tentativa, signal)
-  return { video: resposta.video, dadosAluno: { nome: resposta.alunoNome, feedback: resposta.feedbackAluno } }
+  return {
+    video: resposta.video,
+    dadosAluno: {
+      nome: resposta.alunoNome, feedback: resposta.feedbackAluno, treinoConcluido: resposta.treinoStatus === 'CONCLUIDO',
+    },
+  }
 }
 
 /** Erros em que tentar de novo não adianta. */
@@ -55,12 +63,7 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
 }) {
   const [consulta, setConsulta] = useState<Consulta>({ estado: 'carregando' })
   const [recarga, setRecarga] = useState(0)
-  const [naoReproduz, setNaoReproduz] = useState(false)
-  const player = useRef<HTMLVideoElement>(null)
   const titulo = useRef<HTMLHeadingElement>(null)
-  // O link vale 10 min: se vencer com a tela aberta, pede outro e volta ao mesmo ponto.
-  const retomarEm = useRef(0)
-  const linkRenovado = useRef(false)
 
   useEffect(() => {
     const controle = new AbortController()
@@ -96,14 +99,7 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
   }, [consulta.estado])
 
   function renovarLink() {
-    if (linkRenovado.current) {
-      // Falhou de novo com link novo: o problema é o formato neste navegador, não o link.
-      setNaoReproduz(true)
-      return
-    }
-    linkRenovado.current = true
-    retomarEm.current = player.current?.currentTime ?? 0
-    void buscarVideo(aluno, itemId, tentativa).then(({ video }) => {
+    return buscarVideo(aluno, itemId, tentativa).then(({ video }) => {
       setConsulta(atual => atual.estado === 'pronto' ? { ...atual, video } : atual)
     }).catch(() => {
       setConsulta({
@@ -149,6 +145,8 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
     ? textoDoBloqueio(envio.motivo, treino.treinadorNome)
     : null
   const enviadoEm = formatarDataHora(video.substituidoEm ?? video.enviadoEm)
+  // US45/US46 — o feedback vale para a tentativa atual, enquanto o treino não foi concluído.
+  const podeAvaliar = Boolean(dadosAluno && !dadosAluno.treinoConcluido && ehAtual)
 
   return (
     <section className="treino-tela video-tela">
@@ -161,25 +159,13 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
           detalhe={`${treino.nome} · Tentativa ${video.tentativa}${ehAtual ? '' : ' (anterior)'} · enviado em ${enviadoEm}`} />
       )}
       <div className="treino-colunas video-assistir">
-        <div className="video-assistir-player">
-          <video ref={player} key={video.urlVisualizacao} className="video-player" src={video.urlVisualizacao}
-            controls playsInline preload="metadata" aria-label={`Vídeo da execução: ${exercicio.nome}, tentativa ${video.tentativa}`}
-            onError={renovarLink}
-            onLoadedMetadata={() => {
-              if (retomarEm.current && player.current) player.current.currentTime = retomarEm.current
-              retomarEm.current = 0
-              linkRenovado.current = false
-            }} />
-          {naoReproduz && (
-            <p className="treino-erro" role="alert">
-              Este navegador não conseguiu reproduzir o vídeo. Tente em outro navegador ou no celular.
-            </p>
-          )}
+        <PlayerVideo video={video} rotulo={`Vídeo da execução: ${exercicio.nome}, tentativa ${video.tentativa}`}
+          onRenovarLink={renovarLink}>
           <p className="video-assistir-info">
             {formatarDuracao(video.duracaoSegundos)} · {formatarTamanho(video.tamanhoBytes)} · {video.formato === 'video/quicktime' ? 'MOV' : 'MP4'}
             {video.substituido && ' · vídeo substituído antes da avaliação'}
           </p>
-        </div>
+        </PlayerVideo>
 
         <div className="video-assistir-lateral">
           {dadosAluno && (
@@ -205,7 +191,7 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
           {(aluno || video.feedbackTreinador) && (
             <section className="treino-cartao" aria-labelledby="video-avaliacao">
               <h2 id="video-avaliacao">Avaliação</h2>
-              <span className="video-status" data-status={video.status}>{textoDoStatus(video.status, treino.treinadorNome)}</span>
+              <span className="video-status" data-status={video.status}>{textoDoStatus(video.status, treino.treinadorNome, !aluno)}</span>
               {video.feedbackTreinador ? (
                 <>
                   <p className="treino-feedback-texto video-feedback">{video.feedbackTreinador.texto}</p>
@@ -213,6 +199,9 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
                     {video.feedbackTreinador.editadoEm ? 'Editado em ' : 'Registrado em '}
                     {formatarDataHora(video.feedbackTreinador.editadoEm ?? video.feedbackTreinador.criadoEm)}
                   </p>
+                  {podeAvaliar && (
+                    <Link className="treino-atalho" to={caminhoFeedback(treinoId, itemId)}>Editar feedback</Link>
+                  )}
                 </>
               ) : (
                 <p>
@@ -228,7 +217,7 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
           {bloqueio && (
             <section className="treino-cartao treino-aviso" role="note">
               <h2>{bloqueio.titulo}</h2>
-              <p>{bloqueio.texto}</p>
+              <p id="video-motivo-bloqueio">{bloqueio.texto}</p>
             </section>
           )}
 
@@ -257,9 +246,19 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
         {aluno && ehAtual && envio?.permitido && envio.modo === 'SUBSTITUICAO' && (
           <BotaoSubstituirVideo treinoId={treinoId} itemId={itemId} className="treino-botao treino-botao--principal" />
         )}
+        {/* US43 CA01 — Vídeo atual já avaliado: botão visível, mas inativo (RN10). */}
+        {aluno && ehAtual && envio?.motivo === 'VIDEO_AVALIADO' && (
+          <BotaoSubstituirVideo treinoId={treinoId} itemId={itemId} className="treino-botao"
+            motivoId="video-motivo-bloqueio" />
+        )}
         {aluno && ehAtual && envio?.permitido && envio.modo === 'NOVA_TENTATIVA' && (
           <Link className="treino-botao treino-botao--principal" to={caminhoEnvio(treinoId, itemId)}>
             {rotuloDoModo[envio.modo]}
+          </Link>
+        )}
+        {podeAvaliar && !video.feedbackTreinador && (
+          <Link className="treino-botao treino-botao--principal" to={caminhoFeedback(treinoId, itemId)}>
+            Registrar feedback
           </Link>
         )}
         <Link className="treino-botao" to={voltar}>Voltar ao exercício</Link>

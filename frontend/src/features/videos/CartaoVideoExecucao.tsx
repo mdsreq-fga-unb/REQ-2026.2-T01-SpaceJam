@@ -29,9 +29,12 @@ export function CartaoVideoExecucao({
 }: CartaoVideoExecucaoProps) {
   const titulo = useId()
   const descricaoAvaliado = useId()
+  const motivoBloqueio = useId()
   const treinador = quemAvalia(treinadorNome)
   const podeEnviar = aluno && envio?.permitido && envio.modo
   const bloqueio = aluno && envio && !envio.permitido && envio.motivo ? textoDoBloqueio(envio.motivo, treinadorNome) : null
+  // US43 CA01 — Vídeo já avaliado: "Substituir vídeo" continua visível, mas inativo (RN10).
+  const substituicaoTravada = aluno && envio?.motivo === 'VIDEO_AVALIADO'
 
   return (
     <section className="treino-cartao video-cartao" aria-labelledby={titulo}>
@@ -40,7 +43,7 @@ export function CartaoVideoExecucao({
 
       {video ? (
         <div className="video-cartao-dados">
-          <span className="video-status" data-status={video.status}>{textoDoStatus(video.status, treinadorNome)}</span>
+          <span className="video-status" data-status={video.status}>{textoDoStatus(video.status, treinadorNome, !aluno)}</span>
           <p>
             {video.tentativa > 1 && <>Tentativa {video.tentativa} · </>}
             {formatarDuracao(video.duracaoSegundos)} · enviado em {formatarDiaMes(video.substituidoEm ?? video.enviadoEm)}
@@ -49,6 +52,7 @@ export function CartaoVideoExecucao({
           {video.feedbackTreinador && !esconderFeedback && (
             <blockquote className="video-cartao-feedback">
               <p className="treino-feedback-texto">{video.feedbackTreinador.texto}</p>
+              {video.feedbackTreinador.editadoEm && <footer>Feedback editado</footer>}
             </blockquote>
           )}
         </div>
@@ -80,7 +84,7 @@ export function CartaoVideoExecucao({
       {bloqueio && (
         <div className="treino-cartao treino-aviso video-cartao-bloqueio" role="note">
           <h3>{bloqueio.titulo}</h3>
-          <p>{bloqueio.texto}</p>
+          <p id={motivoBloqueio}>{bloqueio.texto}</p>
         </div>
       )}
       {podeEnviar && <p className="video-cartao-limites">Limites: {TEXTO_LIMITES} · um vídeo por envio.</p>}
@@ -88,6 +92,9 @@ export function CartaoVideoExecucao({
       <div className="treino-acoes">
         {podeEnviar && envio.modo === 'SUBSTITUICAO' && (
           <BotaoSubstituirVideo treinoId={treinoId} itemId={exercicioId} className="treino-botao treino-botao--principal" />
+        )}
+        {substituicaoTravada && (
+          <BotaoSubstituirVideo treinoId={treinoId} itemId={exercicioId} className="treino-botao" motivoId={motivoBloqueio} />
         )}
         {podeEnviar && envio.modo && envio.modo !== 'SUBSTITUICAO' && (
           <Link className="treino-botao treino-botao--principal" to={caminhoEnvio(treinoId, exercicioId)}>

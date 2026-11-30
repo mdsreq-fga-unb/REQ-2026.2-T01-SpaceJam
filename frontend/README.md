@@ -59,7 +59,7 @@ O aluno envia, substitui ou reenvia o vídeo da execução de um exercício do t
 | `/treinos/:treinoId/exercicios/:itemId/video[?tentativa=N]` | Assistir ao vídeo, com status, feedback do treinador e tentativas | Aluno dono e treinador (CA04) |
 | `/treinos/meus-videos` | Meus vídeos, agrupados por treino e exercício | Aluno |
 
-- **O servidor decide a ação.** O botão mostrado vem de `envioVideo`/`envio` e pode ser "Enviar vídeo da execução", "Substituir vídeo" (RN10, CA05) ou "Enviar nova tentativa" (RN09/RN06). Quando o envio está bloqueado (treino concluído, exercício validado ou vídeo já avaliado), a tela explica o motivo em vez de deixar o aluno tentar e falhar.
+- **O servidor decide a ação.** O botão mostrado vem de `envioVideo`/`envio` e pode ser "Enviar vídeo da execução", "Substituir vídeo" (RN10, CA05) ou "Enviar nova tentativa" (RN09/RN06). Quando o envio está bloqueado (treino concluído, exercício validado ou vídeo já avaliado), a tela explica o motivo em vez de deixar o aluno tentar e falhar. Com o vídeo já avaliado (`VIDEO_AVALIADO`), "Substituir vídeo" continua visível, mas **inativo** e descrito pelo motivo (`motivoId` em `BotaoSubstituirVideo`, sem seletor de arquivo), no exercício, em Meus vídeos e na tela de assistir (US43 CA01).
 - **Nada sai do aparelho antes da confirmação (RNF15, CA03).** Formato, tamanho e duração são verificados localmente. A duração é lida no cabeçalho MP4/MOV, como no backend, por isso funciona até com vídeos HEVC que o navegador não reproduz. Os limites ficam em `verificacaoVideo.ts`: 60 s e 50 MB, os mesmos de `VIDEO_MAX_SEGUNDOS`/`VIDEO_MAX_BYTES`; altere os dois juntos. Quando um vídeo é recusado, a tela mostra qual regra falhou e o valor encontrado.
 - **Duração ilegível não bloqueia.** Se o cabeçalho não puder ser lido, a duração vem do player do navegador; se nenhum dos dois ler, o envio segue com o aviso "a duração será conferida no envio" e o servidor valida a duração real. Formato e tamanho sempre bloqueiam. Vídeo vazio (0 bytes, típico de vídeo só na nuvem) tem mensagem própria.
 - **Seletor da galeria no Android.** Com `accept` só de tipos de mídia, o Chrome do Android abre o Google Fotos/Photo Picker, que entrega arquivos ilegíveis para a página (`NotReadableError`). Por isso, no celular, "Escolher da galeria" usa um `accept` com um tipo que não é de mídia (`ACEITE_GALERIA_CELULAR`), e o Android abre o seletor nativo ("Arquivos"/"Câmera"). Todo botão que escolhe um vídeo já gravado ("Escolher da galeria", "Escolher outro vídeo", "Selecionar outro arquivo" e "Substituir vídeo") usa a mesma regra (`aceiteDaGaleria()`). O seletor da câmera ("Gravar agora") não mudou. Tipo vazio ou genérico é inferido pela extensão.
@@ -68,6 +68,15 @@ O aluno envia, substitui ou reenvia o vídeo da execução de um exercício do t
 - **Erros padronizados.** O `code` do backend define a tela: `409` de bloqueio, `ARQUIVO_INVALIDO` (volta à verificação), `401` (sessão expirada) e qualquer outro erro, inclusive `503 ARMAZENAMENTO_INDISPONIVEL`, que leva a "Não foi possível concluir", com "Tentar novamente" quando faz sentido.
 - **Assistir.** O vídeo toca pelo link de 10 minutos. Se o link vencer com a tela aberta, um novo é pedido automaticamente e o vídeo retoma do mesmo ponto.
 - **Volta ao exercício.** As telas de vídeo voltam com `?exercicio=<id>` e um aviso de confirmação no `state`. O endereço é limpo em seguida, então recarregar a página não repete o aviso.
+
+## Feedback do treinador (US45/US46) e notificações (US48)
+
+- **Fluxo do treinador:** Treino → Consultar exercício → Assistir ao vídeo do aluno (`/treinos/:treinoId/exercicios/:itemId/video`) → **Registrar feedback** ou **Editar feedback** → `/treinos/:treinoId/exercicios/:itemId/feedback` (`FeedbackTreinadorPage`).
+- **Avaliar execução / Editar feedback:** texto obrigatório (`CampoFeedback`, mesmas regras do feedback do aluno) e avaliação opcional do exercício (Concluído ou Corrigir/Refazer). Envia `POST` ou `PATCH` em `/api/treinos/exercicios/:itemId/video/feedback/`. Cancelar volta ao vídeo sem enviar nada. Não há exclusão (RF3606 é Posterior).
+- **Feedback publicado:** "Voltar ao treino" é a ação principal, porque o próximo passo comum é avaliar o exercício seguinte; "Editar feedback" é secundária. "Concluir este treino?" e "Treino concluído" continuam em `EstadoTreino`.
+- **Notificações do aluno:** `NotificacoesProvider` (em `App.tsx`) é a fonte única da contagem: busca `GET /api/notificacoes/contagem/` ao entrar, ao trocar de tela, a cada 60 s com a aba visível e ao voltar à aba, e para após um 401. O sino (`SinoNotificacoes`, em `TreinoLayout` e `LayoutAluno`) só carrega a lista ao ser aberto; abrir um aviso marca como lido e leva ao vídeo com o feedback. O detalhe do treino destaca o aviso não lido daquele treino ("Ver feedback").
+- **Componentes compartilhados:** `PlayerVideo` (vídeo com renovação do link de 10 min) e `CampoFeedback`.
+- **Testes:** `tests/us45-us46-feedback-treinador.test.tsx` e `tests/notificacoes.test.tsx`.
 
 ## Pendências para o incremento
 
@@ -114,6 +123,15 @@ A navegação do aluno pelo próprio planejamento é a US60. A prescrição, a e
 | US28 | Perfil do aluno acompanhado → Ver histórico de treinos | `GET /api/treinos/alunos/:alunoId/historico/` traz os treinos concluídos do aluno da carteira, com paginação. |
 | US58 | Menu Histórico na conta do aluno | `GET /api/treinos/meu-historico/` traz os treinos do próprio aluno em todos os estados, com paginação. |
 
-Os detalhes dos dois históricos usam `GET /api/treinos/:treinoId/`, com os dados preservados da prescrição e os feedbacks do aluno. Dificuldade e feedback do treinador ainda dependem das respectivas histórias. O detalhe da US28 também depende da integração de vídeos de execução. Na US41, falta validar o efeito da exclusão na busca quando essa operação estiver disponível.
+Os detalhes dos dois históricos usam `GET /api/treinos/:treinoId/`, com os dados preservados da prescrição e os feedbacks do aluno. O detalhe também exibe a dificuldade registrada pelo aluno. O feedback do treinador ainda depende das histórias correspondentes. O detalhe da US28 também depende da integração de vídeos de execução. Na US41, falta validar o efeito da exclusão na busca quando essa operação estiver disponível.
 
 A rota `/previa/iteracao-4` usa dados fictícios para revisar os estados da interface em desenvolvimento. O build de produção exclui essa rota. Os testes das rotas integradas ficam em `tests/IntegracaoBibliotecaHistoricos.test.tsx`.
+
+## Iteração 4 · dificuldades, feedback do aluno e exclusão de dados
+
+- **US12, US13 e US14:** no detalhe do exercício, a nota pertence ao item prescrito. O aluno salva por `POST` e edita por `PATCH` em `/api/treinos/exercicios/:itemId/dificuldade/`. O primeiro registro confirma que o aluno realizou aquele exercício e está disponível com o treino em andamento. Quando a API informa que um exercício ainda não foi realizado, a tela usa essa informação. A tela e a API bloqueiam alterações após a conclusão.
+- **US51:** no detalhe e no histórico do treino, o treinador consulta o feedback do aluno em somente leitura, com a indicação de edição. A medição do CA04 depende do ambiente de entrega.
+- **US64:** na conta do aluno, a entrada fica em **Preferências de privacidade → Excluir meus dados**. O fluxo usa a senha atual e a confirmação explícita em `POST /api/auth/excluir-conta/`. Depois da resposta de sucesso, a tela mostra o protocolo e encerra a sessão. A remoção de arquivos de vídeo (CA03) depende da integração do armazenamento de vídeos de execução.
+
+A rota `/previa/iteracao-4/registros` permanece disponível somente em desenvolvimento,
+com dados fictícios em memória para revisar os estados das telas.
