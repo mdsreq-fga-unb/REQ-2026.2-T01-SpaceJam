@@ -80,7 +80,23 @@ export function validarCadastro(perfil: Papel, dados: DadosCadastro): ErrosCadas
   return erros
 }
 
-export function dadosParaApi(perfil: Papel, dados: DadosCadastro, aceite: boolean) {
+/** Idade completa na data de hoje para uma data "AAAA-MM-DD", ou null se a data for inválida. */
+export function calcularIdade(dataNascimento?: string): number | null {
+  const partes = dataNascimento?.split('-').map(Number)
+  if (!partes || partes.length !== 3 || partes.some(Number.isNaN)) return null
+  const [ano, mes, dia] = partes
+  const hoje = new Date()
+  const aniversarioPendente = hoje.getMonth() + 1 < mes || (hoje.getMonth() + 1 === mes && hoje.getDate() < dia)
+  return hoje.getFullYear() - ano - (aniversarioPendente ? 1 : 0)
+}
+
+/** RN16 — menor de 18 anos precisa confirmar o Termo de Consentimento do responsável. */
+export function ehMenorDeIdade(dataNascimento?: string) {
+  const idade = calcularIdade(dataNascimento)
+  return idade !== null && idade < 18
+}
+
+export function dadosParaApi(perfil: Papel, dados: DadosCadastro, aceite: boolean, consentimentoResponsavel = false) {
   const texto = (campo: CampoCadastro) => dados[campo]?.trim() ?? ''
   const identidade = {
     nome: texto('nome'), sobrenome: texto('sobrenome'), apelido: texto('apelido'),
@@ -93,6 +109,8 @@ export function dadosParaApi(perfil: Papel, dados: DadosCadastro, aceite: boolea
     peso: texto('peso').replace(',', '.'),
     envergadura: String(Number(texto('envergadura').replace(',', '.')) / 100),
     frequencia_semanal: Number(texto('frequencia')), objetivos: texto('objetivos'),
+    // RN16: só o menor de idade envia a confirmação; para maiores o servidor ignora o campo.
+    consentimento_responsavel: ehMenorDeIdade(dados.dataNascimento) && consentimentoResponsavel,
   }
 }
 

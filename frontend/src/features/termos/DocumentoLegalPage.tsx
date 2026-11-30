@@ -13,10 +13,15 @@ import { useTermosVigentes } from './useTermosVigentes'
 
 const DOCUMENTOS = { termos: TERMOS_DE_USO, privacidade: POLITICA_DE_PRIVACIDADE } as const
 
-/** Renderiza **destaque** e [[pendência]] como nós React (sem HTML bruto). */
+const LINK = /^\[([^[\]]+)\]\(([^)\s]+)\)$/
+
+/** Renderiza **destaque**, [link](url), [[pendência]] e \* (asterisco literal) como nós React (sem HTML bruto). */
 function TextoDocumento({ texto }: { texto: string }) {
-  return texto.split(/(\*\*[^*]+\*\*|\[\[[^\]]+\]\])/).map((parte, indice) => {
+  return texto.split(/(\\\*|\*\*[^*]+\*\*|\[\[[^\]]+\]\]|\[[^[\]]+\]\([^)\s]+\))/).map((parte, indice) => {
+    if (parte === '\\*') return <Fragment key={indice}>*</Fragment>
     if (parte.startsWith('**') && parte.endsWith('**')) return <strong key={indice}>{parte.slice(2, -2)}</strong>
+    const link = LINK.exec(parte)
+    if (link) return <a key={indice} href={link[2]} target="_blank" rel="noopener noreferrer">{link[1]}</a>
     if (parte.startsWith('[[') && parte.endsWith(']]')) {
       return <mark key={indice} className="termos-doc__pendente">{parte.slice(2, -2)}</mark>
     }

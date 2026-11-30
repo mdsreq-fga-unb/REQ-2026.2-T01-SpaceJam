@@ -6,6 +6,8 @@
  *
  * Marcações inline:
  *   **texto**   → destaque
+ *   [texto](url) → link externo, aberto em nova aba
+ *   \*         → asterisco literal (ex.: CPF mascarado)
  *   [[texto]]   → pendência institucional/jurídica, exibida em destaque e contada na página.
  *                 Publicar oficialmente exige zero pendências (ver contarPendencias).
  *
@@ -13,6 +15,13 @@
  */
 
 export const VERSAO_DOCUMENTOS_LEGAIS = '1.0'
+
+/**
+ * RN16 — Modelo do "Termo de Consentimento para Tratamento de Dados de Atleta Menor de 18 Anos",
+ * publicado no Google Drive. Exibido no cadastro do aluno menor de idade e citado nos documentos.
+ * Link público do PDF no Google Drive (somente leitura).
+ */
+export const LINK_TERMO_CONSENTIMENTO_MENOR = 'https://drive.google.com/file/d/1AzZxZ0BTCBjzgwiGta2gL4it9rUDl7Ge/view?usp=sharing'
 
 export type BlocoDocumento =
   | { tipo: 'paragrafo'; texto: string }
@@ -37,8 +46,13 @@ export interface DocumentoLegal {
 const p = (texto: string): BlocoDocumento => ({ tipo: 'paragrafo', texto })
 const lista = (...itens: string[]): BlocoDocumento => ({ tipo: 'lista', itens })
 
-const CANAL = '[[Preencher: e-mail oficial de atendimento]]'
-const VIGENCIA = '[[Preencher: data de publicação]]'
+const VIGENCIA = '30/11/2026'
+const CONTROLADOR = 'Lucas Cordeiro Ferreira'
+const EMAIL = 'l.cordeiro.f213@gmail.com'
+const WHATSAPP = '+55 61 99594-6975'
+const CANAL = `e-mail **${EMAIL}** ou WhatsApp **${WHATSAPP}**`
+const PRAZO = '**15 (quinze) dias**'
+const MODELO_TERMO = `[Modelo do Termo de Consentimento (PDF)](${LINK_TERMO_CONSENTIMENTO_MENOR})`
 
 export const TERMOS_DE_USO: DocumentoLegal = {
   titulo: 'Termos de Uso',
@@ -46,12 +60,12 @@ export const TERMOS_DE_USO: DocumentoLegal = {
   vigencia: VIGENCIA,
   resumo: [
     'O Space Jam organiza o **acompanhamento esportivo de basquete** entre **um treinador** e os **atletas (alunos)** que ele acompanha.',
-    'Para usar, você precisa **criar uma conta** e **aceitar estes Termos e a Política de Privacidade**. Sem esse aceite, as funções ficam bloqueadas.',
-    'Nesta versão, **apenas maiores de 18 anos** podem criar conta de aluno.',
+    'A plataforma é **gratuita para os atletas**.',
+    'Para usar, você precisa **criar uma conta** com o código de convite do treinador e **aceitar estes Termos e a Política de Privacidade**. Sem esse aceite, as funções ficam bloqueadas.',
+    '**Menores de 18 anos** podem usar a plataforma depois que o **responsável legal assina o Termo de Consentimento** e o entrega ao treinador.',
     '**Sua conta é pessoal**: não compartilhe sua senha.',
     '**O Space Jam não é serviço médico** e não substitui a avaliação de um profissional de saúde.',
-    'Quando estes Termos mudarem, você precisará **aceitar a nova versão** para continuar.',
-    'Você pode **pedir a exclusão da sua conta** a qualquer momento.',
+    'Você pode **excluir sua conta** a qualquer momento; pedidos pelos canais oficiais são atendidos em até 15 dias.',
   ],
   secoes: [
     {
@@ -59,14 +73,15 @@ export const TERMOS_DE_USO: DocumentoLegal = {
       titulo: '1. Quem somos e o que estes Termos regulam',
       blocos: [
         p('1.1. O **Space Jam** é uma plataforma on-line que reúne as informações usadas no acompanhamento esportivo de atletas de basquete por um treinador.'),
-        p('1.2. A plataforma é disponibilizada por:'),
+        p('1.2. A plataforma é disponibilizada sob a responsabilidade de:'),
         lista(
-          '**Responsável:** [[Preencher: nome completo ou razão social]]',
-          '**CPF/CNPJ:** [[Preencher: CPF ou CNPJ]]',
-          '**Endereço:** [[Preencher: endereço]]',
-          `**Canal de atendimento:** ${CANAL}`,
+          `**Responsável (Controlador):** ${CONTROLADOR}, pessoa física, treinador responsável`,
+          '**CPF:** 078.\\*\\*\\*.\\*\\*\\*-36',
+          '**Endereço:** QNM 24, Conjunto L, Casa 16, Brasília/DF',
+          `**Canais oficiais de atendimento:** ${CANAL}`,
         ),
-        p('1.3. Estes Termos regulam o uso da plataforma por **Alunos** e pelo **Treinador** (em conjunto, "Usuários"). O tratamento de dados pessoais é descrito na **Política de Privacidade**, que faz parte destes Termos.'),
+        p('1.3. **Modelo de operação.** A plataforma é **gratuita para os atletas**. A gestão das contas, dos treinos e das solicitações dos usuários é feita pelo Controlador. A infraestrutura técnica (hospedagem, banco de dados e segurança) é mantida pela **equipe de desenvolvimento** do projeto.'),
+        p('1.4. Estes Termos regulam o uso da plataforma por **Alunos** e pelo **Treinador** (em conjunto, "Usuários"). O tratamento de dados pessoais é descrito na **Política de Privacidade**, que faz parte destes Termos.'),
       ],
     },
     {
@@ -79,7 +94,7 @@ export const TERMOS_DE_USO: DocumentoLegal = {
           'no cadastro, a conta **não é criada**;',
           'em contas existentes, as funções da plataforma ficam **bloqueadas**. Você continua podendo ler os documentos, aceitar ou sair da conta.',
         ),
-        p('2.3. Se os documentos vigentes estiverem **indisponíveis para leitura**, o aceite não é oferecido e o acesso permanece bloqueado até que voltem a ser publicados. Você pode voltar à tela de login.'),
+        p('2.3. Se os documentos vigentes estiverem **indisponíveis para leitura**, o aceite não é oferecido e o acesso permanece bloqueado até que voltem a ser publicados.'),
         p('2.4. Registramos **a versão aceita, a data e a hora** de cada aceite e se ele ocorreu no cadastro ou depois. Os detalhes estão na Política de Privacidade.'),
         p('2.5. Os Termos de Uso e a Política de Privacidade têm **um único número de versão**. Aceitar uma versão significa aceitar os dois documentos nessa versão.'),
       ],
@@ -92,7 +107,7 @@ export const TERMOS_DE_USO: DocumentoLegal = {
         lista(
           'A plataforma tem **um único Treinador**.',
           'A conta de Treinador só é criada com o **código de ativação** entregue na implantação do sistema. Depois do primeiro cadastro, não é possível criar outra conta de Treinador.',
-          'Ao concluir o cadastro, o sistema gera o **código de convite** do Treinador, exibido no perfil dele, que os Alunos usam para se cadastrar.',
+          'Ao concluir o cadastro, o sistema gera o **código de convite** do Treinador, que os Alunos usam para se cadastrar.',
           'Dados exigidos: nome, sobrenome, apelido, e-mail, telefone e senha.',
         ),
         p('3.2. **Aluno.**'),
@@ -100,8 +115,13 @@ export const TERMOS_DE_USO: DocumentoLegal = {
           'O Aluno cria a conta informando o **código de convite do Treinador** e passa a integrar automaticamente a lista de alunos acompanhados por ele.',
           'Dados exigidos: nome, sobrenome, apelido, e-mail, data de nascimento, altura, peso, envergadura, frequência semanal de atividade física (de 1 a 7 dias), objetivos e senha. O telefone é opcional.',
         ),
-        p('3.3. **Idade mínima.** Nesta versão, **apenas pessoas com 18 anos ou mais** podem criar conta. O cadastro de menores depende de um processo de autorização do responsável legal que **ainda não está disponível**. Se for identificada uma conta criada por menor de 18 anos, ela poderá ser suspensa e os dados eliminados, conforme a Política de Privacidade.'),
-        p('3.4. **Dados verdadeiros.** Você se compromete a informar dados **verdadeiros, próprios e atualizados**. Medidas incorretas prejudicam o planejamento feito pelo Treinador.'),
+        p('3.3. **Atletas menores de 18 anos** (art. 14 da LGPD e ECA). O cadastro é permitido em qualquer idade, mediante o código de convite. Para o menor de 18 anos, o uso exige:'),
+        lista(
+          'a **assinatura prévia**, pelo pai, mãe ou responsável legal, do **Termo de Consentimento para Tratamento de Dados de Atleta Menor de 18 Anos**, entregue ao Treinador **em papel ou em PDF assinado pelo gov.br**, que o guarda em pasta de acesso restrito;',
+          'a **confirmação obrigatória dessa entrega** no formulário de cadastro. Sem ela, a conta não é criada.',
+        ),
+        p(`3.4. ${MODELO_TERMO}. O modelo também é exibido no formulário de cadastro e pode ser pedido ao Treinador.`),
+        p('3.5. **Dados verdadeiros.** Você se compromete a informar dados **verdadeiros, próprios e atualizados**. Medidas incorretas prejudicam o planejamento feito pelo Treinador.'),
       ],
     },
     {
@@ -110,25 +130,28 @@ export const TERMOS_DE_USO: DocumentoLegal = {
       blocos: [
         p('4.1. O **Aluno** entra com **apelido e senha**; o **Treinador**, com **e-mail e senha**. Apelido e e-mail são **únicos** na plataforma.'),
         p('4.2. A senha deve ter **pelo menos 6 caracteres**. Recomendamos uma senha que você não use em outros serviços.'),
-        p('4.3. **A conta é pessoal e intransferível.** O que for feito com o seu login é considerado feito por você. Avise imediatamente pelo canal de atendimento se suspeitar de uso indevido.'),
+        p('4.3. **A conta é pessoal e intransferível.** O que for feito com o seu login é considerado feito por você. Avise imediatamente pelos canais oficiais se suspeitar de uso indevido.'),
         p('4.4. Por segurança, a sessão **expira automaticamente** e **"Sair da conta"** encerra o acesso também no servidor.'),
-        p('4.5. A recuperação e a troca de senha pela própria plataforma **ainda não estão disponíveis**. Até lá, peça ajuda pelo canal de atendimento.'),
+        p('4.5. Você pode **trocar a senha** na área da conta e **recuperar o acesso** pela opção "Esqueci minha senha", que envia um link temporário ao e-mail cadastrado.'),
       ],
     },
     {
       id: 'permissoes',
-      titulo: '5. O que cada perfil pode fazer nesta versão',
+      titulo: '5. O que cada perfil pode fazer',
       blocos: [
         {
           tipo: 'tabela',
-          legenda: 'Ações disponíveis para Aluno e Treinador nesta versão',
+          legenda: 'Ações disponíveis para Aluno e Treinador',
           cabecalho: ['Ação', 'Aluno', 'Treinador'],
           linhas: [
-            ['Consultar os próprios dados de cadastro', 'Sim', 'Sim'],
+            ['Consultar e editar os próprios dados de cadastro', 'Sim', 'Sim (consulta); edição pelos canais oficiais'],
             ['Consultar dados de outros Alunos', '**Não**', 'Somente dos Alunos vinculados a ele'],
-            ['Editar os próprios dados pela plataforma', 'Ainda não disponível (pedir pelo canal de atendimento)', 'Ainda não disponível (pedir pelo canal de atendimento)'],
-            ['Registrar histórico de lesões e testes físicos', 'Não', 'Ainda não disponível'],
-            ['Excluir a própria conta', 'Por solicitação (seção 9)', 'Por solicitação (seção 9)'],
+            ['Planejamentos e treinos', 'Consulta os próprios e registra a execução', 'Cria, edita e conclui'],
+            ['Dificuldade e feedback sobre os exercícios', 'Registra e edita os próprios', 'Consulta'],
+            ['Histórico de lesões, dores e restrições físicas', 'Consulta os próprios', 'Registra e consulta'],
+            ['Vídeos de execução (opcionais)', 'Envia, substitui antes da avaliação e consulta os próprios', 'Assiste e avalia'],
+            ['Feedback do treinador sobre a execução', 'Consulta e recebe aviso', 'Registra e edita'],
+            ['Excluir a própria conta', 'Pela plataforma ou pelos canais oficiais', 'Pelos canais oficiais'],
           ],
         },
         p('5.1. Um Aluno **nunca** acessa dados de outro Aluno, mesmo que ambos tenham o mesmo Treinador.'),
@@ -143,7 +166,7 @@ export const TERMOS_DE_USO: DocumentoLegal = {
           'usar a plataforma **apenas para o acompanhamento esportivo**;',
           '**não tentar acessar** contas, dados ou áreas que não sejam seus;',
           '**não prejudicar o funcionamento** da plataforma (por exemplo, com tentativas de invasão, exploração de falhas ou envio automatizado de requisições);',
-          '**não inserir** conteúdo ilícito, ofensivo ou que viole direitos de terceiros;',
+          '**não enviar** vídeos ou textos ilícitos, ofensivos ou que exponham terceiros sem autorização;',
           '**tratar com respeito** o Treinador e os demais Alunos.',
         ),
       ],
@@ -154,35 +177,35 @@ export const TERMOS_DE_USO: DocumentoLegal = {
       blocos: [
         p('7.1. **O Treinador planeja e decide os treinos.** O Space Jam organiza as informações e **não faz recomendações automáticas**, diagnósticos nem decisões sobre o seu treinamento.'),
         p('7.2. **O Space Jam não presta serviço médico ou de saúde** e não substitui avaliação médica, fisioterapêutica ou nutricional. Antes de iniciar ou intensificar atividades físicas, e sempre que sentir dor, desconforto ou suspeitar de lesão, **procure um profissional de saúde**.'),
-        p('7.3. O Treinador é responsável pela orientação técnica que presta e pela sua habilitação profissional, quando exigida em lei. [[Validação jurídica]]'),
+        p('7.3. O Treinador é responsável pela orientação técnica que presta e pela sua habilitação profissional, quando exigida em lei.'),
         p('7.4. A plataforma **complementa** o acompanhamento presencial e não o substitui.'),
       ],
     },
     {
       id: 'disponibilidade',
-      titulo: '8. Disponibilidade e recursos futuros',
+      titulo: '8. Disponibilidade',
       blocos: [
-        p('8.1. Empregamos esforços razoáveis para manter a plataforma disponível, mas ela pode ficar **temporariamente fora do ar** por manutenção, atualização ou falhas técnicas, sem garantia de funcionamento ininterrupto. [[Decidir: compromisso de disponibilidade, se houver]]'),
-        p('8.2. Recursos como planejamento de treinos, biblioteca de exercícios, vídeos de execução, feedbacks, testes físicos e histórico de lesões **ainda não estão disponíveis**. Quando forem liberados, estes Termos e a Política de Privacidade **serão atualizados** e uma **nova versão precisará ser aceita**.'),
+        p('8.1. Empregamos esforços razoáveis para manter a plataforma disponível, mas ela pode ficar **temporariamente fora do ar** por manutenção, atualização ou falhas técnicas, sem garantia de funcionamento ininterrupto.'),
+        p('8.2. Quando novos recursos que tratem dados pessoais forem liberados, estes Termos e a Política de Privacidade **serão atualizados** e uma **nova versão precisará ser aceita**.'),
       ],
     },
     {
       id: 'encerramento',
       titulo: '9. Suspensão e encerramento',
       blocos: [
-        p('9.1. **Por você:** você pode pedir a **exclusão da sua conta** a qualquer momento pelo canal de atendimento. Enquanto a exclusão pela própria plataforma não estiver disponível, ela é feita pelo responsável em até [[Preencher: prazo, sugestão de 15 dias]]. A exclusão é **irreversível**.'),
+        p(`9.1. **Por você:** o Aluno pode **excluir a própria conta** em **Conta → Excluir meus dados**. Pedidos de exclusão ou de revogação feitos pelos canais oficiais são atendidos, com a eliminação definitiva da conta e dos dados, em até ${PRAZO}. A exclusão é **irreversível**.`),
         p('9.2. **Pelo Treinador:** o Treinador pode pedir a remoção do perfil de um Aluno que **não acompanha mais**.'),
-        p('9.3. **Pelo responsável pela plataforma:** a conta pode ser **suspensa ou encerrada** em caso de descumprimento destes Termos, uso fraudulento, risco à segurança, cadastro de menor de 18 anos ou determinação legal. Sempre que possível e sem risco, você será informado do motivo e poderá apresentar esclarecimentos pelo canal de atendimento. [[Decidir: quem decide a suspensão e o prazo para esclarecimentos]]'),
-        p('9.4. Após a exclusão, os dados são tratados como descrito na Política de Privacidade.'),
-        p('9.5. [[Decidir: o que acontece com as contas e os dados dos Alunos se a conta do Treinador for encerrada]]'),
+        p('9.3. **Pelo Controlador:** a conta pode ser **suspensa ou encerrada** em caso de descumprimento destes Termos, uso fraudulento, risco à segurança, cadastro de menor de 18 anos sem o Termo de Consentimento ou determinação legal. Sempre que possível e sem risco, você será informado do motivo e poderá apresentar esclarecimentos pelos canais oficiais.'),
+        p('9.4. Se a conta do Treinador for encerrada, os Alunos serão avisados pelos canais oficiais e poderão pedir a portabilidade ou a exclusão dos seus dados.'),
+        p('9.5. Após a exclusão, os dados são tratados como descrito na Política de Privacidade.'),
       ],
     },
     {
       id: 'propriedade-intelectual',
       titulo: '10. Propriedade intelectual',
       blocos: [
-        p('10.1. O software, a marca "Space Jam", a identidade visual e os textos da plataforma pertencem a [[Preencher: titular do software e da marca]] e são protegidos pela legislação de propriedade intelectual. O uso da plataforma não transfere esses direitos a você.'),
-        p('10.2. **Os dados que você registra continuam sendo seus.** Você autoriza o seu armazenamento e a sua exibição **apenas** para o funcionamento da plataforma, como descrito na Política de Privacidade.'),
+        p('10.1. O software, a identidade visual e os textos da plataforma são protegidos pela legislação de propriedade intelectual. O uso da plataforma não transfere esses direitos a você.'),
+        p('10.2. **Os dados e os vídeos que você registra continuam sendo seus.** Você autoriza o seu armazenamento e a sua exibição **apenas** para o acompanhamento esportivo, como descrito na Política de Privacidade.'),
       ],
     },
     {
@@ -190,9 +213,9 @@ export const TERMOS_DE_USO: DocumentoLegal = {
       titulo: '11. Responsabilidades',
       blocos: [
         p('11.1. Cada Usuário é responsável pela veracidade dos dados que informa, pela guarda da sua senha e pelo uso da sua conta.'),
-        p('11.2. O responsável pela plataforma responde pela proteção dos dados nos termos da LGPD e adota as medidas de segurança descritas na Política de Privacidade.'),
-        p('11.3. O responsável pela plataforma não responde por decisões de treino tomadas pelo Treinador ou pelo Aluno, nem por danos decorrentes de dados falsos informados pelo Usuário ou do uso em desacordo com estes Termos. [[Validação jurídica]]'),
-        p('11.4. Nada nestes Termos afasta direitos garantidos pelo **Código de Defesa do Consumidor**, quando aplicável. [[Preencher: informar se o serviço é gratuito ou pago]]'),
+        p('11.2. O Controlador responde pela proteção dos dados nos termos da LGPD e adota as medidas de segurança descritas na Política de Privacidade.'),
+        p('11.3. O Controlador não responde por decisões de treino tomadas pelo Treinador ou pelo Aluno, nem por danos decorrentes de dados falsos informados pelo Usuário ou do uso em desacordo com estes Termos.'),
+        p('11.4. O serviço é **gratuito**. Nada nestes Termos afasta direitos garantidos por lei aos Usuários.'),
       ],
     },
     {
@@ -210,13 +233,13 @@ export const TERMOS_DE_USO: DocumentoLegal = {
       blocos: [
         p('13.1. Se alguma cláusula for considerada inválida, as demais continuam válidas.'),
         p('13.2. A tolerância com o descumprimento de alguma regra não significa renúncia ao direito de exigi-la.'),
-        p('13.3. Estes Termos são regidos pelas **leis brasileiras**, em especial o Marco Civil da Internet (Lei nº 12.965/2014), a LGPD (Lei nº 13.709/2018) e, quando aplicável, o Código de Defesa do Consumidor (Lei nº 8.078/1990).'),
-        p('13.4. **Foro:** fica eleito o foro da comarca de [[Preencher: cidade/UF]], ressalvado o direito do consumidor de propor ação no foro do seu domicílio.'),
-        p(`13.5. **Contato:** ${CANAL}`),
+        p('13.3. Estes Termos são regidos pelas **leis brasileiras**, em especial o Marco Civil da Internet (Lei nº 12.965/2014), a LGPD (Lei nº 13.709/2018) e o Estatuto da Criança e do Adolescente (Lei nº 8.069/1990).'),
+        p('13.4. **Foro:** fica eleito o foro de **Brasília/DF**.'),
+        p(`13.5. **Contato:** ${CANAL}.`),
       ],
     },
   ],
-  historico: `Versão ${VERSAO_DOCUMENTOS_LEGAIS}: primeira versão publicada.`,
+  historico: `Versão ${VERSAO_DOCUMENTOS_LEGAIS} (vigente a partir de ${VIGENCIA}): primeira versão oficial, com o cadastro de atletas menores de 18 anos mediante o Termo de Consentimento do responsável legal.`,
 }
 
 export const POLITICA_DE_PRIVACIDADE: DocumentoLegal = {
@@ -226,11 +249,10 @@ export const POLITICA_DE_PRIVACIDADE: DocumentoLegal = {
   resumo: [
     'Usamos seus dados **só para o acompanhamento esportivo** no Space Jam.',
     '**O Aluno vê apenas os próprios dados. O Treinador vê apenas os dados dos Alunos vinculados a ele.**',
-    '**Não vendemos, não alugamos e não usamos seus dados para publicidade.**',
-    'O aplicativo **não usa cookies** e não tem scripts de estatística ou monitoramento.',
-    'Sua senha é guardada de forma **irreversível**: ninguém consegue lê-la.',
-    'Guardamos a **prova do seu aceite** (versão, data e hora).',
-    'Você pode **consultar, corrigir e pedir a exclusão** dos seus dados.',
+    'Tratamos **dados de saúde** (histórico de lesões, dores e restrições físicas), que são **dados sensíveis**, e **vídeos de execução** (imagem e voz), que são **opcionais**.',
+    'Atletas **menores de 18 anos** só usam a plataforma com o **Termo de Consentimento assinado pelo responsável legal**.',
+    '**Não vendemos, não alugamos e não usamos seus dados para publicidade.** O aplicativo **não usa cookies**.',
+    'Você pode **consultar, corrigir, levar e excluir** seus dados. Pedidos são atendidos em até 15 dias.',
   ],
   secoes: [
     {
@@ -239,13 +261,13 @@ export const POLITICA_DE_PRIVACIDADE: DocumentoLegal = {
       blocos: [
         p('1.1. O **controlador** dos seus dados pessoais, isto é, quem decide como eles são tratados (art. 5º, VI, da LGPD), é:'),
         lista(
-          '**Nome/Razão social:** [[Preencher: nome completo ou razão social]]',
-          '**CPF/CNPJ:** [[Preencher: CPF ou CNPJ]]',
-          '**Endereço:** [[Preencher: endereço]]',
+          `**Nome:** ${CONTROLADOR}, pessoa física, treinador responsável`,
+          '**CPF:** 078.\\*\\*\\*.\\*\\*\\*-36',
+          '**Endereço:** QNM 24, Conjunto L, Casa 16, Brasília/DF',
         ),
-        p(`1.2. **Canal de privacidade:** ${CANAL}`),
-        p('1.3. **Encarregado pelo tratamento de dados (DPO):** [[Preencher: nome e e-mail do encarregado, ou declarar a dispensa de agente de pequeno porte (Resolução CD/ANPD nº 2/2022, art. 11), mantido o canal acima]]'),
-        p('1.4. **Operadores:** [[Preencher: quem trata dados em nome do controlador, por exemplo provedor de hospedagem e equipe de manutenção]]'),
+        p(`1.2. **Encarregado pelo tratamento de dados:** o próprio Controlador, ${CONTROLADOR}.`),
+        p(`1.3. **Canais oficiais** para pedidos de acesso, correção, portabilidade, revogação ou exclusão: ${CANAL}.`),
+        p('1.4. **Operadores:** a **equipe de desenvolvimento** do projeto mantém a infraestrutura técnica (hospedagem, banco de dados, armazenamento de vídeos e segurança) e trata os dados apenas para esse fim, conforme as instruções do Controlador.'),
       ],
     },
     {
@@ -253,7 +275,8 @@ export const POLITICA_DE_PRIVACIDADE: DocumentoLegal = {
       titulo: '2. A quem esta Política se aplica',
       blocos: [
         lista(
-          '**Aluno (atleta):** pessoa com 18 anos ou mais que se cadastra com o código de convite do Treinador.',
+          '**Aluno (atleta):** pessoa que se cadastra com o código de convite do Treinador. Se tiver menos de 18 anos, com o Termo de Consentimento do responsável legal (seção 10).',
+          '**Responsável legal:** pai, mãe ou responsável que assina o Termo de Consentimento do atleta menor de 18 anos.',
           '**Treinador:** único treinador da plataforma, cadastrado com o código de ativação.',
           '**Visitante:** quem acessa as páginas públicas (login, cadastro, Termos de Uso e esta Política).',
         ),
@@ -268,17 +291,21 @@ export const POLITICA_DE_PRIVACIDADE: DocumentoLegal = {
           legenda: 'Categorias de dados pessoais tratados, titulares e finalidades',
           cabecalho: ['Categoria', 'Dados', 'De quem', 'Para quê'],
           linhas: [
-            ['Identificação e contato', 'Nome, sobrenome, apelido, e-mail, telefone', 'Aluno (telefone opcional) e Treinador (telefone obrigatório)', 'Criar e identificar a conta; contato sobre o acompanhamento'],
-            ['Data de nascimento', 'Data de nascimento', 'Aluno', 'Confirmar a idade mínima de 18 anos; apoiar o acompanhamento'],
-            ['Condicionamento físico e objetivos', 'Altura, peso, envergadura, frequência semanal de atividade física, objetivos', 'Aluno', 'Permitir que o Treinador planeje e acompanhe o treinamento'],
+            ['Cadastro', 'Nome, sobrenome, apelido, e-mail, telefone, data de nascimento', 'Aluno (telefone opcional) e Treinador (telefone obrigatório)', 'Criar e identificar a conta, verificar a idade e manter contato sobre o acompanhamento'],
+            ['Perfil esportivo', 'Altura, peso, envergadura, frequência semanal de atividade física, objetivos', 'Aluno', 'Permitir que o Treinador planeje e acompanhe o treinamento'],
+            ['Treinos', 'Planejamentos, treinos, status de execução, dificuldade percebida, feedback do Aluno e avaliações do Treinador', 'Aluno e Treinador', 'Registrar e acompanhar a evolução do treinamento'],
+            ['**Dados de saúde (sensíveis)**', 'Histórico de lesões, dores e restrições físicas', 'Aluno', 'Adequar os treinos à condição física do atleta e prevenir lesões'],
+            ['**Vídeos de execução (opcionais)**', 'Imagem e voz gravadas nos vídeos enviados', 'Aluno', 'Permitir que o Treinador avalie a execução dos exercícios'],
+            ['Consentimento do responsável', 'Confirmação, no cadastro, de que o responsável assinou o Termo de Consentimento, com data e hora', 'Aluno menor de 18 anos', 'Comprovar o requisito do art. 14 da LGPD'],
             ['Vínculo', 'Treinador vinculado; código de convite do Treinador', 'Aluno e Treinador', 'Incluir o Aluno na carteira do Treinador e isolar os dados de cada carteira'],
             ['Credencial', 'Senha, guardada só como resumo criptográfico (hash)', 'Aluno e Treinador', 'Autenticar o acesso'],
-            ['Registro de aceite', 'Identificador do usuário, versão aceita, data, hora e origem (cadastro, aceite posterior ou migração de dados)', 'Aluno e Treinador', 'Comprovar o aceite e bloquear o acesso sem aceite da versão vigente'],
-            ['Dados técnicos de sessão', 'Identificadores dos tokens de acesso, datas de emissão e expiração, data de criação da conta', 'Aluno e Treinador', 'Manter a sessão, encerrá-la ao sair da conta e proteger a conta'],
+            ['Registro de aceite', 'Identificador do usuário, versão aceita, data, hora e origem do aceite', 'Aluno e Treinador', 'Comprovar o aceite e bloquear o acesso sem aceite da versão vigente'],
+            ['Dados técnicos', 'Identificadores da sessão, datas de emissão e expiração, avisos de feedback e pedidos de recuperação de senha', 'Aluno e Treinador', 'Manter a sessão, avisar sobre feedbacks e proteger a conta'],
           ],
         },
-        p('3.1. **O que não coletamos nesta versão:** histórico de lesões, testes físicos, vídeos, feedbacks, treinos, localização, contatos do seu celular ou dados para publicidade. Quando algum desses recursos for liberado, esta Política será atualizada e **você precisará aceitar a nova versão** antes de qualquer coleta.'),
-        p('3.2. **Dados de saúde.** O histórico de lesões, quando existir, é **dado pessoal sensível** (art. 5º, II, da LGPD) e terá proteção e base legal específicas, informadas na nova versão desta Política. [[Validação jurídica: confirmar se altura, peso e envergadura, no contexto do acompanhamento esportivo, devem ser tratados como dados sensíveis]]'),
+        p('3.1. **Dados de saúde.** O histórico de lesões, dores e restrições físicas é **dado pessoal sensível** (art. 5º, II, e art. 11 da LGPD). É registrado pelo Treinador a partir das informações do Aluno, consultado apenas pelos dois e usado só para o acompanhamento esportivo.'),
+        p('3.2. **Vídeos de execução.** O envio é **opcional**. Os vídeos ficam em armazenamento **privado** e só abrem por um **link temporário de 10 minutos**, gerado para o próprio Aluno ou para o Treinador. Depois que o Treinador avalia um vídeo, ele não pode mais ser substituído.'),
+        p('3.3. **O que não coletamos:** localização, contatos do seu celular ou dados para publicidade.'),
       ],
     },
     {
@@ -291,14 +318,14 @@ export const POLITICA_DE_PRIVACIDADE: DocumentoLegal = {
           cabecalho: ['Finalidade', 'Base legal (LGPD)'],
           linhas: [
             ['Cadastro, autenticação, vínculo com o Treinador e acompanhamento esportivo', '**Execução de contrato** do qual você é parte, isto é, os Termos de Uso (art. 7º, V)'],
-            ['Confirmar a idade mínima', 'Execução de contrato (art. 7º, V) e melhor interesse de crianças e adolescentes (art. 14)'],
-            ['Registro do aceite dos Termos e desta Política', '**Exercício regular de direitos** e comprovação do aceite (art. 7º, VI, e art. 8º, § 2º)'],
+            ['Dados de saúde (lesões, dores e restrições físicas)', '**Consentimento específico e destacado** do titular ou do responsável legal (art. 11, I)'],
+            ['Vídeos de execução (imagem e voz)', '**Consentimento** (art. 7º, I), manifestado no envio voluntário de cada vídeo'],
+            ['Dados de atleta menor de 18 anos', '**Consentimento específico de pelo menos um responsável legal**, pelo Termo de Consentimento, no melhor interesse do adolescente (art. 14)'],
+            ['Registro do aceite e da confirmação do responsável', '**Exercício regular de direitos** e comprovação do consentimento (art. 7º, VI, e art. 8º, § 2º)'],
             ['Segurança da conta, controle de sessão e prevenção de fraudes', '**Legítimo interesse** (art. 7º, IX), limitado ao necessário, e dever de segurança (art. 46)'],
             ['Cumprimento de obrigação legal ou ordem de autoridade', '**Obrigação legal** (art. 7º, II)'],
-            ['Recursos opcionais de estatística ou monitoramento (inexistentes hoje)', '**Consentimento** (art. 7º, I), revogável a qualquer momento'],
           ],
         },
-        p('[[Validação jurídica: revisar o enquadramento das bases legais]]'),
       ],
     },
     {
@@ -306,10 +333,10 @@ export const POLITICA_DE_PRIVACIDADE: DocumentoLegal = {
       titulo: '5. Quem tem acesso aos seus dados',
       blocos: [
         p('5.1. **Você:** acessa os seus próprios dados.'),
-        p('5.2. **O Treinador:** acessa os dados de cadastro, condicionamento físico e objetivos **apenas dos Alunos vinculados à carteira dele**. Um Treinador sem vínculo com você não tem acesso.'),
+        p('5.2. **O Treinador:** acessa os dados **apenas dos Alunos vinculados à carteira dele**. Um Treinador sem vínculo com você não tem acesso.'),
         p('5.3. **Outros Alunos:** **nunca** acessam seus dados.'),
-        p('5.4. **Administração da plataforma:** [[Preencher: quem]] pode acessar dados apenas para suporte, manutenção, segurança e atendimento a pedidos de titulares, com dever de sigilo.'),
-        p('5.5. **Hospedagem:** os dados ficam armazenados em [[Preencher: provedor de hospedagem]], com servidores em [[Preencher: país; se fora do Brasil, informar o mecanismo de transferência internacional (arts. 33 a 36 da LGPD)]].'),
+        p('5.4. **Equipe de desenvolvimento:** pode acessar dados apenas para suporte, manutenção, segurança e atendimento a pedidos de titulares, com dever de sigilo.'),
+        p('5.5. **Hospedagem:** os dados e os vídeos ficam em provedores de infraestrutura em nuvem contratados para a operação da plataforma. Se houver servidores fora do Brasil, a transferência internacional segue os arts. 33 a 36 da LGPD.'),
         p('5.6. **Autoridades:** apenas mediante obrigação legal ou ordem judicial.'),
         p('5.7. **Não vendemos, não alugamos e não compartilhamos seus dados com anunciantes.**'),
       ],
@@ -331,8 +358,8 @@ export const POLITICA_DE_PRIVACIDADE: DocumentoLegal = {
           'a escolha vale **para o navegador em que foi feita**. Se você limpar os dados do navegador ou trocar de aparelho, volta ao padrão "não permitir";',
           'se algum recurso opcional for adotado, esta Política será atualizada antes, informando qual é, quem o fornece e para quê.',
         ),
-        p('6.4. **Fontes tipográficas do Google.** Algumas telas carregam fontes dos servidores do **Google** (Google Fonts). Ao abrir essas telas, o seu navegador informa ao Google dados técnicos como o **endereço IP**, o que pode envolver **transferência internacional de dados**. O Space Jam não envia ao Google nenhum dado da sua conta. [[Decidir: hospedar as fontes no próprio Space Jam e remover este item, ou manter o carregamento pelo Google]]'),
-        p('6.5. A área administrativa, de acesso restrito à administração da plataforma, usa cookies técnicos de sessão e de segurança, estritamente necessários ao seu funcionamento.'),
+        p('6.4. **Fontes tipográficas do Google.** Algumas telas carregam fontes dos servidores do **Google** (Google Fonts). Ao abrir essas telas, o seu navegador informa ao Google dados técnicos como o **endereço IP**, o que pode envolver **transferência internacional de dados**. O Space Jam não envia ao Google nenhum dado da sua conta.'),
+        p('6.5. A área administrativa, de acesso restrito, usa cookies técnicos de sessão e de segurança, estritamente necessários ao seu funcionamento.'),
       ],
     },
     {
@@ -340,13 +367,13 @@ export const POLITICA_DE_PRIVACIDADE: DocumentoLegal = {
       titulo: '7. Como protegemos seus dados',
       blocos: [
         lista(
-          '**Senhas** são guardadas apenas como hash criptográfico com sal (PBKDF2-SHA256): nem a administração nem o Treinador conseguem lê-las, e elas nunca são exibidas.',
+          '**Senhas** são guardadas apenas como hash criptográfico com sal (PBKDF2-SHA256): ninguém consegue lê-las, e elas nunca são exibidas.',
           '**Acesso só com login.** A sessão expira após **30 minutos** e pode ser renovada automaticamente por até **1 dia**. **"Sair da conta"** invalida a sessão também no servidor.',
           '**Separação por perfil e por vínculo:** permissões distintas para Aluno e Treinador e isolamento entre carteiras.',
+          '**Vídeos privados:** sem link público; cada visualização usa um link temporário de 10 minutos.',
           '**Sem aceite, sem acesso:** as funções ficam bloqueadas enquanto a versão vigente destes documentos não for aceita.',
-          '**Registro de aceite protegido:** a aplicação **não permite alterar nem apagar** registros de aceite. Cada aceite é gravado uma única vez por versão.',
           '**Mensagens de erro de login** não revelam se o erro está no apelido/e-mail ou na senha.',
-          '**Conexão criptografada (HTTPS)** em produção. [[Preencher: confirmar HTTPS no ambiente de produção]]',
+          '**Conexão criptografada (HTTPS)** em produção.',
         ),
         p('**Incidentes de segurança:** se ocorrer um incidente que possa causar risco ou dano relevante, comunicaremos a **ANPD** e os titulares afetados, conforme o art. 48 da LGPD.'),
       ],
@@ -356,32 +383,33 @@ export const POLITICA_DE_PRIVACIDADE: DocumentoLegal = {
       titulo: '8. Por quanto tempo guardamos seus dados',
       blocos: [
         p('8.1. Enquanto a sua conta existir.'),
-        p('8.2. **Na exclusão da conta**, eliminamos os seus dados pessoais, **inclusive o histórico de aceite**, ressalvado o que a lei exigir guardar (art. 16 da LGPD). [[Decidir: manter assim ou guardar o histórico de aceite por um prazo definido após a exclusão]]'),
-        p('8.3. **Cópias de segurança (backup):** são sobrescritas em até [[Preencher: prazo de retenção dos backups]]. [[Decidir: se há guarda de registros de acesso por 6 meses (art. 15 do Marco Civil da Internet)]]'),
+        p(`8.2. **Na exclusão da conta ou na revogação do consentimento**, eliminamos definitivamente os seus dados pessoais, inclusive vídeos e dados de saúde, em até ${PRAZO} do pedido, ressalvado o que a lei exigir guardar (art. 16 da LGPD). O histórico de aceite dos documentos é mantido **anonimizado**, sem identificar você.`),
+        p('8.3. **Cópias de segurança (backup)** mantidas pelos provedores de infraestrutura podem conter os dados até serem sobrescritas automaticamente; nesse período, não são usadas para nenhuma outra finalidade.'),
+        p('8.4. **Termo de Consentimento em papel ou PDF:** fica guardado pelo Controlador em pasta de acesso restrito enquanto a conta do atleta existir, e é eliminado junto com ela.'),
       ],
     },
     {
       id: 'direitos',
       titulo: '9. Seus direitos e como exercê-los',
       blocos: [
-        p('A LGPD (art. 18) garante a você:'),
+        p('A LGPD (art. 18) garante a você e, no caso de menor de 18 anos, ao seu responsável legal:'),
         {
           tipo: 'tabela',
           legenda: 'Direitos do titular e como exercê-los',
           cabecalho: ['Direito', 'Como exercer'],
           linhas: [
-            ['Confirmar se tratamos seus dados e acessá-los', 'Aluno: **Minha conta**. Ou pelo canal de privacidade'],
-            ['Corrigir dados incompletos, inexatos ou desatualizados', 'Pelo canal de privacidade (a edição pela plataforma ainda não está disponível)'],
-            ['Anonimizar, bloquear ou eliminar dados desnecessários ou excessivos', 'Pelo canal de privacidade'],
-            ['**Excluir sua conta e seus dados**', 'Pelo canal de privacidade. Exclusão **irreversível**, feita em até [[Preencher: prazo]]'],
-            ['Portabilidade dos dados', 'Pelo canal de privacidade'],
-            ['Saber com quem compartilhamos', 'Seção 5 ou pelo canal de privacidade'],
-            ['Revogar um consentimento', '**Conta → Preferências de privacidade** (recursos opcionais) ou pelo canal de privacidade'],
-            ['Opor-se a tratamento irregular', 'Pelo canal de privacidade'],
+            ['Confirmar se tratamos seus dados e acessá-los', 'Aluno: **Minha conta**. Ou pelos canais oficiais'],
+            ['Corrigir dados incompletos, inexatos ou desatualizados', 'Aluno: **Minha conta → Editar dados**. Ou pelos canais oficiais'],
+            ['Anonimizar, bloquear ou eliminar dados desnecessários ou excessivos', 'Pelos canais oficiais'],
+            ['**Excluir sua conta e seus dados**', `Aluno: **Conta → Excluir meus dados**. Ou pelos canais oficiais, em até ${PRAZO}. Exclusão **irreversível**`],
+            ['Portabilidade dos dados', 'Pelos canais oficiais'],
+            ['Saber com quem compartilhamos', 'Seção 5 ou pelos canais oficiais'],
+            ['Revogar um consentimento (inclusive o do responsável legal)', `Pelos canais oficiais; os dados são eliminados em até ${PRAZO}`],
+            ['Opor-se a tratamento irregular', 'Pelos canais oficiais'],
             ['Peticionar à ANPD', 'www.gov.br/anpd'],
           ],
         },
-        p('9.1. **Prazos:** a confirmação e o acesso em formato simplificado são atendidos **de imediato**; a declaração completa é enviada em até **15 dias** do pedido (art. 19 da LGPD).'),
+        p(`9.1. **Prazos:** todas as solicitações são atendidas em até ${PRAZO} do pedido.`),
         p('9.2. Para proteger você, podemos pedir confirmação de identidade antes de atender o pedido.'),
         p('9.3. **Decisões automatizadas:** o Space Jam **não toma decisões automatizadas** sobre você.'),
       ],
@@ -390,8 +418,16 @@ export const POLITICA_DE_PRIVACIDADE: DocumentoLegal = {
       id: 'menores',
       titulo: '10. Crianças e adolescentes',
       blocos: [
-        p('10.1. **Nesta versão, apenas maiores de 18 anos podem se cadastrar.** O cadastro de menores exigirá o consentimento específico de pelo menos um responsável legal (art. 14 da LGPD), por um processo que **ainda não está disponível**.'),
-        p('10.2. Se forem identificados dados de menor de 18 anos cadastrados em desacordo com esta regra, a conta poderá ser suspensa e os dados eliminados. Responsáveis podem pedir a eliminação pelo canal de privacidade.'),
+        p('10.1. O tratamento de dados de atleta **menor de 18 anos** segue o art. 14 da LGPD e o ECA, sempre no **melhor interesse** do adolescente.'),
+        p('10.2. **Como funciona:**'),
+        lista(
+          'o pai, a mãe ou o responsável legal **assina previamente** o **Termo de Consentimento para Tratamento de Dados de Atleta Menor de 18 Anos**;',
+          'o termo assinado é entregue ao Treinador **em papel ou em PDF assinado pelo gov.br** e guardado em **pasta de acesso restrito**;',
+          'no cadastro, o atleta **confirma obrigatoriamente** que o termo foi entregue. A plataforma registra essa confirmação com **data e hora**. Sem ela, a conta não é criada.',
+        ),
+        p(`10.3. ${MODELO_TERMO}.`),
+        p(`10.4. O responsável legal pode, a qualquer momento, **acessar, corrigir ou pedir a exclusão** dos dados do atleta e **revogar o consentimento** pelos canais oficiais. Os dados são eliminados em até ${PRAZO}.`),
+        p('10.5. Se for identificada uma conta de menor de 18 anos sem o Termo de Consentimento, ela será suspensa e os dados eliminados.'),
       ],
     },
     {
@@ -404,14 +440,14 @@ export const POLITICA_DE_PRIVACIDADE: DocumentoLegal = {
     },
     {
       id: 'contato',
-      titulo: '12. Contato',
+      titulo: '12. Contato e foro',
       blocos: [
         p(`Dúvidas, pedidos ou reclamações: ${CANAL}.`),
-        p('Se não ficar satisfeito com a resposta, você pode procurar a **Autoridade Nacional de Proteção de Dados (ANPD)**.'),
+        p('Se não ficar satisfeito com a resposta, você pode procurar a **Autoridade Nacional de Proteção de Dados (ANPD)**. Fica eleito o foro de **Brasília/DF**.'),
       ],
     },
   ],
-  historico: `Versão ${VERSAO_DOCUMENTOS_LEGAIS}: primeira versão publicada.`,
+  historico: `Versão ${VERSAO_DOCUMENTOS_LEGAIS} (vigente a partir de ${VIGENCIA}): primeira versão oficial, com dados de saúde, vídeos de execução e o consentimento do responsável para atletas menores de 18 anos.`,
 }
 
 const MARCA_PENDENCIA = /\[\[[^\]]+\]\]/g

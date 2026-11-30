@@ -86,20 +86,43 @@ class ContasUS01aUS05Tests(CadastroMixin, APITestCase):
         self.assertEqual(r.data["papel"], "ALUNO")
         self.assertEqual(r.data["treinador"], treinador["id"])
 
-    def test_us01_bloquear_cadastro_de_menor_de_idade(self):
-        """RN16 / Termos v1.0: menores de 18 anos são recusados, mesmo com a marcação de consentimento."""
+    # --- RN16: menor de 18 anos com Termo de Consentimento do responsável ---
+    def test_rn16_maior_de_idade_dispensa_confirmacao_do_responsavel(self):
         treinador = self._criar_treinador()
-        for consentimento in (False, True):
-            payload = self._payload_aluno(treinador["codigo_convite"], maior_idade=False, consentimento=consentimento)
+        payload = self._payload_aluno(treinador["codigo_convite"], maior_idade=True)
+        payload.pop("consentimento_responsavel")
+
+        r = self.client.post("/api/auth/cadastro/aluno/", payload, format="json")
+
+        self.assertEqual(r.status_code, 201)
+        aluno = Usuario.objects.get(username="lucao10")
+        self.assertFalse(aluno.consentimento_responsavel)
+        self.assertIsNone(aluno.data_consentimento_responsavel)
+
+    def test_rn16_menor_de_idade_sem_confirmacao_e_recusado(self):
+        treinador = self._criar_treinador()
+        for payload in (
+            self._payload_aluno(treinador["codigo_convite"], maior_idade=False, consentimento=False),
+            {k: v for k, v in self._payload_aluno(treinador["codigo_convite"], maior_idade=False).items()
+             if k != "consentimento_responsavel"},
+        ):
             r = self.client.post("/api/auth/cadastro/aluno/", payload, format="json")
             self.assertEqual(r.status_code, 400)
-            self.assertIn("data_nascimento", r.data)
-            self.assertIn("maiores de 18 anos", str(r.data["data_nascimento"]))
-        # Nenhuma conta foi criada: o login do aluno recusado falha.
-        r_login = self.client.post(
-            "/api/auth/login/aluno/", {"apelido": "lucao10", "senha": payload["senha"]}, format="json"
-        )
-        self.assertEqual(r_login.status_code, 401)
+            self.assertIn("consentimento_responsavel", r.data)
+            self.assertIn("Termo de Consentimento", str(r.data["consentimento_responsavel"]))
+        self.assertFalse(Usuario.objects.filter(username="lucao10").exists())
+
+    def test_rn16_menor_de_idade_com_confirmacao_cadastra_e_registra(self):
+        treinador = self._criar_treinador()
+        payload = self._payload_aluno(treinador["codigo_convite"], maior_idade=False, consentimento=True)
+
+        r = self.client.post("/api/auth/cadastro/aluno/", payload, format="json")
+
+        self.assertEqual(r.status_code, 201)
+        aluno = Usuario.objects.get(username="lucao10")
+        self.assertTrue(aluno.consentimento_responsavel)
+        self.assertIsNotNone(aluno.data_consentimento_responsavel)
+        self.assertEqual(aluno.treinador_id, treinador["id"])
 
     # --- US04: Logar Aluno ---
     def test_us04_login_aluno_valido_e_invalido(self):

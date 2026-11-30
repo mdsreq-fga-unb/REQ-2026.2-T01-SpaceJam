@@ -3,6 +3,7 @@ import { Link, Navigate, NavLink } from 'react-router'
 import './CadastroPage.css'
 import { api, ApiError } from '../api/client'
 import { AceiteTermos } from '../components/AceiteTermos'
+import { ConsentimentoResponsavel } from '../components/ConsentimentoResponsavel'
 import { CarregandoSessao } from '../components/CarregandoSessao'
 import { useAuth } from '../auth/useAuth'
 import { useTermosVigentes } from '../features/termos/useTermosVigentes'
@@ -10,6 +11,7 @@ import {
   gruposCadastro,
   validarCadastro,
   dadosParaApi,
+  ehMenorDeIdade,
   camposDaApi,
   type CampoCadastro,
   type CampoFormulario,
@@ -81,6 +83,9 @@ export function CadastroPage({ perfil }: { perfil: Papel }) {
   const [erroGeral, setErroGeral] = useState('')
   const [erroTermos, setErroTermos] = useState('')
   const [aceito, setAceito] = useState(false)
+  // RN16 — confirmação do Termo de Consentimento do responsável (só para menores de 18 anos).
+  const [consentimento, setConsentimento] = useState(false)
+  const [erroConsentimento, setErroConsentimento] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [cadastrado, setCadastrado] = useState<Usuario | null>(null)
   const [etapa, setEtapa] = useState<EtapaAluno>(1)
@@ -101,6 +106,7 @@ export function CadastroPage({ perfil }: { perfil: Papel }) {
       perfilAnterior.current = perfil
       setDados({}); setErros({}); setErroGeral(''); setErroTermos('')
       setAceito(false); setEtapa(1); setConferido(false); setCadastrado(null)
+      setConsentimento(false); setErroConsentimento('')
     }
   }, [perfil])
 
@@ -116,6 +122,7 @@ export function CadastroPage({ perfil }: { perfil: Papel }) {
   }, [enviando, etapa, erros])
 
   const aluno = perfil === 'ALUNO'
+  const menorDeIdade = aluno && ehMenorDeIdade(dados.dataNascimento)
   const grupos = gruposCadastro(perfil)
   const todosCampos = grupos.flatMap(grupo => grupo.campos)
   const camposAluno = (numero: EtapaAluno) => CAMPOS_ALUNO[numero]
@@ -161,9 +168,19 @@ export function CadastroPage({ perfil }: { perfil: Papel }) {
       document.getElementById(`cadastro-${primeiro}`)?.focus()
       return
     }
+    if (etapa === 2 && !consentimentoValido()) return
     setConferido(false)
     setEtapa((etapa + 1) as EtapaAluno)
     window.scrollTo?.(0, 0)
+  }
+
+  /** RN16: sem a confirmação do responsável, o menor de idade não avança. */
+  function consentimentoValido() {
+    if (!menorDeIdade || consentimento) return true
+    setErroConsentimento('Confirme que o seu responsável legal já assinou o Termo de Consentimento entregue ao treinador.')
+    if (mobile) setEtapa(2)
+    document.getElementById('consentimento-responsavel')?.focus()
+    return false
   }
 
   function voltarEtapa() {
@@ -195,22 +212,13 @@ export function CadastroPage({ perfil }: { perfil: Papel }) {
       document.getElementById('aceite-termos')?.focus()
       return
     }
-    if (aluno) {
-      const [ano, mes, dia] = dados.dataNascimento!.split('-').map(Number)
-      const hoje = new Date()
-      const idade = hoje.getFullYear() - ano -
-        (hoje.getMonth() + 1 < mes || (hoje.getMonth() + 1 === mes && hoje.getDate() < dia) ? 1 : 0)
-      if (idade < 18) {
-        setErroGeral('O cadastro de menores depende da confirmação do responsável. Entre em contato com o treinador. Nenhum dado foi enviado.')
-        return
-      }
-    }
+    if (!consentimentoValido()) return
     envioPendente.current = true
     setEnviando(true)
     try {
       const conta = await api<Usuario>(aluno ? '/auth/cadastro/aluno/' : '/auth/cadastro/treinador/', {
         method: 'POST',
-        body: JSON.stringify(dadosParaApi(perfil, dados, aceito)),
+        body: JSON.stringify(dadosParaApi(perfil, dados, aceito, consentimento)),
       }, false)
       setDados({}); setErros({}); setCadastrado(conta)
     } catch (falha) {
@@ -225,6 +233,11 @@ export function CadastroPage({ perfil }: { perfil: Papel }) {
           : 'Consulte e aceite os documentos antes de continuar.')
         if (aluno && mobile) setEtapa(3)
         document.getElementById('aceite-termos')?.focus()
+      } else if (falha instanceof ApiError && falha.status === 400 && falha.campos.consentimento_responsavel) {
+        // RN16: o servidor também exige a confirmação do responsável para menores de 18 anos.
+        setErroConsentimento(falha.campos.consentimento_responsavel.join(' '))
+        if (mobile) setEtapa(2)
+        document.getElementById('consentimento-responsavel')?.focus()
       } else if (falha instanceof ApiError && falha.status === 400) {
         for (const [nome, mensagens] of Object.entries(falha.campos)) {
           const campo = camposDaApi[nome]
@@ -342,6 +355,10 @@ export function CadastroPage({ perfil }: { perfil: Papel }) {
                 <fieldset className="cadastro-v2__bloco" data-step="2" hidden={mobile && etapa !== 2} disabled={enviando}>
                   <legend className="cadastro-v2__sr-only">Dados pessoais</legend>
                   <div className="cadastro-v2__grade cadastro-v2__grade--identidade">{camposAluno(2).map(renderCampo)}</div>
+                  {menorDeIdade && (
+                    <ConsentimentoResponsavel confirmado={consentimento} desabilitado={enviando} erro={erroConsentimento}
+                      alterar={valor => { setConsentimento(valor); setErroConsentimento('') }} />
+                  )}
                 </fieldset>
                 <fieldset className="cadastro-v2__bloco" data-step="3" hidden={mobile && etapa !== 3} disabled={enviando}>
                   <legend className="cadastro-v2__sr-only">Medidas e objetivos</legend>

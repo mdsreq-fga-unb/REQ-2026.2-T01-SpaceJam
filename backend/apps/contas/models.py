@@ -48,6 +48,9 @@ class Usuario(AbstractUser):
     versao_termos_aceita = models.CharField(max_length=20, blank=True)
     data_aceite_termos = models.DateTimeField(null=True, blank=True)
     consentimento_responsavel = models.BooleanField(default=False)
+    # RN16 — quando o aluno menor de 18 anos confirmou, no cadastro, que o responsável já assinou
+    # o Termo de Consentimento entregue ao treinador (o termo assinado fica guardado com ele).
+    data_consentimento_responsavel = models.DateTimeField(null=True, blank=True)
 
     @property
     def is_aluno(self):
