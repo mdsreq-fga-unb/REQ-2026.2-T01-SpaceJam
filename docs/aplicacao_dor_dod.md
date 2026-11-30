@@ -219,9 +219,19 @@ Foi usado o build de produção de [`12dc3db`](https://github.com/mdsreq-fga-unb
 | Lote separado de 50 consultas à API | **50 respostas HTTP 200**, com p95 de **0,356 s** nas rotas de lista, detalhe do planejamento e detalhe do treino. |
 | US42 CA02 e RNF07 · Enviar um MP4 sintético de cerca de 2 MiB | Com rede emulada de 4 Mb/s de download, 1,5 Mb/s de upload e 100 ms de latência, foram observadas atualizações durante a transferência até **99%**. A API confirmou o envio com HTTP 201 e a mensagem **Vídeo enviado** apareceu **0,398 s** após o fim da transferência. |
 
-O envio usou armazenamento de teste local. A interface manteve a barra em 99% durante a confirmação e voltou ao exercício com a mensagem de sucesso. A passagem visual para **100%** prevista na RNF07 continua divergente do [comportamento implementado](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/12dc3db7d18147724d462c28b7da35db7ab0d2d8/frontend/src/features/videos/EnviarVideoPage.tsx#L391-L405). Os tempos medidos descrevem o ambiente local. O ensaio com os navegadores homologados e a infraestrutura de entrega continua pendente.
+O envio usou armazenamento de teste local. A interface manteve a barra em 99% durante a confirmação e voltou ao exercício com a mensagem de sucesso. Na versão `12dc3db`, a passagem visual para **100%** prevista na RNF07 divergia do [comportamento implementado](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/12dc3db7d18147724d462c28b7da35db7ab0d2d8/frontend/src/features/videos/EnviarVideoPage.tsx#L391-L405). Os tempos medidos descrevem o ambiente local. O ensaio com os navegadores homologados e a infraestrutura de entrega continua pendente.
 
 **Suítes complementares.** Os 17 testes de API da associação da US33 passaram na mesma versão, incluindo a recusa de par sem orientação. Nas duas suítes de frontend executadas, 25 testes passaram e um falhou. No cenário de exercício devolvido, o botão **Enviar nova tentativa** apareceu e o texto do aviso estava diferente do esperado pelo [teste](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/12dc3db7d18147724d462c28b7da35db7ab0d2d8/frontend/tests/us42-envio-video.test.tsx#L112-L121).
+
+#### Reteste da confirmação de upload e do aviso de devolução {#reteste-upload-confirmado}
+
+No [commit `017017f`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/017017f68c2b99122caed5068a1ffc6f7351913d), a barra fica em **99%** enquanto a API confirma o envio e mostra **100%** com a mensagem **Envio confirmado** quando recebe a resposta de sucesso. O estado fica visível por 600 ms antes do retorno automático ao exercício.
+
+Em 30/11, no Chrome com rede emulada, API Django e armazenamento de teste local, os 100% apareceram **0,172 s** depois do fim da transferência no primeiro envio (HTTP 201) e **0,208 s** na substituição com tela emulada de celular (HTTP 200). As duas medições ficaram abaixo de 1 segundo. A medição no ambiente de entrega ainda precisa ser registrada.
+
+O aviso do exercício devolvido foi corrigido no [PR #151](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/151). Na base `7eb596f`, o teste que antes falhava passou. No Chrome, o exercício devolvido mostrou a explicação de que o vídeo anterior permanece no histórico e o link **Enviar nova tentativa**.
+
+No commit da confirmação, passaram 460 testes de frontend, com 13 ignorados. Lint e build de produção passaram.
 
 ### Retornos do cliente e DoD06 {#retornos-cliente}
 
