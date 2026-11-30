@@ -1,62 +1,54 @@
-
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { consultarExercicio } from '../exercicios/exerciciosApi'
+import { useAuth } from '../../auth/useAuth'
 import type { Exercicio } from '../../types/exercicio'
+import { consultarExercicio } from '../exercicios/exerciciosApi'
 import ExerciseDetails from '../exercicios/components/ExerciseDetails'
+import { TituloTreino, TreinoLayout } from '../treinos/TreinoLayout'
+
+type Consulta =
+  | { estado: 'carregando' }
+  | { estado: 'erro' }
+  | { estado: 'pronta'; exercicio: Exercicio }
 
 export function ConsultarExercicioAlunoPage() {
+  const { usuario } = useAuth()
   const { exercicioId } = useParams()
-  const [exercicio, setExercicio] = useState<Exercicio | null>(null)
-  const [carregando, setCarregando] = useState(true)
-  const [erro, setErro] = useState('')
+  const [consulta, setConsulta] = useState<Consulta>({ estado: 'carregando' })
 
   useEffect(() => {
-    let ativo = true
-
-    async function carregarExercicio() {
-      try {
-        if (!exercicioId || !/^\d+$/.test(exercicioId)) {
-          throw new Error('Identificador de exercício inválido.')
-        }
-
-        const resultado = await consultarExercicio(Number(exercicioId))
-
-        if (ativo) setExercicio(resultado)
-      } catch {
-        if (ativo) setErro('Não foi possível carregar os dados deste exercício.')
-      } finally {
-        if (ativo) setCarregando(false)
-      }
+    if (!exercicioId || !/^\d+$/.test(exercicioId)) {
+      setConsulta({ estado: 'erro' })
+      return
     }
 
-    carregarExercicio()
-
-    return () => {
-      ativo = false
-    }
+    const controle = new AbortController()
+    const { signal } = controle
+    setConsulta({ estado: 'carregando' })
+    consultarExercicio(Number(exercicioId), signal)
+      .then((exercicio) => {
+        if (!signal.aborted) setConsulta({ estado: 'pronta', exercicio })
+      })
+      .catch(() => {
+        if (!signal.aborted) setConsulta({ estado: 'erro' })
+      })
+    return () => controle.abort()
   }, [exercicioId])
 
-  if (carregando) return <p>Carregando exercício...</p>
-
-  if (erro || !exercicio) {
-    return (
-      <main>
-        <h1>Exercício indisponível</h1>
-        <p>{erro || 'Exercício não encontrado.'}</p>
-        <Link to="/">Voltar ao início</Link>
-      </main>
-    )
-  }
+  if (!usuario) return null
 
   return (
-    <main>
-      <Link to="/">Voltar ao início</Link>
-      <ExerciseDetails
-        exercicio={exercicio}
-        onEditar={() => {}}
-        somenteConsulta
-      />
-    </main>
+    <TreinoLayout usuario={usuario}>
+      <div className="treino-tela">
+        <Link className="treino-botao treino-botao--voltar" to="/treinos">Voltar aos treinos</Link>
+        {consulta.estado === 'carregando' && <p role="status">Carregando exercício...</p>}
+        {consulta.estado === 'erro' && (
+          <section className="treino-cartao" role="alert">
+            <TituloTreino titulo="Exercício indisponível" detalhe="Não foi possível carregar os dados deste exercício." />
+          </section>
+        )}
+        {consulta.estado === 'pronta' && <ExerciseDetails exercicio={consulta.exercicio} somenteConsulta />}
+      </div>
+    </TreinoLayout>
   )
 }

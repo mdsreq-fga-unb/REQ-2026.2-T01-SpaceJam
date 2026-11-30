@@ -117,7 +117,7 @@ export function PerfilAlunoAcompanhadoPage() {
       demonstracao={previa}
       onVoltar={() => navegar('/treinador/alunos')}
       onVerPlanejamento={selecionado && !previa
-        ? () => navegar(`/treinador/alunos/${selecionado.id}/planejamento`)
+        ? () => navegar(`/treinador/alunos/${selecionado.id}/planejamento`, { state: { origem: 'perfil-aluno' } })
         : undefined}
       onVerHistorico={selecionado && !previa
         ? () => navegar('/treinador/alunos/' + selecionado.id + '/historico')

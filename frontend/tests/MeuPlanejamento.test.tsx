@@ -137,3 +137,37 @@ describe('US60 — Meu planejamento do aluno', () => {
     expect(window.location.pathname).toBe('/')
   })
 })
+
+describe('Consulta direta de exercício pelo aluno', () => {
+  it('mantém Treinos ativo e permite voltar ao planejamento', async () => {
+    simularApi({
+      'GET /api/auth/me/': { corpo: aluno },
+      'GET /api/exercicios/9/': {
+        corpo: { id: 9, nome: 'Prancha', objetivo: 'Estabilidade', fundamento_nome: 'Condicionamento físico' },
+      },
+      'GET /api/treinos/meu-planejamento/': { corpo: { planejamento } },
+    })
+    const pessoa = abrir('/aluno/exercicios/9')
+
+    expect(await screen.findByRole('heading', { name: 'Prancha' })).toBeVisible()
+    const menu = screen.getByRole('navigation', { name: 'Seções do aluno' })
+    expect(within(menu).getByRole('link', { name: 'Treinos' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.queryByRole('button', { name: 'Editar exercício' })).not.toBeInTheDocument()
+
+    await pessoa.click(screen.getByRole('link', { name: 'Voltar aos treinos' }))
+    expect(await screen.findByRole('heading', { name: 'Meu planejamento' })).toBeVisible()
+    expect(window.location.pathname).toBe('/treinos')
+  })
+
+  it('oferece o mesmo menu e retorno se o exercício estiver indisponível', async () => {
+    simularApi({
+      'GET /api/auth/me/': { corpo: aluno },
+      'GET /api/exercicios/99/': { corpo: { detail: 'Não encontrado' }, status: 404 },
+    })
+    abrir('/aluno/exercicios/99')
+
+    expect(await screen.findByRole('heading', { name: 'Exercício indisponível' })).toBeVisible()
+    expect(screen.getByRole('navigation', { name: 'Seções do aluno' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Voltar aos treinos' })).toHaveAttribute('href', '/treinos')
+  })
+})

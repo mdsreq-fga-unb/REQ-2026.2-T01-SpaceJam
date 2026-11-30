@@ -101,6 +101,27 @@ describe('US48 — sino de notificações do aluno', () => {
 
     expect(await screen.findByText('Nenhuma notificação por enquanto.')).toBeVisible()
   })
+
+  it('fecha com a ação do painel ou quando Tab leva o foco para fora', async () => {
+    const { pessoa } = abrir('/treinos/meus-videos', {
+      [CONTAGEM]: { corpo: { naoLidas: 0 } },
+      [LISTA]: { corpo: { naoLidas: 0, itens: [] } },
+    })
+    const sino = await screen.findByRole('button', { name: 'Notificações' })
+
+    await pessoa.click(sino)
+    const fechar = screen.getByRole('button', { name: 'Fechar notificações' })
+    await pessoa.click(fechar)
+    expect(sino).toHaveFocus()
+    expect(sino).toHaveAttribute('aria-expanded', 'false')
+
+    await pessoa.click(sino)
+    await pessoa.tab()
+    expect(screen.getByRole('button', { name: 'Fechar notificações' })).toHaveFocus()
+    await pessoa.tab()
+    expect(sino).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByRole('link', { name: 'Treinos', exact: true })).toHaveFocus()
+  })
 })
 
 describe('US48 CA01 — atualização periódica da contagem', () => {

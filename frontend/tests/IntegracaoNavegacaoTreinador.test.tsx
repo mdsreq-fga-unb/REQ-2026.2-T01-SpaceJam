@@ -77,7 +77,7 @@ describe('Integração de navegação do treinador', () => {
     ])
   })
 
-  it('abre o planejamento do aluno pelo botão Ver planejamento do perfil (US27)', async () => {
+  it('abre o planejamento do aluno e volta ao perfil de origem (US27)', async () => {
     abrirComTreinador('/treinador/alunos/21', (url) => {
       if (url.endsWith('/api/contas/alunos/21/')) {
         return Response.json({
@@ -93,6 +93,9 @@ describe('Integração de navegação do treinador', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Ver planejamento' }))
     await waitFor(() => expect(window.location.pathname).toBe('/treinador/alunos/21/planejamento'))
     expect(await screen.findByRole('heading', { name: 'Nenhum planejamento vigente' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('link', { name: 'Voltar ao perfil do aluno' }))
+    expect(await screen.findByRole('heading', { name: 'Beatriz Costa' })).toBeVisible()
+    expect(window.location.pathname).toBe('/treinador/alunos/21')
   })
 
   it('o treinador volta do perfil demonstrativo para a lista real', async () => {

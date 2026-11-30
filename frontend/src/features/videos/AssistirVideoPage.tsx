@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router'
+import { Link, useLocation, useParams, useSearchParams } from 'react-router'
 import { ApiError } from '../../api/client'
 import { useAuth } from '../../auth/useAuth'
+import { escala } from '../registros-treino/RegistroCartoes'
 import { TituloTreino, TreinoLayout } from '../treinos/TreinoLayout'
 import { navegacaoAluno, navegacaoTreinador } from '../treinos/navegacao'
 import { formatarDuracao, formatarTamanho } from './verificacaoVideo'
 import {
-  caminhoEnvio, caminhoExercicio, caminhoFeedback, caminhoVideo, consultarExercicioComVideo, consultarVideo,
+  caminhoEnvio, caminhoExercicio, caminhoFeedback, caminhoMeusVideos, caminhoVideo, consultarExercicioComVideo, consultarVideo,
   consultarVideoDoAluno, formatarDataHora, formatarDiaMes, idValido, quemAvalia, rotuloDoModo, textoDoBloqueio,
   textoDoStatus,
   type ExercicioComVideo, type FeedbackDoAluno, type VideoParaAssistir,
@@ -55,11 +56,12 @@ function erroDefinitivo(erro: unknown) {
 }
 
 /** US42 CA04 — O vídeo só toca por um link temporário pedido ao servidor (RNF12). */
-function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
+function TelaVideo({ treinoId, itemId, tentativa, aluno, veioDeMeusVideos }: {
   treinoId: number
   itemId: number
   tentativa?: number
   aluno: boolean
+  veioDeMeusVideos: boolean
 }) {
   const [consulta, setConsulta] = useState<Consulta>({ estado: 'carregando' })
   const [recarga, setRecarga] = useState(0)
@@ -109,7 +111,12 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
     })
   }
 
-  const voltar = caminhoExercicio(treinoId, itemId)
+  const voltar = (
+    <Link className="treino-botao treino-botao--voltar"
+      to={veioDeMeusVideos ? caminhoMeusVideos : caminhoExercicio(treinoId, itemId)}>
+      {veioDeMeusVideos ? 'Voltar aos meus vídeos' : 'Voltar ao exercício'}
+    </Link>
+  )
 
   if (consulta.estado === 'carregando') return <p className="treino-cartao" role="status">Carregando o vídeo…</p>
 
@@ -121,21 +128,22 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
           detalhe={semVideo
             ? (aluno ? 'Envie sua execução a partir do exercício do treino.' : 'O aluno ainda não enviou vídeo deste exercício.')
             : undefined} />
+        {voltar}
         {!semVideo && <p className="treino-cartao" role="alert">{consulta.mensagem}</p>}
-        <div className="treino-acoes">
-          {!semVideo && consulta.tentarNovamente && (
+        {!semVideo && consulta.tentarNovamente && (
+          <div className="treino-acoes">
             <button className="treino-botao treino-botao--principal" type="button" onClick={consulta.tentarNovamente}>
               Tentar novamente
             </button>
-          )}
-          <Link className="treino-botao" to={voltar}>Voltar ao exercício</Link>
-        </div>
+          </div>
+        )}
       </section>
     )
   }
 
   const { contexto, video, dadosAluno } = consulta
   const { exercicio, treino } = contexto
+  const dificuldade = escala.find(item => item.nota === exercicio.dificuldade?.nota)
   const treinador = quemAvalia(treino.treinadorNome)
   const atual = exercicio.videoExecucao
   const ehAtual = !atual || atual.tentativa === video.tentativa
@@ -158,6 +166,7 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
         <TituloTreino titulo={exercicio.nome} tituloRef={titulo}
           detalhe={`${treino.nome} · Tentativa ${video.tentativa}${ehAtual ? '' : ' (anterior)'} · enviado em ${enviadoEm}`} />
       )}
+      {voltar}
       <div className="treino-colunas video-assistir">
         <PlayerVideo video={video} rotulo={`Vídeo da execução: ${exercicio.nome}, tentativa ${video.tentativa}`}
           onRenovarLink={renovarLink}>
@@ -172,8 +181,7 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
             <>
               <section className="treino-cartao" aria-labelledby="video-dificuldade">
                 <h2 id="video-dificuldade">Dificuldade registrada</h2>
-                {/* O nível de esforço entra na US do registro de feedback do aluno; até lá não há dado. */}
-                <p>O aluno não registrou a dificuldade deste exercício.</p>
+                <p>{dificuldade ? `${dificuldade.nota} de 5 · ${dificuldade.rotulo}` : 'O aluno não registrou a dificuldade deste exercício.'}</p>
               </section>
 
               <section className="treino-cartao" aria-labelledby="video-feedback-aluno">
@@ -230,7 +238,8 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
                     {numero === video.tentativa
                       ? <span aria-current="page">Tentativa {numero}{numero === totalTentativas ? ' (atual)' : ''}</span>
                       : (
-                          <Link className="treino-atalho" to={caminhoVideo(treinoId, itemId, numero === totalTentativas ? undefined : numero)}>
+                          <Link className="treino-atalho" to={caminhoVideo(treinoId, itemId, numero === totalTentativas ? undefined : numero)}
+                            state={veioDeMeusVideos ? { veioDeMeusVideos: true } : undefined}>
                             Tentativa {numero}{numero === totalTentativas ? ' (atual)' : ''}
                           </Link>
                         )}
@@ -261,7 +270,6 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
             Registrar feedback
           </Link>
         )}
-        <Link className="treino-botao" to={voltar}>Voltar ao exercício</Link>
       </div>
     </section>
   )
@@ -270,6 +278,7 @@ function TelaVideo({ treinoId, itemId, tentativa, aluno }: {
 export function AssistirVideoPage() {
   const { usuario } = useAuth()
   const params = useParams()
+  const { state } = useLocation()
   const [busca] = useSearchParams()
   if (!usuario) return null
   const aluno = usuario.papel === 'ALUNO'
@@ -284,7 +293,7 @@ export function AssistirVideoPage() {
     <TreinoLayout usuario={usuario} links={links}>
       {treinoId && itemId
         ? <TelaVideo key={`${treinoId}:${itemId}:${tentativa ?? ''}`} treinoId={treinoId} itemId={itemId}
-            tentativa={tentativa} aluno={aluno} />
+            tentativa={tentativa} aluno={aluno} veioDeMeusVideos={aluno && state?.veioDeMeusVideos === true} />
         : <p className="treino-cartao" role="alert">Vídeo não encontrado.</p>}
     </TreinoLayout>
   )

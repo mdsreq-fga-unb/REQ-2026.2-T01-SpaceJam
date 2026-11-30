@@ -2,6 +2,14 @@
   position: relative;
   overflow-wrap: anywhere;
 }
+/* A consulta do aluno usa os mesmos textos e links do layout de Treinos. */
+.consultaAluno {
+  --sj52-texto: var(--treino-texto);
+  --sj52-secundario: var(--treino-secundario);
+  --sj52-laranja: var(--treino-laranja);
+  overflow-wrap: anywhere;
+}
+.consultaAluno > header { margin-bottom: 24px; }
 .busca, .pilha, .acoesDetalhe { display: grid; gap: 22px; }
 .busca { gap: 9px; margin-block: 24px; }
 .busca label, .formulario label {

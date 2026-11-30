@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { ApiError } from '../../api/client'
 import { useAuth } from '../../auth/useAuth'
 import { LayoutTreinador } from './LayoutTreinador'
@@ -28,6 +28,10 @@ export function TreinadorDetalhesPlanejamento() {
   const { alunoId } = useParams()
   const id = Number(alunoId)
   const idValido = Number.isSafeInteger(id) && id > 0
+  const { state } = useLocation()
+  const veioDoPerfil = idValido && state?.origem === 'perfil-aluno'
+  const rotaVoltar = veioDoPerfil ? `/treinador/alunos/${id}` : '/treinador/planejamentos'
+  const rotuloVoltar = veioDoPerfil ? 'Voltar ao perfil do aluno' : 'Voltar aos planejamentos'
   const [consulta, setConsulta] = useState<Consulta>({ estado: 'carregando' })
 
   useEffect(() => {
@@ -65,8 +69,8 @@ export function TreinadorDetalhesPlanejamento() {
           <section className="detalhes-planejamento__estado" role="alert">
             <h1>Planejamento indisponível</h1>
             <p>{estado.mensagem}</p>
-            <Link className="detalhes-planejamento__botao" to="/treinador/planejamentos">
-              Voltar aos alunos
+            <Link className="detalhes-planejamento__botao" to={rotaVoltar}>
+              {rotuloVoltar}
             </Link>
           </section>
         )}
@@ -90,8 +94,8 @@ export function TreinadorDetalhesPlanejamento() {
               >
                 Planejamentos anteriores
               </Link>
-              <Link className="detalhes-planejamento__botao" to="/treinador/planejamentos">
-                Voltar aos alunos
+              <Link className="detalhes-planejamento__botao" to={rotaVoltar}>
+                {rotuloVoltar}
               </Link>
             </div>
           </section>
@@ -165,8 +169,8 @@ export function TreinadorDetalhesPlanejamento() {
                 Adicionar treino
               </Link>
 
-              <Link className="detalhes-planejamento__botao" to="/treinador/planejamentos">
-                Voltar aos alunos
+              <Link className="detalhes-planejamento__botao" to={rotaVoltar}>
+                {rotuloVoltar}
               </Link>
 
               <Link

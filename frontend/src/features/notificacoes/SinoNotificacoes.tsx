@@ -37,7 +37,7 @@ export function SinoNotificacoes() {
 
   useEffect(() => {
     if (!aberto) return
-    function foraDoSino(evento: MouseEvent) {
+    function foraDoSino(evento: PointerEvent) {
       if (!raiz.current?.contains(evento.target as Node)) setAberto(false)
     }
     function comEsc(evento: KeyboardEvent) {
@@ -45,10 +45,10 @@ export function SinoNotificacoes() {
       setAberto(false)
       botao.current?.focus()
     }
-    document.addEventListener('mousedown', foraDoSino)
+    document.addEventListener('pointerdown', foraDoSino)
     document.addEventListener('keydown', comEsc)
     return () => {
-      document.removeEventListener('mousedown', foraDoSino)
+      document.removeEventListener('pointerdown', foraDoSino)
       document.removeEventListener('keydown', comEsc)
     }
   }, [aberto])
@@ -74,7 +74,9 @@ export function SinoNotificacoes() {
   }
 
   return (
-    <div className="sino" ref={raiz}>
+    <div className="sino" ref={raiz} onBlur={evento => {
+      if (!evento.currentTarget.contains(evento.relatedTarget)) setAberto(false)
+    }}>
       <button ref={botao} className="sino-botao" type="button" aria-expanded={aberto} aria-controls={painel}
         aria-label={naoLidas ? `Notificações, ${naoLidas} não lidas` : 'Notificações'}
         onClick={() => setAberto(valor => !valor)}>
@@ -88,6 +90,10 @@ export function SinoNotificacoes() {
         <div id={painel} className="sino-painel" role="region" aria-label="Notificações">
           <div className="sino-painel-topo">
             <h2>Notificações</h2>
+            <button className="sino-acao" type="button" aria-label="Fechar notificações" onClick={() => {
+              botao.current?.focus()
+              setAberto(false)
+            }}>Fechar</button>
             {naoLidasNaLista > 0 && (
               <button className="sino-acao" type="button" onClick={lerTodas}>Marcar todas como lidas</button>
             )}
