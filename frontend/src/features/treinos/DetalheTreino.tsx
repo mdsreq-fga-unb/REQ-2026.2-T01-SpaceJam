@@ -6,6 +6,7 @@ import { CartaoDificuldade, type NotaDificuldade } from '../registros-treino/Reg
 import { TituloTreino, TreinoLayout, type UsuarioTreino } from './TreinoLayout'
 import { CartaoVideoExecucao } from '../videos/CartaoVideoExecucao'
 import type { SituacaoEnvio, VideoExecucao } from '../videos/videosApi'
+import { FeedbackTreinadorCartao } from '../videos/FeedbackTreinadorCartao'
 
 interface ExercicioDoTreino {
   id: number
@@ -201,6 +202,9 @@ export function DetalheTreino({
                 </div>
               )}
             </section>
+          )}
+          {aluno && videoExecucao && (
+            <FeedbackTreinadorCartao feedback={videoExecucao.feedbackTreinador} treinadorNome={treinadorNome} />
           )}
           {treinoId !== undefined && videoExecucao !== undefined && (
             <CartaoVideoExecucao aluno={aluno} treinoId={treinoId} exercicioId={id} treinadorNome={treinadorNome}

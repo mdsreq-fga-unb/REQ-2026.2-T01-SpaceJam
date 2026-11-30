@@ -89,6 +89,9 @@ export const rotuloDoModo: Record<ModoEnvio, string> = {
   NOVA_TENTATIVA: 'Enviar nova tentativa',
 }
 
+/** US57 CA04 — Texto do aluno enquanto o treinador não avaliou o vídeo. */
+export const textoAguardandoAvaliacao = 'Aguardando avaliação do treinador.'
+
 export function quemAvalia(treinadorNome?: string) {
   return treinadorNome || 'seu treinador'
 }

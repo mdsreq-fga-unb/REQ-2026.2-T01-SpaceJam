@@ -927,6 +927,18 @@ class MeusVideosApiTests(BaseVideo, APITestCase):
         self.assertFalse(por_tentativa[1]["atual"])
         self.assertIsNone(por_tentativa[1]["envio"])
 
+        self.assertEqual(
+            por_tentativa[1]["feedbackTreinador"]["texto"],
+            "Cotovelo alinhado, boa finalização.",
+        )
+        self.assertEqual(por_tentativa[1]["status"], "AVALIADO")
+
+        self.assertIsNone(por_tentativa[2]["feedbackTreinador"])
+        self.assertEqual(
+            por_tentativa[2]["status"],
+            "AGUARDANDO_AVALIACAO",
+        )
+
     def test_filtra_por_treino(self):
         self.criar_video(caminho="dev/a/1.mp4")
         self.criar_video(caminho="dev/b/1.mp4", item=self.item_b)
@@ -937,19 +949,73 @@ class MeusVideosApiTests(BaseVideo, APITestCase):
         self.assertEqual(self.listar(treino="x").data, [])
 
     def test_rn03_aluno_ve_so_os_proprios_videos(self):
-        self.criar_video(caminho="dev/a/1.mp4")
-        planejamento = Planejamento.objects.create(
-            aluno=self.outro_aluno, treinador=self.treinador, nome="Outro"
-        )
-        treino = Treino.objects.create(planejamento=planejamento, nome="Treino C")
-        item = TreinoExercicio.objects.create(
-            treino=treino, ordem=1, nome="Passe", objetivo="Passe", fundamento="PASSE",
-            series=1, repeticoes=1,
-        )
-        self.criar_video(caminho="dev/c/1.mp4", item=item, aluno=self.outro_aluno)
+        video_beatriz = self.criar_video(caminho="dev/a/1.mp4")
+        self.avaliar(video_beatriz, texto="Feedback exclusivo da Beatriz.")
 
-        self.assertEqual(len(self.listar().data), 1)
-        self.assertEqual(len(self.listar(usuario=self.outro_aluno).data), 1)
+        planejamento = Planejamento.objects.create(
+            aluno=self.outro_aluno,
+            treinador=self.treinador,
+            nome="Outro",
+        )
+        treino = Treino.objects.create(
+            planejamento=planejamento,
+            nome="Treino C",
+        )
+        item = TreinoExercicio.objects.create(
+            treino=treino,
+            ordem=1,
+            nome="Passe",
+            objetivo="Passe",
+            fundamento="PASSE",
+            series=1,
+            repeticoes=1,
+        )
+        video_carlos = self.criar_video(
+            caminho="dev/c/1.mp4",
+            item=item,
+            aluno=self.outro_aluno,
+        )
+        self.avaliar(video_carlos, texto="Feedback exclusivo do Carlos.")
+
+        resposta_beatriz = self.listar()
+        resposta_carlos = self.listar(usuario=self.outro_aluno)
+
+        self.assertEqual(len(resposta_beatriz.data), 1)
+        self.assertEqual(len(resposta_carlos.data), 1)
+
+        self.assertEqual(
+            resposta_beatriz.data[0]["feedbackTreinador"]["texto"],
+            "Feedback exclusivo da Beatriz.",
+        )
+        self.assertEqual(
+            resposta_carlos.data[0]["feedbackTreinador"]["texto"],
+            "Feedback exclusivo do Carlos.",
+        )
+
+    def test_ca02_aluno_nao_pode_alterar_ou_excluir_feedback(self):
+        video = self.criar_video(caminho="dev/a/1.mp4")
+        self.avaliar(video, texto="Feedback que deve permanecer intacto.")
+        self.client.force_authenticate(user=self.aluno)
+
+        respostas = [
+            self.client.post(self.url, {}, format="json"),
+            self.client.put(self.url, {}, format="json"),
+            self.client.patch(self.url, {}, format="json"),
+            self.client.delete(self.url, {}, format="json"),
+        ]
+
+        for resposta in respostas:
+            self.assertEqual(
+                resposta.status_code,
+                status.HTTP_405_METHOD_NOT_ALLOWED,
+            )
+
+        consulta = self.client.get(self.url)
+
+        self.assertEqual(
+            consulta.data[0]["feedbackTreinador"]["texto"],
+            "Feedback que deve permanecer intacto.",
+        )
 
     def test_sem_videos_responde_lista_vazia(self):
         self.assertEqual(self.listar().data, [])

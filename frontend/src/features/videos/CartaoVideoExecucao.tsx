@@ -19,13 +19,16 @@ interface CartaoVideoExecucaoProps {
   envio?: SituacaoEnvio
   /** Confirmação do envio que acabou de terminar (H1). */
   aviso?: string
+  /** US57 — O aluno vê o feedback do treinador em cartão próprio; aqui ele não se repete. */
+  esconderFeedback?: boolean
 }
 
 /** US42 — Vídeo da execução no exercício do treino: status, limites e a próxima ação. */
 export function CartaoVideoExecucao({
-  aluno, treinoId, exercicioId, treinadorNome, video, envio, aviso,
+  aluno, treinoId, exercicioId, treinadorNome, video, envio, aviso, esconderFeedback,
 }: CartaoVideoExecucaoProps) {
   const titulo = useId()
+  const descricaoAvaliado = useId()
   const motivoBloqueio = useId()
   const treinador = quemAvalia(treinadorNome)
   const podeEnviar = aluno && envio?.permitido && envio.modo
@@ -46,7 +49,7 @@ export function CartaoVideoExecucao({
             {formatarDuracao(video.duracaoSegundos)} · enviado em {formatarDiaMes(video.substituidoEm ?? video.enviadoEm)}
             {video.substituido && ' (substituído)'}
           </p>
-          {video.feedbackTreinador && (
+          {video.feedbackTreinador && !esconderFeedback && (
             <blockquote className="video-cartao-feedback">
               <p className="treino-feedback-texto">{video.feedbackTreinador.texto}</p>
               {video.feedbackTreinador.editadoEm && <footer>Feedback editado</footer>}
@@ -62,9 +65,21 @@ export function CartaoVideoExecucao({
       )}
 
       {aluno && envio?.modo === 'NOVA_TENTATIVA' && (
-        <p className="video-cartao-nota">
-          O exercício foi devolvido para correção. Envie uma nova tentativa: a anterior fica no histórico com o feedback.
-        </p>
+        video?.status === 'AVALIADO' ? (
+          <div className="treino-cartao treino-aviso video-cartao-bloqueio" role="note">
+            <h3>Vídeo avaliado</h3>
+            <p id={descricaoAvaliado}>
+              O vídeo desta avaliação permanece no histórico. Ele não pode ser substituído depois do feedback.
+            </p>
+            <button className="treino-botao" type="button" disabled aria-describedby={descricaoAvaliado}>
+              Substituir vídeo avaliado
+            </button>
+          </div>
+        ) : (
+          <p className="video-cartao-nota">
+            O exercício foi devolvido para correção. Envie uma nova tentativa: a anterior fica no histórico com o feedback.
+          </p>
+        )
       )}
       {bloqueio && (
         <div className="treino-cartao treino-aviso video-cartao-bloqueio" role="note">

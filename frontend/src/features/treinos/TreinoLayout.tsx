@@ -14,7 +14,7 @@ export type UsuarioTreino = Pick<Usuario, 'id' | 'papel'> &
 interface TreinoLayoutProps {
   usuario: UsuarioTreino
   links?: Partial<Record<'Treinos' | 'Alunos' | 'Biblioteca' | 'Conta' | 'Histórico' | 'Feedbacks', string>>
-  secaoAtiva?: 'Treinos' | 'Histórico'
+  secaoAtiva?: 'Treinos' | 'Histórico' | 'Feedbacks'
   children: ReactNode
 }
 
