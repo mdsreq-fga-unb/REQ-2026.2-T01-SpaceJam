@@ -91,6 +91,7 @@ function CartaoDoVideo({ treinoId, exercicio, treinadorNome }: {
       )}
       <div className="meus-videos-acoes">
         <Link className="treino-atalho" to={caminhoVideo(treinoId, exercicio.id)}
+          state={{ veioDeMeusVideos: true }}
           aria-label={`Assistir: ${exercicio.nome}, tentativa ${video.tentativa}`}>
           Assistir
         </Link>
@@ -119,7 +120,8 @@ function CartaoDoVideo({ treinoId, exercicio, treinadorNome }: {
           {anteriores.map((anterior, indice) => (
             <span key={anterior.id}>
               {indice > 0 && ', '}
-              <Link className="treino-atalho" to={caminhoVideo(treinoId, exercicio.id, anterior.tentativa)}>
+              <Link className="treino-atalho" to={caminhoVideo(treinoId, exercicio.id, anterior.tentativa)}
+                state={{ veioDeMeusVideos: true }}>
                 Tentativa {anterior.tentativa}
               </Link>
             </span>

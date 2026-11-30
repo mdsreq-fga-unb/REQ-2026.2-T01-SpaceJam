@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react'
-import { MarcaV2, MenuPrincipal } from '../../components/NavegacaoV2'
+import { useId, type ReactNode } from 'react'
+import { MarcaV2, MenuPrincipal, PularParaConteudo } from '../../components/NavegacaoV2'
 import type { Usuario } from '../../types/usuario'
 import { SinoNotificacoes } from '../notificacoes/SinoNotificacoes'
 import './MinhaContaAluno.css'
@@ -11,11 +11,13 @@ type LayoutAlunoProps = {
 }
 
 export function LayoutAluno({ usuario, secao, children }: LayoutAlunoProps) {
+  const conteudo = useId()
   const nome = [usuario.first_name, usuario.last_name].filter(Boolean).join(' ') || usuario.apelido
   const nomeCurto = usuario.first_name || usuario.apelido
 
   return (
     <div className="conta-aluno">
+      <PularParaConteudo destino={conteudo} />
       <header className="conta-aluno__cabecalho">
         <MarcaV2 className="conta-aluno__marca" />
         <SinoNotificacoes />
@@ -30,7 +32,7 @@ export function LayoutAluno({ usuario, secao, children }: LayoutAlunoProps) {
         </div>
       </header>
 
-      <main className="conta-aluno__conteudo">{children}</main>
+      <main className="conta-aluno__conteudo" id={conteudo} tabIndex={-1}>{children}</main>
     </div>
   )
 }

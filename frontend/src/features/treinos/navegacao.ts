@@ -4,3 +4,5 @@ export const navegacaoTreinador = {
 }
 
 export const navegacaoAluno = { Conta: '/', Treinos: '/treinos', Histórico: '/historico', Feedbacks: '/feedbacks' }
+
+export const origemPerfilAluno = { origem: 'perfil-aluno' } as const

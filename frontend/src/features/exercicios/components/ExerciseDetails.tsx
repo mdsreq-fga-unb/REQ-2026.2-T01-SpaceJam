@@ -4,7 +4,7 @@ import styles from '../BibliotecaExercicios.module.css';
 interface ExerciseDetailsProps {
   exercicio: Exercicio;
   onFechar?: () => void;
-  onEditar: () => void;
+  onEditar?: () => void;
   onErrosOrientacoes?: () => void;
   /** US35: abre a tela de título e descrição do vídeo-base. */
   onVideoDemonstracao?: () => void;
@@ -22,8 +22,8 @@ export default function ExerciseDetails({
   somenteConsulta = false,
 }: ExerciseDetailsProps) {
   return (
-    <section>
-      <header className="sj52__intro">
+    <section className={somenteConsulta ? styles.consultaAluno : undefined}>
+      <header className={somenteConsulta ? 'treino-titulo-pagina' : 'sj52__intro'}>
         <div>
           <h1>{exercicio.nome}</h1>
           <p>Fundamento: <span>{exercicio.fundamento}</span></p>
@@ -76,7 +76,7 @@ export default function ExerciseDetails({
 
       {!somenteConsulta && (
         <div className={styles.acoesDetalhe}>
-          <button type="button" className={styles.principal} onClick={onEditar} disabled={edicaoIndisponivel}>Editar exercício</button>
+          <button type="button" className={styles.principal} onClick={onEditar} disabled={edicaoIndisponivel || !onEditar}>Editar exercício</button>
           {onErrosOrientacoes
             ? <button type="button" className={styles.secundario} onClick={onErrosOrientacoes}>Erros e orientações</button>
             : <a className={styles.secundario} href="#orientacoes-exercicio">Erros e orientações</a>}

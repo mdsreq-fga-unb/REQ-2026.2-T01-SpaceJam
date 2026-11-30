@@ -117,7 +117,7 @@ describe('US27 — planejamento vigente do aluno', () => {
     expect(screen.getByRole('link', { name: 'Planejamentos anteriores' })).toHaveAttribute(
       'href', '/treinador/alunos/21/planejamentos-anteriores',
     )
-    expect(screen.getByRole('link', { name: 'Voltar aos alunos' }).getAttribute('href')).toBe('/treinador/planejamentos')
+    expect(screen.getByRole('link', { name: 'Voltar aos planejamentos' }).getAttribute('href')).toBe('/treinador/planejamentos')
   })
 
   it('informa quando o aluno não pertence à carteira (404)', async () => {

@@ -35,6 +35,10 @@
   font-weight: 700;
 }
 
+.video-assistir ~ .treino-acoes:empty {
+  display: none;
+}
+
 @media (min-width: 900px) {
   .video-assistir {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);

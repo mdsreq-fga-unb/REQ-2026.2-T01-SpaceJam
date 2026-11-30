@@ -110,7 +110,7 @@ export function HistoricoTreinosPage() {
   const rota = treinador ? '/treinador/alunos/' + alunoId + '/historico' : '/historico'
 
   return (
-    <TreinoLayout usuario={usuario} secaoAtiva={treinador ? 'Treinos' : 'Histórico'} links={treinador ? linksTreinador : linksAluno}>
+    <TreinoLayout usuario={usuario} secaoAtiva={treinador ? 'Alunos' : 'Histórico'} links={treinador ? linksTreinador : linksAluno}>
       {aluno === null || (treinoId && registro === null) ? (
         <section className="treino-tela historico">
           <TituloTreino titulo="Histórico de treinos" />

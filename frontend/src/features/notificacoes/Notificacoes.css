@@ -140,6 +140,8 @@
     left: 16px;
     width: auto;
   }
+
+  .sino-acao { min-height: 44px; min-width: 44px; }
 }
 
 @media (min-width: 900px) {

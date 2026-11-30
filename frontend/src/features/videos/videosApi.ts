@@ -7,6 +7,7 @@
  * servidor em `envioVideo`/`envio`; a tela só mostra o botão que ele vai aceitar.
  */
 import { api, ApiError } from '../../api/client'
+import type { NotaDificuldade } from '../registros-treino/RegistroCartoes'
 
 export type ModoEnvio = 'NOVO' | 'SUBSTITUICAO' | 'NOVA_TENTATIVA'
 export type MotivoBloqueio = 'TREINO_CONCLUIDO' | 'EXERCICIO_CONCLUIDO' | 'VIDEO_AVALIADO'
@@ -58,6 +59,7 @@ export interface ExercicioComVideo {
     id: number
     nome: string
     parametros: string
+    dificuldade?: { nota: NotaDificuldade } | null
     videoExecucao: VideoExecucao | null
     envioVideo: SituacaoEnvio
   }
@@ -164,6 +166,7 @@ export async function consultarExercicioComVideo(treinoId: number, itemId: numbe
     treino: { id: treino.id, nome: treino.nome, alunoId: treino.alunoId, treinadorNome: treino.treinadorNome },
     exercicio: {
       id: exercicio.id, nome: exercicio.nome, parametros: exercicio.parametros,
+      dificuldade: exercicio.dificuldade,
       videoExecucao: exercicio.videoExecucao ?? null, envioVideo: exercicio.envioVideo,
     },
   } satisfies ExercicioComVideo

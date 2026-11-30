@@ -15,6 +15,10 @@ export type LinksMenu = Partial<Record<SecaoMenu, string>>
 
 const nomesMenus = { ALUNO: 'Seções do aluno', TREINADOR: 'Seções do treinador' }
 
+export function PularParaConteudo({ destino }: { destino: string }) {
+  return <a className="pular-conteudo" href={'#' + destino}>Pular para o conteúdo principal</a>
+}
+
 export function MarcaV2({ className }: { className: string }) {
   return (
     <div className={className + ' marca-v2'}>

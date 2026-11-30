@@ -473,6 +473,8 @@
 }
 
 @media (max-width: 899px) {
+  .treino-layout .registros-pilha .treino-atalho { min-height: 44px; }
+
   .treino-hero {
     margin-bottom: -4px;
   }

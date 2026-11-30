@@ -90,7 +90,7 @@ describe('US42 — assistir ao vídeo enviado (CA04)', () => {
   it('o treinador assiste sem ações do aluno', async () => {
     // US56 — O treinador usa a rota exclusiva dele, que traz também o nome e o relato do aluno.
     const { fetch } = abrir('/treinos/14/exercicios/42/video', {
-      'GET /api/treinos/14/': treino({ videoExecucao: video(), envioVideo: situacao.substituicao }),
+      'GET /api/treinos/14/': treino({ videoExecucao: video(), envioVideo: situacao.substituicao, dificuldade: { nota: 4 } }),
       'GET /api/treinos/exercicios/42/video-aluno/': {
         corpo: {
           alunoId: 2, alunoNome: 'Beatriz Costa', exercicioId: 42, exercicioNome: 'Drible alternado',
@@ -100,6 +100,7 @@ describe('US42 — assistir ao vídeo enviado (CA04)', () => {
       },
     }, treinadorMe)
     expect(await screen.findByRole('heading', { name: 'Execução de Beatriz Costa' })).toBeVisible()
+    expect(screen.getByText('4 de 5 · Difícil')).toBeVisible()
     expect(screen.getByLabelText('Vídeo da execução: Drible alternado, tentativa 1'))
       .toHaveAttribute('src', 'https://storage.exemplo/v.mp4?token=1')
     expect(screen.getByText('O aluno ainda não registrou feedback deste exercício.')).toBeVisible()
@@ -126,6 +127,21 @@ describe('US42 — assistir ao vídeo enviado (CA04)', () => {
 describe('US42 — Meus vídeos', () => {
   const meuVideo = (extra: Record<string, unknown>) => ({
     ...video(), exercicioNome: 'Drible alternado', treinoId: 14, treinoNome: 'Treino A', atual: true, envio: null, ...extra,
+  })
+
+  it('volta a Meus vídeos após assistir e trocar de tentativa', async () => {
+    const { pessoa } = abrir('/treinos/meus-videos', {
+      'GET /api/treinos/meus-videos/': { corpo: [meuVideo({ id: 8, tentativa: 2 })] },
+      'GET /api/treinos/14/': treino({ videoExecucao: video({ tentativa: 2 }) }),
+      [VIDEO_ATUAL]: paraAssistir({ tentativa: 2 }),
+      'GET /api/treinos/exercicios/42/video/?tentativa=1': paraAssistir({ tentativa: 1 }),
+    })
+
+    await pessoa.click(await screen.findByRole('link', { name: 'Assistir: Drible alternado, tentativa 2' }))
+    await pessoa.click(await screen.findByRole('link', { name: 'Tentativa 1' }))
+    expect(await screen.findByLabelText('Vídeo da execução: Drible alternado, tentativa 1')).toBeVisible()
+    await pessoa.click(screen.getByRole('link', { name: 'Voltar aos meus vídeos' }))
+    expect(await screen.findByRole('heading', { name: 'Meus vídeos' })).toBeVisible()
   })
 
   it('agrupa por treino e exercício, com status, feedback, tentativas e a ação permitida', async () => {

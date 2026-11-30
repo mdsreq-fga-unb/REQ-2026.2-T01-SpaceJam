@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router'
 import { consultarPerfilDoAluno, registrarLesaoDoAluno, type DadosCadastraisApi } from '../../api/integracaoUs'
 import { ApiError } from '../../api/client'
 import { useAuth } from '../../auth/useAuth'
+import { origemPerfilAluno } from '../treinos/navegacao'
 import { consultarPlanejamentoVigente } from './planejamentosApi'
 import {
   PerfilAlunoAcompanhado,
@@ -117,7 +118,7 @@ export function PerfilAlunoAcompanhadoPage() {
       demonstracao={previa}
       onVoltar={() => navegar('/treinador/alunos')}
       onVerPlanejamento={selecionado && !previa
-        ? () => navegar(`/treinador/alunos/${selecionado.id}/planejamento`)
+        ? () => navegar(`/treinador/alunos/${selecionado.id}/planejamento`, { state: origemPerfilAluno })
         : undefined}
       onVerHistorico={selecionado && !previa
         ? () => navegar('/treinador/alunos/' + selecionado.id + '/historico')
