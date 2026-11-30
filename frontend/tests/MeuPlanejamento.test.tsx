@@ -50,9 +50,19 @@ describe('US60 — Meu planejamento do aluno', () => {
     simularConsulta({ corpo: { planejamento } })
     const pessoa = abrir('/')
 
+    function conferirAtalho() {
+      const conteudo = screen.getByRole('main')
+      expect(conteudo).toHaveAttribute('tabindex', '-1')
+      expect(screen.getByRole('link', { name: 'Pular para o conteúdo principal' }))
+        .toHaveAttribute('href', '#' + conteudo.id)
+    }
+
+    await screen.findByRole('heading', { name: 'Minha conta' })
+    conferirAtalho()
     await pessoa.click(await screen.findByRole('link', { name: 'Treinos' }))
 
     expect(await screen.findByRole('heading', { name: 'Meu planejamento' })).toBeVisible()
+    conferirAtalho()
     expect(await screen.findByRole('heading', { name: 'Controle de bola' })).toBeVisible()
     expect(screen.getByText('Feito')).toBeVisible()
     expect(screen.getByText('2 exercícios')).toBeVisible()

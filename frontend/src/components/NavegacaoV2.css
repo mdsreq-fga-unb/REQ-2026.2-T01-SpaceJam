@@ -52,6 +52,26 @@
   outline-offset: 2px;
 }
 
+.pular-conteudo {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-150%);
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #ffb18a;
+  color: #161618;
+  font: 700 16px/24px Barlow, sans-serif;
+  text-decoration: none;
+}
+
+.pular-conteudo:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid #ffb18a;
+  outline-offset: 3px;
+}
+
 @media (max-width: 359px) {
   .marca-v2 > span.marca-v2__nome { font-size: 20px; }
   .menu-v2 > .menu-v2__item:is(a, span) { font-size: 12px; }

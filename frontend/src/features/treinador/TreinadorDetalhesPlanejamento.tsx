@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { ApiError } from '../../api/client'
 import { useAuth } from '../../auth/useAuth'
+import { origemPerfilAluno } from '../treinos/navegacao'
 import { LayoutTreinador } from './LayoutTreinador'
 import {
   consultarPlanejamentoVigente,
@@ -29,7 +30,7 @@ export function TreinadorDetalhesPlanejamento() {
   const id = Number(alunoId)
   const idValido = Number.isSafeInteger(id) && id > 0
   const { state } = useLocation()
-  const veioDoPerfil = idValido && state?.origem === 'perfil-aluno'
+  const veioDoPerfil = idValido && state?.origem === origemPerfilAluno.origem
   const rotaVoltar = veioDoPerfil ? `/treinador/alunos/${id}` : '/treinador/planejamentos'
   const rotuloVoltar = veioDoPerfil ? 'Voltar ao perfil do aluno' : 'Voltar aos planejamentos'
   const [consulta, setConsulta] = useState<Consulta>({ estado: 'carregando' })
@@ -119,6 +120,7 @@ export function TreinadorDetalhesPlanejamento() {
                         {' · '}{quantidadeDeExercicios(treino.total_exercicios)}
                       </span>
                       <Link className="detalhes-planejamento__link" to={'/treinos/' + treino.id}
+                        state={veioDoPerfil ? origemPerfilAluno : undefined}
                         aria-label={'Consultar treino ' + treino.nome}>
                         Consultar treino
                       </Link>

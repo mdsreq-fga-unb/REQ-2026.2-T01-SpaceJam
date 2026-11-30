@@ -11,7 +11,7 @@ import type { AlteracaoFeedback, FeedbackAluno } from './FeedbackExercicio'
 import type { AlteracaoDificuldade } from '../registros-treino/DificuldadeDoAluno'
 import type { NotaDificuldade } from '../registros-treino/RegistroCartoes'
 import type { UsuarioTreino } from './TreinoLayout'
-import { navegacaoAluno, navegacaoTreinador as navegacaoTreino } from './navegacao'
+import { navegacaoAluno, navegacaoTreinador as navegacaoTreino, origemPerfilAluno } from './navegacao'
 
 type StatusApi = 'EM_ANDAMENTO' | 'FEITO' | 'CORRIGIR_REFAZER' | 'CONCLUIDO'
 
@@ -41,21 +41,24 @@ interface DetalheApi {
   }[]
 }
 
-/** US42: as telas de vídeo voltam para cá com `?exercicio=<id>` e um aviso no `state`. */
-function useRetornoDoVideo() {
+function useNavegacaoDoTreino() {
   const local = useLocation()
   const navegar = useNavigate()
+  const veioDoPerfil = local.state?.origem === origemPerfilAluno.origem
+  const avisoVideo = (local.state as { avisoVideo?: string } | null)?.avisoVideo
   const [retorno] = useState(() => ({
     exercicio: Number(new URLSearchParams(local.search).get('exercicio')) || undefined,
-    aviso: (local.state as { avisoVideo?: string } | null)?.avisoVideo,
+    aviso: avisoVideo,
   }))
 
   useEffect(() => {
-    // Limpa o endereço: recarregar a página não reabre o aviso (mesmo padrão da US37).
-    if (local.search || local.state) navegar(local.pathname, { replace: true, state: null })
-  }, [local.pathname, local.search, local.state, navegar])
+    // Consome os dados do vídeo uma vez, preservando a origem do planejamento.
+    if (local.search || avisoVideo !== undefined) {
+      navegar(local.pathname, { replace: true, state: veioDoPerfil ? origemPerfilAluno : null })
+    }
+  }, [local.pathname, local.search, avisoVideo, veioDoPerfil, navegar])
 
-  return retorno
+  return { ...retorno, veioDoPerfil }
 }
 
 /** US48 — Aviso não lido de feedback deste treino, para o destaque "Você tem um feedback". */
@@ -99,7 +102,7 @@ function TelaTreino({ usuario, id }: { usuario: UsuarioTreino; id: number }) {
   const [tentativa, setTentativa] = useState(0)
   const requisicao = useRef<AbortController>(null)
   const navegar = useNavigate()
-  const retornoDoVideo = useRetornoDoVideo()
+  const { exercicio, aviso, veioDoPerfil } = useNavegacaoDoTreino()
   const rota = '/treinos/' + id + '/'
 
   useEffect(() => {
@@ -207,7 +210,9 @@ function TelaTreino({ usuario, id }: { usuario: UsuarioTreino; id: number }) {
     onConcluir={!aluno ? () => enviarStatus('concluir', 'CONCLUIDO') : undefined}
     onVoltarPlanejamento={aluno ? () => navegar('/treinos')
       : consulta.estado === 'disponivel'
-        ? () => navegar('/treinador/alunos/' + consulta.alunoId + '/planejamento')
+        ? () => navegar('/treinador/alunos/' + consulta.alunoId + '/planejamento', {
+          state: veioDoPerfil ? origemPerfilAluno : undefined,
+        })
         : undefined}
     onSalvarFeedback={aluno ? salvarFeedback : undefined}
     onSalvarDificuldade={aluno ? salvarDificuldade : undefined}
@@ -215,7 +220,7 @@ function TelaTreino({ usuario, id }: { usuario: UsuarioTreino; id: number }) {
       feedbackNovo.marcarComoLido()
       navegar(caminhoVideo(feedbackNovo.aviso.treinoId, feedbackNovo.aviso.exercicioId))
     })}
-    treinoId={id} exercicioInicial={retornoDoVideo.exercicio} avisoVideo={retornoDoVideo.aviso}
+    treinoId={id} exercicioInicial={exercicio} avisoVideo={aviso}
   />
 }
 
