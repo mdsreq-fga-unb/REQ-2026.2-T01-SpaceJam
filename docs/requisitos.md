@@ -64,7 +64,7 @@
 <summary><span class="sj-requirement-id">RF1103</span><span class="sj-requirement-name">Deslogar aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o usuário possa deslogar do seu perfil.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve encerrar a sessão do usuário autenticado quando ele aciona &quot;Sair&quot;, invalidando os tokens de acesso e de renovação daquela sessão e redirecionando para o login. Páginas com dados pessoais deixam de ser exibidas, inclusive pelo botão &quot;voltar&quot; do navegador.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us03" class="sj-story"><strong>US03</strong> Como aluno autenticado, quero deslogar da minha conta, para encerrar a sessão de forma segura em dispositivos compartilhados.</p>
 </div>
@@ -79,7 +79,7 @@
 <summary><span class="sj-requirement-id">RF1104</span><span class="sj-requirement-name">Logar aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que os alunos cadastrados se autentiquem por apelido e senha, identificando o perfil associado à conta autenticada.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve autenticar o aluno por apelido e senha e direcioná-lo à área do aluno. Em caso de falha, informa um erro genérico, sem indicar qual dado está incorreto. Se houver versão dos termos ainda não aceita, exige o aceite antes de liberar as funcionalidades.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us04" class="sj-story"><strong>US04</strong> Como aluno, quero logar com conta própria utilizando meu apelido e senha, para acessar a plataforma de forma segura.</p>
 </div>
@@ -96,7 +96,7 @@
 <summary><span class="sj-requirement-id">RF1105</span><span class="sj-requirement-name">Logar treinador</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador cadastrado se autentique por email e senha, identificando o perfil associado à conta autenticada.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve autenticar o treinador por e-mail e senha e direcioná-lo à área do treinador. Em caso de falha, informa um erro genérico, sem indicar qual dado está incorreto. Se houver versão dos termos ainda não aceita, exige o aceite antes de liberar as funcionalidades.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us05" class="sj-story"><strong>US05</strong> Como treinador, quero logar com conta própria utilizando meu email e senha, para acessar a plataforma de forma segura.</p>
 </div>
@@ -129,7 +129,7 @@
 <summary><span class="sj-requirement-id">RF1107</span><span class="sj-requirement-name">Editar informações do perfil do aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno edite seus dados pessoais por exemplo nome, sobrenome, apelido, contato, altura, peso, envergadura, foto de perfil e objetivos do aluno.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno autenticado altere nome, sobrenome, apelido, e-mail, altura, peso, envergadura e objetivos, mantendo apelido e e-mail únicos. Data de nascimento, frequência de atividade física, código do treinador e perfil não são alterados por essa edição, e o histórico de lesões continua exclusivo do treinador.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us07" class="sj-story"><strong>US07</strong> Como aluno, quero editar as minhas informações pessoais e corporais básicas (nome, contato, peso, altura), para manter o meu cadastro atualizado.</p>
 </div>
@@ -146,7 +146,7 @@
 <summary><span class="sj-requirement-id">RF1108</span><span class="sj-requirement-name">Trocar senha</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o usuário mude sua senha de autenticação.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o usuário autenticado troque a senha informando a senha atual e uma nova senha confirmada, com no mínimo 6 caracteres e diferente da atual. Após a troca, as sessões anteriores deixam de ser renovadas.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us08" class="sj-story"><strong>US08</strong> Como aluno, quero trocar a senha de autenticação, para conseguir acessar o site novamente de forma segura e pessoal.</p>
 </div>
@@ -195,7 +195,7 @@
 <summary><span class="sj-requirement-id">RF1111</span><span class="sj-requirement-name">Registrar histórico de lesões</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador registre o histórico de lesões do aluno.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador registre lesões no perfil de um aluno da carteira, com descrição obrigatória de até 300 caracteres e data de registro. As lesões formam um histórico acumulado, do registro mais recente para o mais antigo, sem edição ou exclusão no MVP, e o aluno não pode registrá-las.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us11" class="sj-story"><strong>US11</strong> Como treinador, quero registrar o histórico de lesões no perfil dos meus alunos, para manter a avaliação clínica deles atualizada e segura.</p>
 </div>
@@ -220,7 +220,7 @@
 <summary><span class="sj-requirement-id">RF1212</span><span class="sj-requirement-name">Consultar dificuldade</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte a qualquer momento as dificuldades dos respectivos treinos orientados.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve exibir ao treinador, em cada treino dos alunos da carteira, a nota de dificuldade de 1 a 5 que o aluno registrou em cada exercício, indicando &quot;não registrada&quot; quando o aluno não a informou.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us12" class="sj-story"><strong>US12</strong> Como treinador, quero consultar a dificuldade que os alunos registraram após o treino, para ser assertivo com as orientações e registro de treinos posteriores.</p>
 </div>
@@ -288,7 +288,7 @@
 <summary><span class="sj-requirement-id">RF1216</span><span class="sj-requirement-name">Registrar teste de aptidão física</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador registre o teste de aptidão física do aluno para acompanhamento.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador registre um teste de aptidão física para um aluno da carteira, informando o tipo de teste, a data e o resultado. Cada registro é acrescentado ao histórico do aluno, sem substituir os anteriores.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us16" class="sj-story"><strong>US16</strong> Como treinador, quero adicionar testes de aptidão física, para avaliar formalmente o desempenho e a evolução esportiva dos meus alunos.</p>
 </div>
@@ -304,7 +304,7 @@
 <summary><span class="sj-requirement-id">RF1217</span><span class="sj-requirement-name">Editar teste de aptidão física</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite testes de aptidão física dos alunos.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador corrija o tipo, a data ou o resultado de um teste de aptidão física já registrado para um aluno da carteira, sem alterar os demais testes do histórico.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us17" class="sj-story"><strong>US17</strong> Como treinador, quero editar testes de aptidão física previamente cadastrados, para corrigir equívocos ou atualizar a matriz de avaliação.</p>
 </div>
@@ -328,7 +328,7 @@
 <summary><span class="sj-requirement-id">RF2301</span><span class="sj-requirement-name">Cadastrar planejamento de treino</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador registre o planejamento de treino de cada aluno.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador crie um planejamento para um aluno da sua carteira, informando o nome. O novo planejamento passa a ser o vigente do aluno e começa sem treinos; se já houver um vigente, o anterior vai para o histórico, somente para leitura. Os treinos e exercícios do planejamento são incluídos pelo <a href="../requisitos/#rf2307">RF2307</a>.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us18" class="sj-story"><strong>US18</strong> Como treinador, quero registrar o planejamento de treinos de cada aluno, para que eles possam acompanhar e executar as rotinas de treino propostas.</p>
 </div>
@@ -345,7 +345,7 @@
 <summary><span class="sj-requirement-id">RF2302</span><span class="sj-requirement-name">Editar planejamento de treino</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite o nome do planejamento vigente de cada aluno e remova treinos ainda não executados. Planejamentos que já foram para o histórico não podem ser editados.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite o nome do planejamento vigente de cada aluno e remova treinos ainda não executados. Planejamentos que já foram para o histórico não podem ser editados, e o aluno vinculado não pode ser trocado.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us19" class="sj-story"><strong>US19</strong> Como treinador, quero editar o nome do planejamento vigente e remover treinos que ainda não foram executados, para corrigir erros e ajustar o volume de treinos do aluno.</p>
 </div>
@@ -362,7 +362,7 @@
 <summary><span class="sj-requirement-id">RF2303</span><span class="sj-requirement-name">Associar planejamento de treino a objetivo do aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Could Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador associe cada treino planejado aos respectivos objetivos do aluno.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador vincule um treino planejado a um ou mais objetivos registrados no perfil do aluno. Só são aceitos objetivos do próprio aluno, e o vínculo fica visível no treino.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us20" class="sj-story"><strong>US20</strong> Como treinador, quero vincular um treino planejado aos objetivos do aluno, para manter a coerência da prescrição a longo prazo.</p>
 </div>
@@ -378,7 +378,7 @@
 <summary><span class="sj-requirement-id">RF2304</span><span class="sj-requirement-name">Consultar histórico de planejamentos</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte o histórico dos planejamentos de treinos passados para cada aluno.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve listar ao treinador os planejamentos encerrados de um aluno da carteira, do mais recente para o mais antigo e sem o vigente. Cada planejamento pode ser aberto somente para leitura, com os treinos e o estado em que estavam no encerramento.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us21" class="sj-story"><strong>US21</strong> Como treinador, quero consultar o histórico de planejamentos de treinos de cada aluno, para aprimorar e embasar o acompanhamento longitudinal do aluno.</p>
 </div>
@@ -445,7 +445,7 @@
 <summary><span class="sj-requirement-id">RF2308</span><span class="sj-requirement-name">Editar treino</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador altere os exercícios e as informações de um treino já criado.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador altere o nome de um treino, inclua ou remova exercícios e ajuste seus parâmetros, mantendo ao menos um exercício. Treinos &quot;Concluído&quot; ou de planejamentos no histórico não podem ser editados. Os exercícios já prescritos mantêm os dados da prescrição, e a inclusão de exercício num treino &quot;Feito&quot; o devolve para &quot;Em andamento&quot;.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us25" class="sj-story"><strong>US25</strong> Como treinador, quero editar um treino já criado, para corrigir eventuais erros, caso tenha, e tornar mais assertivo.</p>
 </div>
@@ -478,7 +478,7 @@
 <summary><span class="sj-requirement-id">RF2310</span><span class="sj-requirement-name">Consultar planejamento de aluno acompanhado</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte o planejamento de treinos vigente de cada aluno sob seu acompanhamento.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve mostrar ao treinador, para cada aluno da carteira, o planejamento vigente com seus treinos (nome, estado e quantidade de exercícios) ou a indicação de que o aluno não tem planejamento vigente. Os planejamentos anteriores ficam no <a href="../requisitos/#rf2304">RF2304</a>.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us27" class="sj-story"><strong>US27</strong> Como treinador, quero consultar o planejamento de treinos vigente de um aluno acompanhado, para monitorar a rotina prescrita a ele.</p>
 </div>
@@ -495,7 +495,7 @@
 <summary><span class="sj-requirement-id">RF2311</span><span class="sj-requirement-name">Consultar histórico de treinos de aluno acompanhado</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte o histórico de treinos realizados pelos alunos sob seu acompanhamento.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve listar ao treinador os treinos já realizados por um aluno da carteira. Cada treino mostra o estado e, por exercício, a dificuldade registrada, os vídeos e os feedbacks, com os dados do exercício da época da prescrição.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us28" class="sj-story"><strong>US28</strong> Como treinador, quero consultar o histórico de treinos realizados por um aluno acompanhado, para acompanhar sua evolução e planejar os próximos treinos.</p>
 </div>
@@ -553,7 +553,7 @@
 <summary><span class="sj-requirement-id">RF2414</span><span class="sj-requirement-name">Filtrar exercícios por fundamento</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Could Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador filtre os exercícios da biblioteca de acordo com o fundamento esportivo associado.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve exibir na biblioteca apenas os exercícios do fundamento escolhido pelo treinador, entre os da lista fechada da <a href="../regras_negocio/#rn22">RN22</a>, e permitir limpar o filtro para voltar à lista completa. O filtro pode ser combinado com a pesquisa por nome (<a href="../requisitos/#rf2424">RF2424</a>).</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us31" class="sj-story"><strong>US31</strong> Como treinador, quero filtrar a biblioteca de exercícios por fundamento esportivo, para encontrar rapidamente os movimentos adequados na hora de montar o treino.</p>
 </div>
@@ -585,7 +585,7 @@
 <summary><span class="sj-requirement-id">RF2416</span><span class="sj-requirement-name">Associar erros e orientações</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador associe erros comuns e respectivas orientações corretivas aos exercícios cadastrados.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador reaproveite num exercício pares de erro comum e orientação corretiva já documentados em outros exercícios. O par associado é copiado, então alterações posteriores no exercício de origem não o modificam. Pares sem orientação corretiva não podem ser associados.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us33" class="sj-story"><strong>US33</strong> Como treinador, quero associar erros comuns e orientações aos exercícios cadastrados, para alertar o aluno e evitar que ele cometa as falhas frequentes relacionadas àquele movimento.</p>
 </div>
@@ -635,7 +635,7 @@
 <summary><span class="sj-requirement-id">RF2419</span><span class="sj-requirement-name">Documentar erros e orientações</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador documente os erros comuns dos exercícios e orientações sobre eles.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador cadastre, num exercício da biblioteca, pares de erro comum e orientação corretiva, ambos obrigatórios, com a orientação limitada a 1.000 caracteres. Os pares ficam visíveis ao aluno, somente para leitura, nos exercícios prescritos a ele.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us36" class="sj-story"><strong>US36</strong> Como treinador, quero documentar erros comuns e orientações sobre um exercício, para que o aluno compreenda a execução adequada.</p>
 </div>
@@ -652,7 +652,7 @@
 <summary><span class="sj-requirement-id">RF2420</span><span class="sj-requirement-name">Editar erros e orientações</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite os erros comuns dos exercícios e orientações sobre eles.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador altere ou remova pares de erro comum e orientação de um exercício da biblioteca. A mudança vale para as próximas prescrições; os treinos já prescritos mantêm as orientações da data da prescrição.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us37" class="sj-story"><strong>US37</strong> Como treinador, quero editar os erros comuns e as orientações de um exercício, para corrigir ou atualizar as instruções de execução.</p>
 </div>
@@ -719,7 +719,7 @@
 <summary><span class="sj-requirement-id">RF2424</span><span class="sj-requirement-name">Pesquisar exercício por nome</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador pesquise exercícios da biblioteca pelo nome.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve retornar ao treinador os exercícios da biblioteca cujo nome contenha o termo pesquisado, sem diferenciar maiúsculas e minúsculas e já refletindo cadastros e edições recentes. Quando nenhum exercício corresponde ao termo, o sistema informa a ausência de resultados.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us41" class="sj-story"><strong>US41</strong> Como treinador, quero pesquisar um exercício específico pelo nome, para encontrá-los rapidamente.</p>
 </div>
@@ -744,7 +744,7 @@
 <summary><span class="sj-requirement-id">RF3501</span><span class="sj-requirement-name">Enviar vídeo de execução</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno adicione um vídeo do dispositivo e o envie vinculado a um exercício específico do seu treino.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno selecione um vídeo .mp4 ou .mov de até 60 segundos e 50 MB, confira a prévia no aparelho e o envie vinculado a um exercício do seu treino. Cada tentativa aceita um único vídeo, e treinos &quot;Concluído&quot; não recebem envio.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us42" class="sj-story"><strong>US42</strong> Como aluno, quero mandar um vídeo da execução do exercício, para que o treinador veja como está a minha performance e consiga dar um feedback mais assertivo.</p>
 </div>
@@ -803,13 +803,13 @@
 <summary><span class="sj-requirement-id">RF3604</span><span class="sj-requirement-name">Registrar feedback</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador registre um feedback textual vinculado ao vídeo e ao exercício enviado por um aluno sob seu acompanhamento.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador registre um feedback em texto sobre o vídeo de um aluno da carteira, vinculado à tentativa e ao exercício. A validação ou a devolução do exercício segue o <a href="../requisitos/#rf1215">RF1215</a>. Após o feedback, o vídeo daquela tentativa não pode mais ser substituído nem excluído.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us45" class="sj-story"><strong>US45</strong> Como treinador, quero registrar um feedback textual na mídia do exercício analisado, para que o aluno compreenda os seus erros e acertos de execução.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE3 - CP6</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a> · <a href="../regras_negocio/#rn10">RN10</a> · <a href="../regras_negocio/#rn11">RN11</a> · <a href="../regras_negocio/#rn32">RN32</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a> · <a href="../requisitos_nao_funcionais/#rnf18">RNF18</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a> · <a href="../regras_negocio/#rn10">RN10</a> · <a href="../regras_negocio/#rn11">RN11</a> · <a href="../regras_negocio/#rn32">RN32</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us45">US45</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,67</p></div>
 <div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3501">RF3501</a> · <a href="../requisitos/#rf4805">RF4805</a></p></div>
@@ -820,7 +820,7 @@
 <summary><span class="sj-requirement-id">RF3605</span><span class="sj-requirement-name">Editar feedback</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite um feedback que ele mesmo registrou anteriormente.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador altere o texto de um feedback que registrou, sem deixá-lo vazio. A edição gera uma nova notificação ao aluno (<a href="../requisitos/#rf3607">RF3607</a>), e o aluno não pode editar o feedback.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us46" class="sj-story"><strong>US46</strong> Como treinador, quero modificar um feedback previamente analisado e registrado, para corrigir ou complementar a orientação dada ao aluno.</p>
 </div>
@@ -854,7 +854,7 @@
 <summary><span class="sj-requirement-id">RF3607</span><span class="sj-requirement-name">Notificar aluno sobre feedback</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve notificar o aluno quando um feedback for registrado ou editado pelo treinador para um vídeo enviado por ele.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve exibir um alerta ao aluno quando o treinador registrar ou editar um feedback num vídeo dele. O alerta leva direto ao feedback no exercício correspondente, e só o aluno dono do vídeo o recebe.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us48" class="sj-story"><strong>US48</strong> Como aluno, quero ser notificado no sistema quando o treinador registrar ou editar um feedback, para saber exatamente quando o meu vídeo foi avaliado e visualizá-lo.</p>
 </div>
@@ -871,7 +871,7 @@
 <summary><span class="sj-requirement-id">RF3608</span><span class="sj-requirement-name">Registrar feedback do aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno autenticado registre um feedback em texto livre ligado a um exercício do seu treino, para relatar ao treinador percepções, dúvidas ou desconfortos sentidos na execução. Só o próprio aluno e o treinador podem ver esse feedback.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno autenticado registre um relato em texto livre, de até 1.000 caracteres, sobre um exercício do seu treino, com no máximo um relato por exercício. Só o próprio aluno e o treinador podem ver esse relato. Ele não se confunde com a nota de dificuldade (<a href="../requisitos/#rf1213">RF1213</a>) nem com o feedback do treinador (<a href="../requisitos/#rf3604">RF3604</a>).</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us49" class="sj-story"><strong>US49</strong> Como aluno, quero escrever um feedback em texto sobre um exercício do meu treino, para contar ao treinador como foi a execução, minhas dúvidas e desconfortos e receber orientações mais adequadas.</p>
 </div>
@@ -888,7 +888,7 @@
 <summary><span class="sj-requirement-id">RF3609</span><span class="sj-requirement-name">Editar feedback do aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno autenticado edite um feedback que ele mesmo registrou, enquanto o treino ligado a esse feedback não estiver com o estado &quot;Concluído&quot;.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno altere o relato que escreveu, respeitando o limite de 1.000 caracteres, enquanto o exercício e o treino não estiverem &quot;Concluído&quot;. O relato editado passa a exibir a indicação &quot;editado&quot; e não pode ser excluído.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us50" class="sj-story"><strong>US50</strong> Como aluno, quero editar o feedback que registrei num exercício enquanto o exercício e o treino não estiverem concluídos, para corrigir ou completar o que relatei ao treinador.</p>
 </div>
@@ -905,7 +905,7 @@
 <summary><span class="sj-requirement-id">RF3610</span><span class="sj-requirement-name">Consultar feedback do aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador autenticado consulte, somente para leitura, os feedbacks que os alunos da sua carteira escreveram, ligados aos respectivos exercícios e treinos.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve exibir ao treinador, somente para leitura, o relato que cada aluno da carteira escreveu num exercício, com a indicação &quot;editado&quot; quando houver, inclusive em treinos concluídos.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us51" class="sj-story"><strong>US51</strong> Como treinador, quero consultar os feedbacks que meus alunos escreveram sobre os exercícios, para ajustar as orientações e o planejamento dos próximos treinos.</p>
 </div>
@@ -930,7 +930,7 @@
 <summary><span class="sj-requirement-id">RF4701</span><span class="sj-requirement-name">Consultar alunos acompanhados</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte a lista dos alunos em acompanhamento.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve listar ao treinador os alunos vinculados à sua carteira e permitir abrir o perfil de cada um. Sem alunos, informa que a lista está vazia e exibe o código do treinador para compartilhamento.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us52" class="sj-story"><strong>US52</strong> Como treinador, quero acessar a lista dos alunos acompanhados, para ter ciência de quais alunos estão em acompanhamento.</p>
 </div>
@@ -954,7 +954,7 @@
 <summary><span class="sj-requirement-id">RF4802</span><span class="sj-requirement-name">Consultar próprios dados cadastrais</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno autenticado consulte seus próprios dados cadastrais, sem acessar os dados cadastrais de outro aluno.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve exibir ao aluno autenticado os dados informados no cadastro, sem a senha, e recusar pedidos de consulta aos dados de outro aluno.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us53" class="sj-story"><strong>US53</strong> Como aluno, quero consultar unicamente os meus próprios dados cadastrais, para ter ciência dos dados armazenados e saber se necessitam de correção.</p>
 </div>
@@ -1003,7 +1003,7 @@
 <summary><span class="sj-requirement-id">RF4805</span><span class="sj-requirement-name">Consultar vídeos de alunos</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte os vídeos de execução enviados pelos alunos, no contexto dos respectivos exercícios.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador reproduza os vídeos enviados pelos alunos da carteira, com o exercício, o treino e a data de envio. A tentativa mais recente aparece primeiro, e as anteriores podem ser consultadas.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us56" class="sj-story"><strong>US56</strong> Como treinador, quero consultar os vídeos de execução enviados pelos alunos sob meu acompanhamento, para avaliar tecnicamente a execução de cada exercício de forma assíncrona.</p>
 </div>
@@ -1037,7 +1037,7 @@
 <summary><span class="sj-requirement-id">RF4807</span><span class="sj-requirement-name">Consultar próprio histórico de treinos</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno consulte seu histórico de treinos, sem acessar o histórico de outros alunos.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve listar ao aluno todos os seus treinos, de qualquer planejamento, do mais recente para o mais antigo, com o estado de cada um. No detalhe, mostra por exercício a dificuldade registrada e os feedbacks existentes, sem acesso ao histórico de outros alunos.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us58" class="sj-story"><strong>US58</strong> Como aluno, quero consultar o meu próprio histórico de treinos já realizados, para acessar rotinas antigas e acompanhar a progressão de cargas.</p>
 </div>
@@ -1054,7 +1054,7 @@
 <summary><span class="sj-requirement-id">RF4808</span><span class="sj-requirement-name">Consultar próprios objetivos do aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno consulte os objetivos registrados para ele, sem acessar os objetivos de outros alunos.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve exibir ao aluno os objetivos registrados no seu perfil, na versão mais recente, ou informar que não há objetivos registrados, sem acesso aos objetivos de outros alunos.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us59" class="sj-story"><strong>US59</strong> Como aluno, quero consultar exclusivamente os meus próprios objetivos definidos pelo treinador, para ter ciência de que as rotinas de treino são coerentes com as minhas metas.</p>
 </div>
@@ -1071,7 +1071,7 @@
 <summary><span class="sj-requirement-id">RF4809</span><span class="sj-requirement-name">Consultar próprio planejamento de treinos</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno consulte os treinos planejados para ele, sem acessar o planejamento de outros alunos.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve exibir ao aluno o seu planejamento vigente, com os treinos e o estado e a quantidade de exercícios de cada um. No detalhe do treino, mostra os exercícios com parâmetros, orientações, erros comuns e link do vídeo-base, com os dados da época da prescrição.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us60" class="sj-story"><strong>US60</strong> Como aluno, quero consultar exclusivamente o meu planejamento de treinos vigente, para entender a organização e a sequência dos exercícios prescritos.</p>
 </div>
@@ -1088,7 +1088,7 @@
 <summary><span class="sj-requirement-id">RF4810</span><span class="sj-requirement-name">Consultar perfil de aluno acompanhado</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte as informações de perfil de um aluno em acompanhamento.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve exibir ao treinador o perfil de um aluno da carteira, com os dados cadastrais, os objetivos e o histórico de lesões, sem a senha.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us61" class="sj-story"><strong>US61</strong> Como treinador, quero consultar o perfil completo dos alunos sob minha responsabilidade, para analisar dados pessoais atualizados e embasar prescrição de treinos.</p>
 </div>
@@ -1105,7 +1105,7 @@
 <summary><span class="sj-requirement-id">RF4811</span><span class="sj-requirement-name">Consultar resultados de testes físicos de aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Could Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte os resultados de testes de aptidão física dos alunos sob seu acompanhamento.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve exibir ao treinador o histórico de testes de aptidão física de um aluno da carteira, do mais recente para o mais antigo, com o tipo, a data e o resultado de cada teste.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us62" class="sj-story"><strong>US62</strong> Como treinador, quero consultar o histórico de resultados dos testes de aptidão física de alunos acompanhados, para analisar a evolução esportiva e definir quais os treinos adequados para os próximos ciclos.</p>
 </div>
@@ -1121,7 +1121,7 @@
 <summary><span class="sj-requirement-id">RF4812</span><span class="sj-requirement-name">Aceitar termos de uso e política de privacidade</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve exigir que o usuário aceite os termos de uso e a política de privacidade no cadastro ou no primeiro acesso, registrando a data e a versão aceitas.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve bloquear as funcionalidades até que o usuário aceite a versão vigente dos termos de uso e da política de privacidade, registrando usuário, data e versão. Cada nova versão exige um novo aceite.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us63" class="sj-story"><strong>US63</strong> Como usuário, quero aceitar os termos de uso e a política de privacidade no meu cadastro ou primeiro acesso, para utilizar a plataforma ciente das condições de uso e tratamento de dados.</p>
 </div>
@@ -1137,7 +1137,7 @@
 <summary><span class="sj-requirement-id">RF4813</span><span class="sj-requirement-name">Solicitar exclusão dos próprios dados</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno solicite a exclusão de sua conta e de seus dados pessoais, vídeos e feedbacks, conforme os direitos do titular previstos na LGPD (art. 18).</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno autenticado solicite a exclusão da própria conta. Após a confirmação, o sistema remove ou anonimiza os dados pessoais, vídeos e feedbacks e revoga o acesso, conforme o art. 18 da LGPD.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us64" class="sj-story"><strong>US64</strong> Como aluno, quero solicitar a exclusão da minha conta e dos meus dados pessoais, para encerrar meu vínculo e remover minhas informações da plataforma.</p>
 </div>
