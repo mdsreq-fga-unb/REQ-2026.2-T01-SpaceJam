@@ -3,7 +3,7 @@
 Planejamento e execução do **Space Jam** de **07/09/2026 a 08/12/2026**, organizado em ciclos curtos com abordagem **híbrida** (ciclo de vida **iterativo e incremental** e processo **RAD**). Os ciclos representam períodos de trabalho — não sprints do Scrum.
 
 !!! note "Fonte única, recorte vigente e regra de atualização"
-    - **Marco de planejamento:** o planejamento de **C4 a C11** foi registrado em **12/10/2026**; a passagem do período não comprova execução, que depende de evidências registradas.
+    - **Marco de planejamento:** o planejamento de **C4 á C11** foi registrado em **12/10/2026**; a passagem do período não comprova execução, que depende de evidências registradas.
     - **Escopo do MVP:** definido pela matriz MoSCoW na página do MVP. Registro e consulta de **testes físicos** constavam na previsão do **C6**, mas estão **fora do MVP documental** e não integram o recorte vigente.
     - **Estado dos fluxos (alcançado vs. pendente):** acesso, cadastro, biblioteca de exercícios, perfil, planejamento/execução de treinos, envio/consulta de vídeos e feedback tiveram entregas encaminhadas via PRs nos ciclos **C8 a C10** e ajustes no **C11**, permanecendo sujeitos à verificação de issues/testes, correções pendentes e validação final até **08/12/2026**.
     - **Etapa final e capacidade:** **C12** (24 h estimadas) concentra integração final, testes, homologação assistida com Lucas e *deploy* dentro do prazo **08/12/2026**.
