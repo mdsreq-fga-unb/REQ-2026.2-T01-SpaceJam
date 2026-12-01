@@ -6,17 +6,24 @@ Os registros distinguem preparação, execução, revisão e validação. Um cri
 
 ## Resumo da conferência {#resumo}
 
-**Entrega em revisão.** Os atendimentos abaixo valem para o recorte e a versão indicados. Comprovação parcial mantém o critério pendente; não significa aprovação nem conclusão.
+**#115 · Evidências para revisão.** O registro reúne avaliações de histórias reais, versões, atribuições, resultados dos critérios e encaminhamentos. A US33 tem uma decisão datada de integração.
 
-| Entrega ou histórias | Resultado documentado | O que falta |
+**#116 · Evidências para revisão.** A US35 tem entrega técnica integrada, revisão independente, correção rastreável, retestes e evidência dos critérios aplicáveis à versão examinada.
+
+Os resultados abaixo valem para o recorte e a versão de cada registro.
+
+| Entrega ou histórias | Resultado documentado | Observações |
 | --- | --- | --- |
-| [Análise documental de 08/11](#caso-historico) | DoR histórico registrado para a análise delimitada. No [DoD da análise](#dod-documental), DoD01/03/04 atendidos nesse recorte; DoD06 não se aplica. | DoD02 e DoD05 não atendidos: revisão por integrante diferente do autor e publicação final conferida. |
+| [Análise documental de 08/11](#caso-historico) | DoR histórico registrado para a análise delimitada. No [DoD da análise](#dod-documental), DoD01/03/04 atendidos nesse recorte. A publicação foi conferida no DoD05. DoD06 fora do escopo. | Falta registrar a revisão independente no DoD02 e confirmar a atribuição da conferência do DoD05. |
 | [Backlog/MVP, PR #68, `56497c3` e `b91dd82`](#aplicacao-backlog-mvp) | DoD03 parcialmente comprovado. DoD01/02/04/05/06 não atendidos. Há feedback externo do monitor, que não cumpre DoD02. | Correções de escopo e vínculos, revisão independente da equipe, publicação e confirmações do cliente. |
-| [US01–US05, US30, US38 e US39](#conferencia-iteracao1) | No PDF de DoR01–DoR05: US01 não pronta; US02/03/30/38 prontas nos critérios avaliados; US04/05/39 com os registros e ressalvas indicados. | DoR06 parcialmente comprovado nas oito: estimativas, disponibilidade e responsáveis atuais a conciliar. Decisão inicial coletiva não comprovada; RN16 bloqueia US01. |
+| [US01–US05, US30, US38 e US39](#conferencia-iteracao1) | No PDF de DoR01–DoR05: US01 não pronta; US02/03/30/38 prontas nos critérios avaliados; US04/05/39 com os registros e ressalvas indicados. | Faixas de esforço registradas no Miro. A RN16 era o bloqueio registrado para a US01. |
 | [Frontend de US01–US05, PR #77, `29397dd`](#disponibilidade-historias) | DoD01/03/04 com comprovação parcial; DoD02/05 não atendidos; DoD06 depende do objetivo de validação. Os 54 testes locais usam respostas simuladas. | Integração, critérios de aceitação restantes e revisão independente. As histórias não estão concluídas. |
-| [Upload e desempenho](#conciliacao-rnfs) | Divergências de RNF07/RNF11 e aceites identificadas por versão. | Conciliar obrigatoriedade e condições de medição; não há decisão unilateral ou teste de produto neste registro. |
+| [Upload e desempenho](#conciliacao-rnfs) | Critérios e RNFs conferidos. Os ensaios mediram a barra de progresso e os tempos de carregamento de telas. | Resultados obtidos em ambiente local. |
+| [US36, US55, US56 e US57](#dor-biblioteca-videos) | Conferências retrospectivas de DoR com escopo, cenários e dependências. | A US55 registra DoR02 parcial. |
+| [US62, conferência de 30/11](#dor-us62-pre-construcao) | DoR aplicado a uma história adiada e ainda fora da construção. | O cadastro de testes físicos precisa entrar no planejamento antes da consulta. |
+| [Iteração 4 e conferência de 29/11](#evidencias-iteracao4) | Atribuição das histórias, integração do PR #145 e retestes de correções registrados. | A prontidão e a conclusão são avaliadas no recorte de cada registro. |
 
-**Equipe:** completar os registros de DoR06 e da decisão de início, corrigir Backlog/MVP, executar revisão por integrante diferente do autor e conciliar RNFs/aceites. Após aprovação e merge do PR #74, executar a [conferência do DoD05 no site](#dod05-publicacao). [Consultar encaminhamentos](#pendencias).
+A [conferência do DoD05 no site](#dod05-publicacao) registra a publicação da análise documental. [Consultar o acompanhamento da revisão](#pendencias).
 
 **Cliente:** vincular os retornos de Lucas à versão examinada e confirmar mudanças ainda não cobertas, incluindo consentimento de menores e os compromissos de produto aplicáveis. As atas históricas não aprovam automaticamente os requisitos atuais. [Consultar retornos e limites](#retornos-cliente).
 
@@ -35,7 +42,7 @@ Esse registro de feedback externo não cumpre o DoD02. A revisão exigida deve s
 | DoD02 | Não atendido: o feedback externo do monitor não é revisão independente por integrante da equipe. Após Guilherme realizar os ajustes, outro integrante, diferente do autor, deve revisar a versão e verificar as correções bloqueantes. |
 | DoD03 | Não atendido integralmente: há verificação documental executada e registrada nos achados sobre contagens, requisitos ausentes, capacidade e consentimento. A cobertura das demais verificações de regras, RNFs e vínculos da entrega não está comprovada; o feedback externo não comprova todas elas. |
 | DoD04 | Não atendido: conciliar códigos, responsáveis, escopo, consentimento de menores e a regra de treinador único com as versões dos requisitos. |
-| DoD05 | Não atendido: a versão do Backlog/MVP está disponível no PR #68 para consulta, sem evidência de integração e publicação final. A disponibilização destes registros pelo PR #74 também depende de aprovação, merge, deploy e conferência dos links, conforme o procedimento abaixo. |
+| DoD05 | Não atendido: a versão do Backlog/MVP está disponível no PR #68 para consulta, sem evidência de integração e publicação final. O [registro publicado pelo PR #74](#dod05-publicacao) contém a análise documental. A publicação desse registro cobre um artefato distinto do Backlog/MVP. |
 | DoD06 | Não atendido para apresentar este recorte como validado pelo cliente: os comentários apontam decisões de escopo sem retorno da versão examinada vinculado. As atas anteriores não confirmam automaticamente as mudanças posteriores. |
 
 **Registro necessário após os ajustes de Guilherme:** nome do integrante revisor, data, versão ou commit examinado, apontamentos, correções verificadas e resultado. Não há revisão de equipe concluída atribuída ao monitor.
@@ -71,10 +78,10 @@ O registro de preparação datado de 08/11 informa que antecedeu o levantamento.
 | DoD02 | Não atendido: falta integrante diferente do autor conferir a versão, registrar os apontamentos e verificar as correções bloqueantes. Feedback externo do monitor não substitui essa revisão. |
 | DoD03 | Atendido para a análise: trechos, códigos e vínculos confrontados com as fontes preservadas. A integridade das 16 fontes e do diff foi reconferida em 16/11. Não houve teste do produto. |
 | DoD04 | Atendido no recorte histórico: fontes por versão e códigos da época preservados. A consolidação dos demais documentos continua separada. |
-| DoD05 | Não atendido: o [PR #74](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/74) permite revisão e foi consultado pelo monitor, mas ainda faltam aprovação e merge em `docs`, deploy bem-sucedido, conferência manual dos três links publicados e registro da data e do commit. [Consultar os passos após o merge](#dod05-publicacao). |
+| DoD05 | Publicação e disponibilidade conferidas. O PR #74 foi integrado em `docs`, o deploy foi concluído e os três destinos foram verificados em 27/11. O registro ainda precisa identificar a atribuição da conferência. [Evidência de publicação](#dod05-publicacao). |
 | DoD06 | Não se aplica à análise delimitada: ela não altera compromissos nem apresenta requisitos como validados. Qualquer decisão posterior de escopo exige o retorno pertinente. |
 
-**Resultado:** entrega documental executada, com conclusão pelo DoD pendente de revisão e disponibilidade. A existência deste registro não comprova aprovação da equipe ou aceite do cliente.
+**Resultado:** análise executada e publicação conferida. A conclusão pelo DoD depende da revisão independente e do registro de quem conferiu a publicação.
 
 ## Conferência atual {#conferencia-atual}
 
@@ -108,7 +115,7 @@ A [conferência encaminhada por Thiago em 16/11](arquivos/conferencia-dor-iterac
 
 DoR06 exige responsável e estimativa de esforço do item compatível com a disponibilidade na iteração; não exige uma unidade específica nem necessariamente horas. O [Backlog consultado](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/56497c32cbe6d376ef5093123a666d477c744e29/docs/backlog.md) contém responsáveis previstos que precisam ser conciliados com a divisão atual. A [planilha de avaliações](https://docs.google.com/spreadsheets/d/1NsXu36v7VtNlYdEkkLuny1TRThPGN5gy7tsmaVyjv-Y/edit#gid=0) possui notas de esforço e de critério técnico, mas ainda usa requisitos antigos: por exemplo, RF01102 significa login genérico, não o cadastro de treinador do RF1102 atual. Não transferir as notas automaticamente; confirmar item, versão, executor e capacidade. CT não substitui a estimativa de esforço.
 
-Na [área de DoR/DoD do Miro](https://miro.com/app/board/uXjVHrFoSVo=/?moveToWidget=3458764686745506649), o exemplo consultado continua identificado como ilustrativo. A consulta somente leitura de 16/11 foi ampliada às oito histórias da Iteração 1, às tabelas de histórias, esforço e MVP e aos quadros de tarefas, conforme as fontes e limites da complementação abaixo. O PDF original agora está disponível; continuam faltando dados atuais de esforço e capacidade por item.
+Na [área de DoR/DoD do Miro](https://miro.com/app/board/uXjVHrFoSVo=/?moveToWidget=3458764686745506649), o exemplo consultado continua identificado como ilustrativo. A consulta somente leitura de 16/11 foi ampliada às oito histórias da Iteração 1, às tabelas de histórias, esforço e MVP e aos quadros de tarefas, conforme as fontes e limites da complementação abaixo. O PDF original e as faixas de esforço agora estão vinculados. Falta comprovar a compatibilidade com a capacidade por item.
 
 Uma tarefa delimitada de interface pode avançar com campos e validações definidos, sem inventar contratos. Essa preparação não cumpre o DoR da história integrada nem cria uma decisão coletiva de início.
 
@@ -138,7 +145,7 @@ As ressalvas e marcações das páginas 8–9 permanecem no original. A marcaç�
 #### Fontes para complementar DoR06
 
 - **F1 — Proposta de planejamento em revisão:** [Backlog do PR #68, linhas 53–67](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/56497c32cbe6d376ef5093123a666d477c744e29/docs/backlog.md#L53-L67). Há nomes por RF e frente, mas não estimativa por item; a distribuição diverge da divisão atual informada para o frontend.
-- **F2 — Miro, consulta somente leitura em 16/11:** [Iteração 1, 09 a 16/nov](https://miro.com/app/board/uXjVHrFoSVo=/?moveToWidget=3458764690472698622), com setup e oito cartões de US; [histórias](https://miro.com/app/board/uXjVHrFoSVo=/?moveToWidget=3458764690194521193), com código, descrição e RNFs; [escala de esforço](https://miro.com/app/board/uXjVHrFoSVo=/?moveToWidget=3458764685043486898), com níveis 1–5; [entregas](https://miro.com/app/board/uXjVHrFoSVo=/?moveToWidget=3458764686839425108), com responsáveis por documentos e estimativas vazias nos registros examinados. Os cartões da iteração não exibiram executor ou estimativa. A escala sozinha não atribui uma nota a cada US. Não foram localizados dados de disponibilidade por executor nesses recortes; isso não afirma que inexistam em toda a conta.
+- **F2 — Miro, consulta somente leitura em 16/11:** [Iteração 1, 09 a 16/nov](https://miro.com/app/board/uXjVHrFoSVo=/?moveToWidget=3458764690472698622), com setup e oito cartões de US; [histórias](https://miro.com/app/board/uXjVHrFoSVo=/?moveToWidget=3458764690194521193), com código, descrição e RNFs; [escala de esforço](https://miro.com/app/board/uXjVHrFoSVo=/?moveToWidget=3458764685043486898), com níveis 1–5; [entregas](https://miro.com/app/board/uXjVHrFoSVo=/?moveToWidget=3458764686839425108), com responsáveis por documentos e estimativas vazias nos registros examinados. Os cartões da iteração trazem o código e o nome, sem executor ou nota de esforço. Na consulta de 30/11, a [matriz de valor e esforço no mesmo quadro](https://miro.com/app/board/uXjVHrFoSVo=/) mostrou as oito histórias da Iteração 1 no quadrante de valor maior que 3 e esforço menor que 3. A escala define os níveis 1 e 2 como muito baixo e baixo. A matriz permite vincular essa faixa a cada história. O [cronograma](cronograma.md#623-capacidade-e-risco-por-ciclo) registra a capacidade planejada de 84 h da equipe por ciclo semanal. Essa é a estimativa de capacidade coletiva do ciclo.
 - **F3 — Reunião de 16/11:** a [referência à fonte completa e aos minutos conferidos](#fonte-reuniao) indica como consultar a gravação e a transcrição no ambiente institucional, com as permissões existentes. O documento fornecido foi conferido pelo SHA-256 `759a33f7983810ba7f3c3f2728d0f4f486512931a04e3416b10e666c9a092550`. A leitura continua parcial para atribuição formal por item e decisão inicial, sem validação integral pelo áudio.
 - **F4 — Execução disponível:** [PR #77, frontend de US01–US05](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/77), em `29397dd`, e [commit de Thiago na branch de US30](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/ac1c207ea8cde6d5981649e23bcca7f67e1ad1f4), com alterações no backend. Identificam contribuição e versão, não a atribuição formal no planejamento nem o atendimento do DoD.
 
@@ -150,16 +157,16 @@ A divisão comunicada entre Luiz, no acesso, e Júlia, na biblioteca, precisa se
 
 | US | Responsável: registro e alcance | Estimativa | Disponibilidade | Evidência | Situação do DoR06 |
 | --- | --- | --- | --- | --- | --- |
-| US01 | F1: Thiago (Back) / Anderson (Front), distribuição a conciliar. Luiz identificado no Front por F3/F4; backend de cadastro relatado por Guilherme, sem atribuição individual conciliada. | Não localizada para a versão atual. | Janela da iteração registrada; capacidade individual não localizada. | F1–F4. | Parcialmente comprovada; não atendido integralmente. |
-| US02 | F1: Guilherme (Back) / Júlia (Front), distribuição a conciliar. Luiz identificado no Front por F3/F4; relato de Guilherme abrange cadastro/login. | Não localizada para a versão atual. | Capacidade individual não localizada. | F1–F4. | Parcialmente comprovada; não atendido integralmente. |
-| US03 | F1: Guilherme (Back) / Júlia (Front), distribuição a conciliar. Luiz identificado no Front por F3/F4; responsável atual da revogação a confirmar. | Não localizada para a versão atual. | Capacidade individual não localizada. | F1–F4. | Parcialmente comprovada; não atendido integralmente. |
-| US04 | F1: Guilherme (Back) / Paulo (Front), distribuição a conciliar. Luiz identificado no Front por F3/F4; relato de Guilherme abrange cadastro/login. | Não localizada para a versão atual. | Capacidade individual não localizada. | F1–F4. | Parcialmente comprovada; não atendido integralmente. |
-| US05 | F1: Thiago (Back) / Luiz (Front). Front de Luiz identificado; backend a conciliar com o relato de Guilherme sobre cadastro/login. | Não localizada para a versão atual. | Capacidade individual não localizada. | F1–F4. | Parcialmente comprovada; não atendido integralmente. |
-| US30 | F1: Thiago (Back) / Anderson (Front). Há atividade de Thiago no Back em F4; Júlia foi indicada para a biblioteca na divisão comunicada, a vincular ao item. | Não localizada para a versão atual. | Capacidade individual não localizada. | F1/F2/F4; divisão comunicada. | Parcialmente comprovada; não atendido integralmente. |
-| US38 | F1: Guilherme (Back) / Paulo (Front). Distribuição a conciliar com Júlia no Front da biblioteca; atribuição atual por item não localizada. | Não localizada para a versão atual. | Capacidade individual não localizada. | F1/F2; divisão comunicada. | Parcialmente comprovada; não atendido integralmente. |
-| US39 | F1: Thiago (Back) / Luiz (Front). Distribuição a conciliar com Júlia no Front da biblioteca; atribuição atual por item não localizada. | Não localizada para a versão atual. | Capacidade individual não localizada. | F1/F2; divisão comunicada. | Parcialmente comprovada; não atendido integralmente. |
+| US01 | F1: Thiago (Back) / Anderson (Front), distribuição a conciliar. Luiz identificado no Front por F3/F4; backend de cadastro relatado por Guilherme, sem atribuição individual conciliada. | Faixa 1–2 no Miro (F2). | Janela da iteração registrada; capacidade individual não localizada. | F1–F4. | Parcialmente comprovada; não atendido integralmente. |
+| US02 | F1: Guilherme (Back) / Júlia (Front), distribuição a conciliar. Luiz identificado no Front por F3/F4; relato de Guilherme abrange cadastro/login. | Faixa 1–2 no Miro (F2). | Capacidade individual não localizada. | F1–F4. | Parcialmente comprovada; não atendido integralmente. |
+| US03 | F1: Guilherme (Back) / Júlia (Front), distribuição a conciliar. Luiz identificado no Front por F3/F4; responsável atual da revogação a confirmar. | Faixa 1–2 no Miro (F2). | Capacidade individual não localizada. | F1–F4. | Parcialmente comprovada; não atendido integralmente. |
+| US04 | F1: Guilherme (Back) / Paulo (Front), distribuição a conciliar. Luiz identificado no Front por F3/F4; relato de Guilherme abrange cadastro/login. | Faixa 1–2 no Miro (F2). | Capacidade individual não localizada. | F1–F4. | Parcialmente comprovada; não atendido integralmente. |
+| US05 | F1: Thiago (Back) / Luiz (Front). Front de Luiz identificado; backend a conciliar com o relato de Guilherme sobre cadastro/login. | Faixa 1–2 no Miro (F2). | Capacidade individual não localizada. | F1–F4. | Parcialmente comprovada; não atendido integralmente. |
+| US30 | F1: Thiago (Back) / Anderson (Front). Há atividade de Thiago no Back em F4; Júlia foi indicada para a biblioteca na divisão comunicada, a vincular ao item. | Faixa 1–2 no Miro (F2). | Capacidade individual não localizada. | F1/F2/F4; divisão comunicada. | Parcialmente comprovada; não atendido integralmente. |
+| US38 | F1: Guilherme (Back) / Paulo (Front). Distribuição a conciliar com Júlia no Front da biblioteca; atribuição atual por item não localizada. | Faixa 1–2 no Miro (F2). | Capacidade individual não localizada. | F1/F2; divisão comunicada. | Parcialmente comprovada; não atendido integralmente. |
+| US39 | F1: Thiago (Back) / Luiz (Front). Distribuição a conciliar com Júlia no Front da biblioteca; atribuição atual por item não localizada. | Faixa 1–2 no Miro (F2). | Capacidade individual não localizada. | F1/F2; divisão comunicada. | Parcialmente comprovada; não atendido integralmente. |
 
-Os nomes previstos em F1 são comprovados como conteúdo daquela versão; sua vigência atual não foi presumida. CT e quadrante de priorização não substituem a estimativa. Notas dos RFs antigos dependem de correspondência de código e escopo antes de serem usadas. Não se exige unidade em horas. O calendário de 09–16/nov e o relato de que as atividades caberiam no prazo não demonstram a capacidade individual nem a compatibilidade da soma dos itens com o ciclo.
+Os nomes previstos em F1 são comprovados como conteúdo daquela versão; sua vigência atual não foi presumida. O quadrante fornece a faixa de esforço. A compatibilidade dessa faixa com a capacidade por executor ainda precisa de registro. CT mede critério técnico. Notas dos RFs antigos dependem de correspondência de código e escopo antes de serem usadas. Não se exige unidade em horas. O calendário de 09–16/nov e o relato de que as atividades caberiam no prazo não demonstram a capacidade individual nem a compatibilidade da soma dos itens com o ciclo.
 
 #### Decisão de início e encaminhamento localizado
 
@@ -167,7 +174,13 @@ A transcrição F3 contém um encaminhamento identificável de **continuidade**:
 
 Esse trecho não é a decisão inicial de liberar coletivamente as oito histórias. O PDF comprova uma avaliação documental existente; a divisão de tarefas e o código publicado comprovam outros fatos. Nenhuma dessas fontes foi tratada isoladamente como aprovação coletiva ou como dispensa do DoR06.
 
-**Relato posterior de Thiago, informado em 16/11:** ele e Guilherme decidiram informalmente iniciar a implementação, sem registro formal contemporâneo dessa decisão. O relato não identifica a data original, o conjunto de histórias liberado nem o tratamento dos bloqueios. Ele foi acrescentado como relato posterior, sem comprovar aprovação coletiva ou completar o DoR06. A regularização do planejamento e qualquer decisão atual de continuidade devem manter a data real, os responsáveis, as estimativas e as condições ainda pendentes.
+**Relato posterior de Thiago, informado em 16/11:** ele e Guilherme decidiram informalmente iniciar a implementação, sem registro formal contemporâneo dessa decisão. O relato não identifica a data original, o conjunto de histórias liberado nem o tratamento dos bloqueios. Ele foi acrescentado como relato posterior, sem comprovar aprovação coletiva ou completar o DoR06.
+
+#### Comprovação de prontidão por história {#comprovacao-dor06}
+
+O PDF de 16/11 reúne os resultados de DoR01 a DoR05 das oito histórias. O Miro registra a faixa de esforço por história e a reunião registra a continuidade no recorte de cadastro e login.
+
+Para a US01, o bloqueio de cadastro de menores adotado em 24/11 documenta um encaminhamento posterior. [Alteração integrada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/ba3be2019b8060830419407406159bc2e54f5fa1) · [RN16](regras_negocio.md#rn16)
 
 ### Fonte completa da reunião de 16/11 {#fonte-reuniao}
 
@@ -185,16 +198,46 @@ Em 16/11/2026, às 19h35 de Brasília, foi recuperada uma exportação oficial c
 
 ### RF3501 — conciliação de upload e desempenho {#conciliacao-rnfs}
 
-RF3501/US42 possui aceites na versão consultada, mas a conciliação de seus compromissos continua pendente, inclusive no [comentário de revisão do PR #70](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/70#issuecomment-6926600139).
+A conferência compara os aceites de RF3501/US42 com as metas discutidas no [comentário de revisão do PR #70](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/70#issuecomment-6926600139).
 
 | Relação nas fontes identificadas | Divergência e encaminhamento |
 | --- | --- |
-| RNF07 / US42 CA02, em `c0c9822` | RNF07 é evolutivo e exige progresso de 1% a 99%, término em 100% e confirmação em até 1 s. O aceite já exige barra de 1% a 99%. Definir o piso obrigatório do incremento e a conclusão do indicador; alinhar classificação e aceite. |
-| RNF11 / US21 CA01 e US51 CA04, em `c0c9822` | Os aceites exigem cinco segundos; RNF11 é evolutivo e especifica Fast 4G, até 50 requisições simultâneas, p95 e zero erros 5xx. Conciliar obrigatoriedade, abrangência e condições de medição. |
-| Condição de carga de RNF11 | A declaração usa 50 requisições simultâneas; o último item do checklist menciona 50 req/s. São condições diferentes, a corrigir pelo responsável. |
+| RNF07 / US42 CA02, em `c0c9822` | RNF07 é evolutivo e exige progresso de 1% a 99%, término em 100% e confirmação em até 1 s. O aceite já exige barra de 1% a 99%. O CA e a RNF descrevem condições diferentes para o indicador. |
+| RNF11 / US21 CA01 e US51 CA04, em `c0c9822` | Os aceites exigem cinco segundos; RNF11 é evolutivo e especifica Fast 4G, até 50 requisições simultâneas, p95 e zero erros 5xx. O CA estabelece o prazo e a RNF descreve as condições do ensaio. |
+| Condição de carga de RNF11 | A declaração usa 50 requisições simultâneas; o último item do checklist menciona 50 req/s. São condições diferentes. Na versão atual, o checklist de RNF10 foi alinhado às 50 requisições simultâneas já previstas na descrição e na métrica. |
 | Correspondência de versões | O desempenho é RNF11 no PR #70, mas RNF10 na branch `36dce72`, onde RNF11 trata da integridade da biblioteca. Conciliar os vínculos; manter RNF11 nas fontes históricas de 08/11. |
 
-**Responsáveis a consultar:** Anderson, Thiago e Guilherme, nas frentes de RNFs, requisitos e planejamento. Quando a decisão mudar o comportamento ou o nível de serviço combinado, confirmar com Lucas. Não foi escolhida unilateralmente uma meta, retirado um aceite ou executado teste de upload/carga. O DoR completo de RF3501 também depende de recursos, contratos, responsáveis e esforço identificados.
+**Conferência de 30/11.** O [CA02 da US42](criterios_aceitacao.md#ca-us42-02) exige a barra de 1% a 99% enquanto o vídeo é enviado. A [RNF07](requisitos_nao_funcionais.md#rnf07) detalha o ensaio em redes 3G/4G e a confirmação em até 1 segundo após o término do envio. Os [CAs da US21](criterios_aceitacao.md#ca-us21-01) e da [US51](criterios_aceitacao.md#ca-us51-04) pedem carregamento em até 5 segundos. A [RNF10](requisitos_nao_funcionais.md#rnf10) especifica carregamento completo em Fast 4G com até 50 requisições simultâneas, p95 de até 5 segundos e zero erros 5xx. Os CAs e a classificação dos RNFs são os da versão consultada.
+
+O [PR #146](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/146) registra progresso durante o envio real de um arquivo de teste. O [ensaio local abaixo](#ensaio-local-rnf07-rnf10) complementa essa evidência. A [RNF12](requisitos_nao_funcionais.md#rnf12) já classifica armazenamento privado, transporte TLS e acesso controlado como obrigatórios no MVP. O PR registra armazenamento privado e acesso com URL temporária. A configuração do ambiente de entrega e a exclusão efetiva de mídia precisam de verificação própria.
+
+**Responsáveis a consultar:** Anderson, Thiago e Guilherme, nas frentes de RNFs, requisitos e planejamento. Quando a decisão mudar o comportamento ou o nível de serviço combinado, confirmar com Lucas. As metas e os aceites vigentes permanecem registrados. As medições do upload e da carga devem indicar o ambiente e as condições usadas. O DoR completo de RF3501 também depende de recursos, contratos, responsáveis e esforço identificados.
+
+#### Ensaio local de upload e carregamento em 30/11 {#ensaio-local-rnf07-rnf10}
+
+Foi usado o build de produção de [`12dc3db`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/12dc3db7d18147724d462c28b7da35db7ab0d2d8), com Chrome, API Django, SQLite e dados fictícios. O perfil do treinador tinha 10 planejamentos anteriores, com três treinos de cinco exercícios em cada um. O tempo de tela inclui a navegação, a exibição do conteúdo esperado e o carregamento das fontes.
+
+| Verificação | Resultado |
+| --- | --- |
+| US21 CA01 · Abrir os planejamentos anteriores e consultar os treinos de um deles | Oito aberturas em rede emulada de 9 Mb/s de download, 1,5 Mb/s de upload e 60 ms de latência. Máximo de **1,338 s**. |
+| US51 CA04 · Abrir o treino concluído e ler o feedback do aluno | Oito aberturas nas mesmas condições. Máximo de **1,203 s**. |
+| US21 e US51 sob carga no mesmo ensaio | Três aberturas por fluxo com 50 clientes locais repetindo consultas até a tela renderizar. Máximos de **2,710 s** (US21) e **1,861 s** (US51). As 1867 consultas do gerador de carga retornaram HTTP 200. |
+| Lote separado de 50 consultas à API | **50 respostas HTTP 200**, com p95 de **0,356 s** nas rotas de lista, detalhe do planejamento e detalhe do treino. |
+| US42 CA02 e RNF07 · Enviar um MP4 sintético de cerca de 2 MiB | Com rede emulada de 4 Mb/s de download, 1,5 Mb/s de upload e 100 ms de latência, foram observadas atualizações durante a transferência até **99%**. A API confirmou o envio com HTTP 201 e a mensagem **Vídeo enviado** apareceu **0,398 s** após o fim da transferência. |
+
+O envio usou armazenamento de teste local. A interface manteve a barra em 99% durante a confirmação e voltou ao exercício com a mensagem de sucesso. Na versão `12dc3db`, a passagem visual para **100%** prevista na RNF07 divergia do [comportamento implementado](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/12dc3db7d18147724d462c28b7da35db7ab0d2d8/frontend/src/features/videos/EnviarVideoPage.tsx#L391-L405). Os tempos medidos descrevem o ambiente local. A infraestrutura usada nesse ensaio foi local.
+
+**Suítes complementares.** Os 17 testes de API da associação da US33 passaram na mesma versão, incluindo a recusa de par sem orientação. Nas duas suítes de frontend executadas, 25 testes passaram e um falhou. No cenário de exercício devolvido, o botão **Enviar nova tentativa** apareceu e o texto do aviso estava diferente do esperado pelo [teste](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/12dc3db7d18147724d462c28b7da35db7ab0d2d8/frontend/tests/us42-envio-video.test.tsx#L112-L121).
+
+#### Reteste da confirmação de upload e do aviso de devolução {#reteste-upload-confirmado}
+
+No [commit `017017f`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/017017f68c2b99122caed5068a1ffc6f7351913d), a barra fica em **99%** enquanto a API confirma o envio e mostra **100%** com a mensagem **Envio confirmado** quando recebe a resposta de sucesso. O estado fica visível por 600 ms antes do retorno automático ao exercício.
+
+Em 30/11, no Chrome com rede emulada, API Django e armazenamento de teste local, os 100% apareceram **0,172 s** depois do fim da transferência no primeiro envio (HTTP 201) e **0,208 s** na substituição com tela emulada de celular (HTTP 200). As duas medições ficaram abaixo de 1 segundo. Os tempos correspondem a esse ambiente de teste.
+
+O aviso do exercício devolvido foi corrigido no [PR #151](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/151). Na base `7eb596f`, o teste que antes falhava passou. No Chrome, o exercício devolvido mostrou a explicação de que o vídeo anterior permanece no histórico e o link **Enviar nova tentativa**.
+
+No commit da confirmação, passaram 460 testes de frontend, com 13 ignorados. Lint e build de produção passaram.
 
 ### Retornos do cliente e DoD06 {#retornos-cliente}
 
@@ -212,7 +255,7 @@ Não foi localizada uma relação completa de requisitos atuais confirmados por 
 
 ### Disponibilidade e estado das histórias {#disponibilidade-historias}
 
-O [PR #74](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/74) disponibiliza esta contribuição desde 16/11, às 12h59 de Brasília; o [comentário do Heitor](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/74#issuecomment-6926601650), às 16h20, comprova a consulta. Isso comprova disponibilidade para revisão, sem atender ao DoD05. Conforme a orientação posterior do monitor, a entrega documental depende de aprovação e merge em `docs`, deploy bem-sucedido e conferência manual dos links publicados, com data e commit registrados.
+O [PR #74](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/74) disponibilizou este registro para revisão em 16/11 e foi integrado a `docs` em 17/11. A [conferência de publicação](#dod05-publicacao) apresenta o resultado dessa entrega documental. A situação das histórias abaixo tem evidências próprias.
 
 Nenhuma das cinco histórias foi declarada concluída. Em US01/US02 faltam persistência, códigos, unicidade e termos; o consentimento de menores em RN16 precisa ser conciliado com RF4814, atualmente fora do MVP. US03 não comprova revogação no servidor. US04/US05 precisam de destinos, termos e permissões integrados; US05 ainda depende da API por e-mail.
 
@@ -222,32 +265,121 @@ Para o DoD das histórias, DoD01/DoD03/DoD04 têm comprovação parcial; DoD02 e
 
 ### Conferência do DoD05 após o merge {#dod05-publicacao}
 
-**Situação atual: Não atendido.** O procedimento abaixo registra a orientação do monitor para esta entrega documental; não altera o critério oficial. Nenhuma etapa futura foi marcada como executada.
+**Publicação e disponibilidade verificadas.** A conferência abrangeu o registro de aplicação de DoR/DoD e seus anexos. A revisão independente do artefato permanece pendente no DoD02.
 
-| Etapa | Evidência necessária | Estado |
+| Etapa | Resultado | Evidência |
 | --- | --- | --- |
-| Aprovação e merge do PR #74 em `docs` | Aprovação registrada e commit integrado. | Pendente. |
-| Deploy da documentação | Execução bem-sucedida da publicação correspondente à versão integrada, com referência à execução e ao commit. | Pendente. |
-| Conferência manual no site | Abrir a página de aplicação, o PDF e o JSON publicados; conferir carregamento e correspondência com a versão integrada. | Pendente. |
-| Registro da conferência | Data e hora de Brasília, responsável, commit de `docs`, commit publicado quando distinto, execução do deploy e resultado de cada link. Registrar e corrigir falhas antes de concluir. | Pendente. |
+| Integração em `docs` | PR #74 mesclado em 17/11/2026 no commit `9ad209c`. | [PR #74](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/74) |
+| Deploy | Job `deploy` concluído com sucesso em 17/11/2026. | [Execução 44029779749](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/actions/runs/44029779749) |
+| Conferência no site | Em 27/11/2026 às 20h35, no horário de Brasília, abriram a página, o PDF e o JSON. Os anexos coincidiram byte a byte com `docs` em `be5c5f4`. | [Página](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/aplicacao_dor_dod/) · [PDF](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/arquivos/conferencia-dor-iteracao1-2026-11-16.pdf) · [JSON](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/arquivos/verificacao-interface-2026-11-16.json) · [Versão publicada `c7cc80c`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/c7cc80c3ba907ca78e978676c220c6b8332890d5) |
+| Atribuição da conferência | Pendente de confirmação no registro interno. | A data, os destinos e as versões constam acima. |
 
-**Destinos para abrir após o deploy:** os links abaixo são alvos da conferência futura, não evidência de publicação desta contribuição.
+A conferência se refere à entrega documental do PR #74. A aplicação do DoD ao Backlog/MVP segue em [registro próprio](#aplicacao-backlog-mvp).
 
-- [Página de aplicação do DoR/DoD](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/aplicacao_dor_dod/).
-- [PDF da avaliação da Iteração 1](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/arquivos/conferencia-dor-iteracao1-2026-11-16.pdf).
-- [JSON de evidências da interface](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/arquivos/verificacao-interface-2026-11-16.json).
+## Evidências da Iteração 4 e conferência de 29/11/2026 {#evidencias-iteracao4}
 
-O build e a conferência locais não substituem a execução do deploy nem a abertura manual desses destinos publicados. A integração do PR #74 não integra automaticamente o Backlog/MVP do PR #68 nem conclui o DoD desses artefatos.
+### #115 · Prontidão para construção {#dor-iteracao4-115}
 
-### Pendências para concluir as issues {#pendencias}
+O registro de conformidade da dupla, compartilhado em 28/11, relaciona escopo, códigos, critérios, regras e dependências para DoR01 a DoR05. A conferência de 29/11 vinculou esse registro às fichas de aceite e à atribuição exibida no acompanhamento da equipe. [Issue #115](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/115) · [Planilha de acompanhamento, USs da Iteração 4](https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRt8Ud_3TcOtCYKyHtc/edit#gid=0&range=O10:S14)
 
-| Pendência | Encaminhamento |
+| História | Recorte documentado no DoR01–DoR05 |
 | --- | --- |
-| Avaliação e decisão de início da Iteração 1 | PDF original localizado e vinculado, preservando DoR01–DoR05. Falta identificar os commits das fontes dele. Thiago relata posteriormente início informal com Guilherme, sem registro formal contemporâneo; a transcrição comprova continuidade, não liberação coletiva. A equipe precisa registrar o planejamento e a decisão atual com data real, sem reconstruir aprovação anterior. |
-| DoR06 dos oito itens | Conferência parcial acima: conciliar nomes do Backlog com a divisão atual, vincular estimativa por US e demonstrar compatibilidade com a capacidade. Thiago/executores: fornecer o registro existente ou completar o planejamento com a data real. |
-| DoD02 e correções do Backlog/MVP | Guilherme: corrigir os achados. Outro integrante, diferente do autor: registrar nome, data, versão/commit, apontamentos, correções verificadas e resultado. O monitor fornece feedback externo e não substitui essa revisão. |
-| Confirmações de requisitos | Lucas e participantes: vincular retornos por versão; confirmar mudanças não abrangidas pelas atas anteriores. |
-| Upload e desempenho | Anderson, Thiago e Guilherme: conciliar RNFs, aceites e recorte, com decisão registrada. |
-| DoD05 da entrega documental | Após aprovação e merge do PR #74 em `docs`: confirmar deploy bem-sucedido, conferir manualmente página, PDF e JSON no site e registrar data, responsável e commit. Até lá, Não atendido. |
+| [US12 · RF1212](criterios_aceitacao.md#ca-us12) | Consulta da nota por exercício prescrito. Depende do registro da nota e do item de treino. |
+| [US13 · RF1213](criterios_aceitacao.md#ca-us13) | Registro de nota de 1 a 5 por exercício prescrito, com bloqueio após conclusão do treino. |
+| [US14 · RF1214](criterios_aceitacao.md#ca-us14) | Edição de nota existente, com o mesmo bloqueio após conclusão. |
+| [US51 · RF3610](criterios_aceitacao.md#ca-us51) | Consulta do feedback do aluno e indicação de edição. Depende dos registros de criação e edição do feedback. |
+| [US64 · RF4813](criterios_aceitacao.md#ca-us64) | Exclusão pelo titular aluno com autenticação, confirmação e protocolo. O aceite de remoção de mídias depende da integração com o fluxo de vídeo. |
 
-As issues #59 e #60 continuam abertas enquanto faltarem essas comprovações. As pendências não impedem publicar correções factuais já verificadas, mas impedem declarar o DoR/DoD integralmente cumprido.
+**DoR06 parcialmente comprovado nas cinco histórias.** A planilha atribui US12, US13, US14, US51 e US64 a Guilherme e Luiz e registra o estado “Concluída”, na fase “Validação”. Ela documenta a atribuição e a situação em 29/11. Na matriz consultada em 30/11, US12, US13, US14 e US51 estão na faixa de esforço 1–2 e US64 na faixa 3–5. O CT de 1,60 informado para a US51 é critério técnico. [Acordo de DoR](dor_dod.md)
+
+**Conferência de 30/11.** O Backlog proposto no #152 materializa a atribuição das cinco histórias e as registra em validação. Nessa proposta, US12, US13 e US14 aparecem na Iteração 4 e US51 e US64 aparecem na Iteração 5. Já os PRs de frontend e backend abrangem as cinco histórias na mesma integração. A diferença de agrupamento fica registrada com as respectivas fontes. As aberturas dos PRs em 27/11 (frontend) e 28/11 (backend) datam a apresentação do trabalho para integração. [Backlog proposto no #152](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/0867a332281ad3ac499cf259cbdf64e55d55ac15/docs/backlog.md#L126-L151) · [Frontend #139](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/139) · [Backend #144](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/144)
+
+O [calendário proposto no #153](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/153) vincula o Backlog e o MVP ao cronograma C8–C12. Use as datas como referência do planejamento. As datas dos PRs e os registros da planilha documentam os momentos observados de apresentação para integração. A decisão abaixo pertence à etapa de integração da US33.
+
+### #115 · Decisão de integrar a US33 {#dor-us33-integracao}
+
+Em 27/11/2026, Thiago comunicou a conclusão do backend e autorizou Luiz a iniciar a integração da US33. O recorte partiu da prévia do frontend em `3d4b842` e do contrato da API em `8c7f3e3`. A conferência de 30/11 reúne os registros da decisão e da implementação. [Frontend #140](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/140) · [Backend #141](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/141)
+
+| Critério | O que estava definido para a integração |
+| --- | --- |
+| DoR01 | [RF2416/US33](requisitos.md#rf2416) identifica o treinador e o objetivo de associar pares de erro e orientação a um exercício cadastrado. |
+| DoR02 | RF2416 está no MVP, com prioridade Must Have. Os PRs #140, #141 e #143 identificam a associação no recorte da Iteração 4. |
+| DoR03 | Os [CAs da US33](criterios_aceitacao.md#ca-us33) cobrem a exibição ao aluno, a orientação obrigatória, vários pares e o acesso restrito. O contrato do #141 permite verificar a cópia independente e a atualização da lista após salvar. |
+| DoR04 | O #141 define que cada par é copiado para o exercício de destino, a seleção só admite orientação preenchida e somente o treinador pode associar. A confirmação da cópia independente com o cliente ficou para a validação. [RN14](regras_negocio.md#rn14) · [RNF08](requisitos_nao_funcionais.md#rnf08) · [RNF14](requisitos_nao_funcionais.md#rnf14) |
+| DoR05 | O frontend identificou a dúvida sobre a origem dos pares no #140. O #141 definiu a busca de pares e a associação sobre a estrutura existente. O #143 integrou os dois, preservando as orientações na prescrição (RN23). |
+| DoR06 | Thiago entregou o backend e Luiz assumiu o frontend e a integração. O [quadrante de valor e esforço no Miro](https://miro.com/app/board/uXjVHrFoSVo=/) situa a US33 na faixa de esforço 3–5. |
+
+**Decisão registrada.** Seguir com a integração do frontend ao contrato do backend e encaminhar a confirmação da cópia independente para a validação com o cliente. O [PR #143](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/143) preserva o escopo, os resultados de teste e essa pendência. A decisão se aplica à integração, etapa posterior à construção do frontend e do backend.
+
+### #115 · Conferências de DoR da biblioteca e de vídeos {#dor-biblioteca-videos}
+
+Os PDFs do grupo Evidências descrevem o resultado da conferência de histórias que já tinham implementação ou testes à época do registro. As datas abaixo são as de compartilhamento dos PDFs. Os PRs identificam as entregas correspondentes. As fichas permitem acompanhar o escopo, os critérios, as dependências e a atribuição de cada história.
+
+| História e fonte | O que o registro demonstra |
+| --- | --- |
+| [US36 · Documentar erros e orientações](criterios_aceitacao.md#ca-us36), PDF compartilhado em 27/11/2026 | Define o escopo do treinador e da consulta pelo aluno, documenta as validações do par erro/orientação e identifica a biblioteca como dependência. O PDF registra a pessoa responsável. [PR #138](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/138) |
+| [US55 · Consultar próprios vídeos enviados](criterios_aceitacao.md#ca-us55), PDF compartilhado em 28/11/2026 | Registra quatro cenários verificáveis, entre eles consulta exclusiva dos próprios vídeos e reprodução protegida. Identifica a dependência do envio de vídeo e do armazenamento privado. O PDF assinala **DoR02 parcial** e identifica a dupla responsável. [PR #146](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/146) |
+| [US57 · Consultar feedback recebido](criterios_aceitacao.md#ca-us57), PDF compartilhado em 29/11/2026 | Delimita acesso somente para leitura e feedback próprio de cada tentativa. Identifica dependências no envio de vídeo, na consulta dos próprios vídeos e no registro de feedback pelo treinador. Inclui roteiro de verificação da interface. [PR #149](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/149) |
+| [US56 · Consultar vídeos de alunos](criterios_aceitacao.md#ca-us56), PDF compartilhado em 30/11/2026 | Documenta acesso restrito à carteira do treinador, contexto do exercício, reprodução protegida e dependências de envio e armazenamento. Registra a decisão de exibir duração, tamanho e formato, pois o modelo não guarda o nome do arquivo. [PR #147](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/147) |
+
+### #115 · Conferência antes da construção da US62 {#dor-us62-pre-construcao}
+
+**Data da conferência:** 30/11/2026. **Item:** [RF4811/US62 · Consultar resultados de testes físicos de aluno](requisitos.md#us62). O backlog classifica o item como **Adiado**, fora do MVP. Na revisão da versão de referência do aplicativo, não foi localizada uma implementação do fluxo de testes físicos. [Documentação examinada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/tree/be5c5f43c0d4c9b2a946088de0fe4aaeda0e8a74/docs) · [Versão do aplicativo consultada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/b1fa33cd9787e332984a23a056881d47b2ef4264)
+
+| Critério | Resultado da conferência |
+| --- | --- |
+| DoR01 | Atendido. O treinador precisa acompanhar a evolução dos alunos da sua carteira pelo histórico de testes físicos. |
+| DoR02 | Atendido. O backlog registra Q3, *Could Have*, fora do MVP, e a ficha vincula o item a OE4–CP8. |
+| DoR03 | Parcial. O [CA01](criterios_aceitacao.md#ca-us62-01) permite verificar a exibição do histórico. Antes da construção, detalhar o que a consulta deve mostrar quando o aluno não tem testes e como verificar a restrição à carteira. |
+| DoR04 | Parcial. A [RN03](regras_negocio.md#rn03) delimita a carteira do treinador. O formato dos resultados depende da definição do módulo de testes físicos. |
+| DoR05 | Bloqueado. A consulta depende dos resultados registrados pelo [RF1216](requisitos.md#rf1216), que também está adiado. |
+| DoR06 | Fora do planejamento da iteração atual. O backlog registra CT 2,25 e mantém o item adiado. |
+
+**Encaminhamento da conferência:** manter a história fora da construção, conforme o adiamento do módulo documentado pela equipe. Reavaliar o DoR quando o formato da avaliação física for definido e o registro dos testes entrar no planejamento. [Decisão de escopo do MVP](mvp.md#requisitos-fora-do-mvp)
+
+### #116 · DoD aplicado à entrega da US35 {#dod-iteracao4-116}
+
+**Exemplo principal · PR #135.** Anderson pediu no grupo da equipe uma revisão da US35. Na [US35 CA03](criterios_aceitacao.md#ca-us35-03), Luiz revisou em 27/11 o commit `911445a` de Anderson no PR #135 e confirmou com PostgreSQL que a prescrição preservava título e descrição do vídeo-base. O revisor identificou que os campos ainda faltavam na resposta e na tela do aluno. O commit `2376981` corrigiu os dois pontos e acrescentou testes. Anderson pediu uma nova conferência no grupo, e Luiz integrou o PR depois da correção. Em 30/11, as três suítes de frontend de detalhe de treino, tela e API da demonstração passaram (21 testes, commit `684936d`). Na versão integrada `004b2c5`, passaram 19 testes de API com SQLite, incluindo os cenários de cadastro, atualização, prescrição, leitura pelo aluno e acesso restrito. [Merge do PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/004b2c5cc860dc4910c0f1b12e539b232990c66c) · [Revisão do PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/135#issuecomment-7220913084) · [Correção e evidências](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/135#issuecomment-7221969463) · [Versão testada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/684936d688e1f02d4a5cd4c60b145acc4b12095a)
+
+**Alcance do exemplo.** A revisão por outro integrante (DoD02), os testes do critério (DoD03) e a integração (DoD05) têm evidência para esse recorte da US35. A ficha liga o [RF2418](requisitos.md#rf2418) aos critérios da [US35](criterios_aceitacao.md#ca-us35) e registra a [RN14](regras_negocio.md#rn14) para os acessos e a [RN23](regras_negocio.md#rn23) para o conteúdo preservado na prescrição.
+
+| Critério da US35 | Evidência na versão integrada `004b2c5` |
+| --- | --- |
+| [CA01](criterios_aceitacao.md#ca-us35-01) | O treinador cadastra título e descrição. A consulta retorna os dois campos. |
+| [CA02](criterios_aceitacao.md#ca-us35-02) | A atualização substitui os textos e a alteração de um campo preserva o outro. |
+| [CA03](criterios_aceitacao.md#ca-us35-03) | A prescrição copia os metadados e o detalhe do treino devolve os valores ao aluno. A renderização também foi retestada no frontend em `684936d`. |
+| [CA04](criterios_aceitacao.md#ca-us35-04) | A tentativa de alterar os campos com perfil de aluno recebe 403 e os textos ficam intactos. |
+
+**Complemento da #112.** O [PR #156](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/156) explicita na proposta que a URL, o título e a descrição são opcionais. Os testes da versão integrada cobrem cadastro sem URL, limpeza dos textos e alteração isolada de um campo. Quando os metadados são preenchidos, o aluno consulta a cópia da prescrição, conforme a RN23.
+
+[Testes da biblioteca](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/004b2c5cc860dc4910c0f1b12e539b232990c66c/backend/apps/exercicios/tests.py#L1246) · [Teste da consulta pelo aluno](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/004b2c5cc860dc4910c0f1b12e539b232990c66c/backend/apps/treinos/tests_execucao.py#L68)
+
+| Critério do DoD | Alcance da evidência da US35 |
+| --- | --- |
+| DoD01 | Os quatro CAs da entrega de metadados do vídeo-base têm evidência na tabela acima, incluindo a consulta pelo aluno. |
+| DoD02 | A revisão de outro integrante, o problema apontado e o commit de correção constam no #135. |
+| DoD03 | Os testes cobrem registro, alteração, preservação na prescrição, consulta e restrição por perfil. A correção também foi retestada no frontend. |
+| DoD04 | RF2418, os quatro CAs, RN14 e os testes estão vinculados neste registro. A conferência cobre os metadados e a preservação da prescrição. |
+| DoD05 | Código integrado à develop em 27/11, no commit identificado acima. O PR também reúne as evidências da revisão. |
+| DoD06 | A validação com o cliente permanece sem registro específico para a US35. O exemplo comprova a entrega técnica revisada e integrada. |
+
+**Histórico da publicação.** A análise documental do PR #74 tem [registro de publicação no Pages](#dod05-publicacao), com versão, execução do deploy e conferência dos anexos. Em 29/11, o GitHub ainda não listava uma submissão de revisão no PR. Para comprovar o DoD02 desse documento, falta vincular uma revisão de integrante diferente do autor, com versão, data, resultado e tratamento dos apontamentos. [Issue #116](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/116) · [PR #74](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/74)
+
+**Evidência complementar.** O PR #145 integrou as cinco histórias à `develop` em 29/11/2026 às 13h02, horário de Brasília, no merge `09f22dd`. Na versão verificada antes do merge, `3658778`, passaram 355 testes de frontend, com 13 ignorados, e 345 de backend com PostgreSQL, com um ignorado. Lint, build, checagem e aplicação das migrações também passaram. [PR #145](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/145) · [Commit integrado](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/09f22dddf4318c7f42d27ed4013e3eb91c9bcc4c)
+
+**Revisão de interface.** Em 26/11, Thiago testou o registro de lesões na US11 e sugeriu separar as entradas do histórico em uma lista legível. Luiz atualizou o perfil em `f3c1e6a`. Após conferir o ajuste, Thiago integrou o PR naquele dia. [Commit do ajuste](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/f3c1e6a401af068607794539848832735983c3e5) · [PR #133](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/133)
+
+| Aceite de ambiente | Resultado registrado | Condição do ensaio |
+| --- | --- | --- |
+| [US51 CA04](criterios_aceitacao.md#ca-us51-04) | 50 consultas simultâneas à API em rede local, com 100 respostas HTTP válidas e máximo de 2,42 s. | A medição deste PR abrangeu a API em rede local sem limitação de banda. |
+| [US64 CA03](criterios_aceitacao.md#ca-us64-03) | A exclusão removeu o registro do vídeo do PostgreSQL e o arquivo do armazenamento simulado. | O teste usou conta fictícia e armazenamento simulado. |
+
+O merge registra a integração do código à `develop`. Os resultados acima se referem às condições dos testes descritos.
+
+**Escopo dos aceites de mídia e desempenho.** O CA02 da US42 cobra a barra durante a transferência. O término em 100% e a confirmação em até 1 segundo pertencem ao ensaio da RNF07, com reteste local na branch de correção. Os CAs de desempenho que já citam 5 segundos continuam exigindo medição. O ensaio completo da RNF10 acrescenta Fast 4G, carga concorrente e o cálculo do p95. As proteções básicas da RNF12 já são obrigatórias no MVP.
+
+O [PR #158](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/158) detalha a confirmação de envio e os vínculos de vídeo e feedback. O teto de **50 MB por vídeo de execução** segue a versão testada no envio e na substituição. O progresso de 1% a 99% durante o envio permanece no CA02. A exibição de 100% após a confirmação foi retestada na branch de correção. O [PR #157](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/157) também adota 50 MB. A justificativa do RNF13 aqui usa o limite de 50 MB aplicado no produto.
+
+## Acompanhamento da revisão {#pendencias}
+
+As evidências disponíveis da [#115](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/115) e da [#116](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/116) podem ser encaminhadas para revisão. A [#126](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/126) reúne separadamente a verificação dos artefatos e a validação da versão de entrega.

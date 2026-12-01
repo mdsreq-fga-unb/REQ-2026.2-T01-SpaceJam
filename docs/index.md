@@ -60,7 +60,7 @@
 
     <article class="sj-insight"><span>01</span><h3>Problema</h3><p>Registros de atletas e treinos ficam dispersos entre Samsung Notes, Word e caderno.</p></article>
 
-    <article class="sj-insight"><span>02</span><h3>Oportunidade</h3><p>Centralizar perfis, testes, exercícios, planos e histórico para tornar o acompanhamento mais eficiente.</p></article>
+    <article class="sj-insight"><span>02</span><h3>Oportunidade</h3><p>Centralizar perfis, exercícios, planos e histórico para tornar o acompanhamento mais eficiente. Testes físicos entram no pós-MVP.</p></article>
 
     <article class="sj-insight"><span>03</span><h3>Pessoas</h3><p>Lucas Cordeiro, responsável pelo acompanhamento, e os atletas orientados por ele.</p></article>
 
@@ -82,9 +82,9 @@
 
       <li>Prescrição de treinos e rotinas</li>
 
-      <li>Registro de testes físicos</li>
+      <li>Acompanhamento da evolução pela execução dos treinos</li>
 
-      <li>Acompanhamento da evolução</li>
+      <li>Registro de testes físicos (pós-MVP)</li>
 
       <li>Feedback privado e individual</li>
 
