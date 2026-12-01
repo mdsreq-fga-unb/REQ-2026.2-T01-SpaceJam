@@ -3,11 +3,13 @@
 Planejamento e execução do **Space Jam** de **07/09/2026 a 08/12/2026**, organizado em ciclos curtos com abordagem **híbrida** (ciclo de vida **iterativo e incremental** e processo **RAD**). Os ciclos representam períodos de trabalho — não sprints do Scrum.
 
 !!! note "Fonte única, recorte vigente e regra de atualização"
-    - **Marco de planejamento:** o planejamento de **C4 á C11** foi registrado em **12/10/2026**; a passagem do período não comprova execução, que depende de evidências registradas.
+    - **Marco de planejamento:** o planejamento de **C4 a C11** foi registrado em **12/10/2026**; a passagem do período não comprova execução, que depende de evidências registradas.
     - **Escopo do MVP:** definido pela matriz MoSCoW na página do MVP. Registro e consulta de **testes físicos** constavam na previsão do **C6**, mas estão **fora do MVP documental** e não integram o recorte vigente.
     - **Estado dos fluxos (alcançado vs. pendente):** acesso, cadastro, biblioteca de exercícios, perfil, planejamento/execução de treinos, envio/consulta de vídeos e feedback tiveram entregas encaminhadas via PRs nos ciclos **C8 a C10** e ajustes no **C11**, permanecendo sujeitos à verificação de issues/testes, correções pendentes e validação final até **08/12/2026**.
     - **Etapa final e capacidade:** **C12** (24 h estimadas) concentra integração final, testes, homologação assistida com Lucas e *deploy* dentro do prazo **08/12/2026**.
     - **Ordem de mudança:** MVP → Backlog → Cronograma, preservando o histórico de decisões.
+
+<span id="61-ciclos-realizados-e-em-andamento"></span>
 
 ## 6.1 Linha do tempo e status (C1 a C12)
 
@@ -49,6 +51,8 @@ Legenda de situação: **Concluído** | **Concluído c/ pendências** | **Retorn
     - A **biblioteca de treinos** fica registrada como sugestão de evolução futura, sem mudar o escopo do MVP: Lucas aprovou os protótipos sem ajustes e não indicou funcionalidades a acrescentar antes da implementação.
     - As respostas são retrospectivas, dadas após os ciclos, conforme o [registro de verificação e validação (PR #162)](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/dd6624df284b2f1539c5277621d55f6650d0181f/docs/verificacao_validacao.md).
 
+<span id="62-planejamento-dos-proximos-ciclos"></span>
+
 ## 6.2 Detalhamento dos ciclos C8 a C12
 
 A intensidade das etapas RAD varia por ciclo; o **negrito** marca a atividade predominante em cada período.
@@ -84,6 +88,8 @@ Regra de rotação: **4 executores** e **2 revisores** por ciclo; ninguém revis
 | **C10** | Formato de vídeo (.mp4/.mov), progresso de upload, duração/tamanho, envio unitário, armazenamento protegido, acesso a vídeos/feedback, feedback na linha do tempo | Julia Amanda, Luiz Henrique, Anderson Fernandes, Thiago Oliveira | Guilherme Mendes, Paulo Sérgio |
 | **C11** | LGPD, permissões, isolamento de dados, armazenamento protegido, persistência e RNFs ligados às correções | Julia Amanda, Paulo Sérgio, Anderson Fernandes, Thiago Oliveira | Luiz Henrique, Guilherme Mendes |
 | **C12** | Todos os RNFs na homologação, com foco em navegadores, acessibilidade e carregamento/desempenho | Julia Amanda, Luiz Henrique, Guilherme Mendes, Thiago Oliveira | Anderson Fernandes, Paulo Sérgio |
+
+<span id="623-capacidade-e-risco-por-ciclo"></span>
 
 ### 6.2.3 Capacidade, riscos e replanejamento
 
