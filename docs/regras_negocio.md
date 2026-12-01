@@ -4,7 +4,7 @@ Condições que orientam permissões e comportamentos do produto. Abra uma regra
 
 [Catálogo funcional](requisitos.md) · [Critérios de aceitação](criterios_aceitacao.md)
 
-<p class="sj-reference-status">Em revisão: cadastro, aprovação administrativa e estados dos exercícios ainda precisam de confirmação.</p>
+<p class="sj-reference-status">Em revisão: o fluxo de cadastro de menores de idade (RN16) ainda precisa de confirmação.</p>
 
 ## Consultar regras
 
@@ -43,7 +43,7 @@ O registro da percepção de dificuldade de um exercício pelo aluno deve obedec
 
 ## RN09 · Limite de Mídia por Submissão de Exercício {#rn09}
  
-Cada tentativa de envio [RN32](#rn32) aceita exatamente 1 (um) arquivo de vídeo, nos formatos `.mp4` ou `.mov`, com duração máxima de **60 segundos** e tamanho máximo de **50 MB**. Uma nova tentativa só é aberta quando o treinador devolve o treino para "Corrigir/Refazer" [RN07](#rn07).
+Cada tentativa de envio [RN32](#rn32) aceita exatamente 1 (um) arquivo de vídeo, nos formatos `.mp4` ou `.mov`, com duração máxima de **60 segundos** e tamanho máximo de **50 MB**. Uma nova tentativa só é aberta quando o treinador devolve o exercício para "Corrigir/Refazer" [RN06](#rn06).
  
 ## RN10 · Imutabilidade de Vídeo Após Feedback {#rn10}
  
@@ -87,7 +87,7 @@ O feedback do aluno não pode estar vazio nem ter só espaços em branco, e tem 
  
 ## RN20 · Autoria e Vigência da Edição do Feedback do Aluno {#rn20}
  
-Só o aluno que escreveu o feedback pode registrá-lo e editá-lo, e apenas enquanto o treino correspondente não estiver **"Concluído"**, o que inclui o período em que ele está devolvido para **"Corrigir/Refazer"**. A edição substitui o texto anterior, sem histórico de versões, e o feedback passa a indicar que foi editado. O treinador consulta o feedback do aluno, mas nunca o edita nem exclui.
+Só o aluno que escreveu o feedback pode registrá-lo e editá-lo, e apenas enquanto o exercício e o treino correspondentes não estiverem **"Concluído"**, o que inclui o período em que o exercício está devolvido para **"Corrigir/Refazer"**. A edição substitui o texto anterior, sem histórico de versões, e o feedback passa a indicar que foi editado. O treinador consulta o feedback do aluno, mas nunca o edita nem exclui.
  
 ## RN21 · Preservação do Feedback do Aluno no Histórico {#rn21}
  
@@ -135,4 +135,4 @@ Erros comuns e orientações corretivas pertencem a um exercício da biblioteca.
  
 ## RN32 · Vídeo e Feedback por Tentativa {#rn32}
 
-Cada envio de vídeo do aluno é uma tentativa vinculada a um exercício do treino. O feedback do treinador fica associado a uma única tentativa. Uma nova tentativa só é aberta quando o treinador devolve o treino para "Corrigir/Refazer" (RN07, RN09). Ela começa sem feedback e não herda o feedback da anterior. As tentativas anteriores, com os respectivos feedbacks, continuam disponíveis para consulta.
+Cada envio de vídeo do aluno é uma tentativa vinculada a um exercício do treino. O feedback do treinador fica associado a uma única tentativa. Uma nova tentativa só é aberta quando o treinador devolve o exercício para "Corrigir/Refazer" ([RN06](#rn06), [RN09](#rn09)). Ela começa sem feedback e não herda o feedback da anterior. As tentativas anteriores, com os respectivos feedbacks, continuam disponíveis para consulta.

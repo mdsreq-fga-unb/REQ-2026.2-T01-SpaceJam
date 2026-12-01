@@ -36,7 +36,17 @@ No início de cada iteração, a equipe revisará a distribuição e trocará os
 
 ## 7.2 Organização do Trabalho e Acompanhamento {#quadro-de-acompanhamento}
 
-A equipe utiliza a área [Quadro Kanban no Miro](https://miro.com/app/board/uXjVHrFoSVo=/?moveToWidget=3458764643760014086) para acompanhar as atividades. O board também reúne matrizes e outros artefatos do projeto. O nome da área identifica o quadro visual utilizado, sem adoção formal do framework Kanban.
+O acompanhamento do trabalho usa três registros, cada um com uma função:
+
+| Registro | O que acompanha | Onde consultar |
+| --- | --- | --- |
+| Planilha de Acompanhamento de USs | Estado de cada história de usuário (`A fazer` a `Concluído`), responsáveis e validação com o cliente. É a referência para o estado dos itens. | [Planilha de Acompanhamento de USs](https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0) |
+| Frames de iteração no Miro | Distribuição das histórias por iteração e por dupla ("Iteração 1" a "Iteração 4" e "Divisão de USs"). | [Quadro no Miro](https://miro.com/app/board/uXjVHrFoSVo=/) · [situação de cada visualização](artefatos_miro.md#situacao-das-visualizacoes) |
+| Issues e pull requests no GitHub | Correções, mudanças de escopo e pendências: cada mudança tem uma issue com a origem e um PR com os arquivos alterados e a revisão de outro integrante. | [Issues](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues) · [Pull requests](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pulls) |
+
+O **GitHub Projects**, previsto na versão 0.5 desta seção, foi descontinuado; a substituição está registrada em [Engenharia de Requisitos](engenharia_requisitos.md) (versão 1.3, 16/11/2026). O widget [Quadro Kanban no Miro](https://miro.com/app/board/uXjVHrFoSVo=/?moveToWidget=3458764643760014086) guarda as tarefas de documentação das primeiras entregas e é mantido como histórico.
+
+Uma mudança de escopo ou pendência percorre esses registros nesta ordem: a issue registra a origem; o PR altera as fichas e os artefatos afetados; o [backlog](backlog.md) e a planilha recebem o novo estado; e o [Registro de mudanças](backlog.md#registro-de-mudancas) liga tudo isso. O exemplo completo é a [MUD-01](backlog.md#mud-01).
 
 O planejamento segue os ciclos iterativos e incrementais do RAD: planejamento de requisitos, design do usuário, construção e cutover. Para acompanhar os itens, o fluxo previsto distingue os seguintes estados:
 
@@ -47,7 +57,7 @@ O planejamento segue os ciclos iterativos e incrementais do RAD: planejamento de
 5. **Bloqueado:** item que não pode avançar, acompanhado do motivo do impedimento;
 6. **Concluído:** atividade revisada, validada quando necessário e registrada no repositório.
 
-O quadro deve permitir identificar responsáveis, prazos, dependências e impedimentos. A equipe revisará o fluxo semanalmente e poderá ajustar prioridades conforme o feedback recebido e a capacidade disponível.
+A planilha e os frames de iteração devem permitir identificar responsáveis, prazos, dependências e impedimentos. A equipe revisará o fluxo semanalmente e poderá ajustar prioridades conforme o feedback recebido e a capacidade disponível.
 
 A equipe utiliza o **RAD**, conforme a [estratégia de desenvolvimento](estrategia.md), e organiza o trabalho por iterações. As frentes acima não correspondem a cargos de Product Owner ou Scrum Master; a equipe não adota os eventos obrigatórios do Scrum.
 
@@ -134,6 +144,7 @@ Júlia registrará o resultado na ata ou na evidência vinculada ao item. Guilhe
 
     | Data | Versão | Descrição | Autor |
     | --- | --- | --- | --- |
+    | 01/12/2026 | 0.9 | Identificação dos registros de acompanhamento em uso (planilha de USs, frames de iteração no Miro e issues/PRs), registro de que o GitHub Projects não foi adotado e ligação com o Registro de mudanças. | Eduardo Oliveira |
     | 30/11/2026 | 0.8 | Ajuste da referência ao RF4814: o consentimento dos responsáveis no MVP é obtido pelo Termo de Consentimento v1.0, e apenas a automação do módulo parental fica para o pós-MVP. | Anderson Fernandes da Silva |
     | 30/11/2026 | 0.7 | Alinhamento com a Visão revisada: explicitação de que não houve participação direta dos atletas na elicitação e na validação até o momento, pois o treinador Lucas Cordeiro representa a ótica do atleta nesta etapa e o envolvimento de menores de idade depende de sua intermediação e da entrega do Termo de Consentimento v1.0 assinado pelo responsável legal; a avaliação direta com atletas permanece prevista para etapa posterior mediante essa articulação. | Anderson Fernandes da Silva |
     | 11/10/2026 | 0.6 | Definição das frentes e apoios rotativos, das rotinas de comunicação e dos responsáveis e registros de validação. | Equipe Space Jam |
