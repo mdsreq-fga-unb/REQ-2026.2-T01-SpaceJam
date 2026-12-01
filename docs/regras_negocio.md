@@ -30,17 +30,17 @@ Cada usuário possui permissão para editar apenas seus próprios dados pessoais
 O aluno autenticado pode solicitar a exclusão da própria conta e dos seus dados pessoais, vídeos e feedbacks. A solicitação exibe um aviso de que a ação é irreversível e só é executada após confirmação explícita. Depois da exclusão, as credenciais antigas deixam de dar acesso e os vídeos são removidos do armazenamento. Dados que precisem ser mantidos por obrigação legal são anonimizados ou retidos apenas pelo prazo exigido. A exclusão também atende à revogação do consentimento do responsável [RN16](#rn16).
  
 ## RN06 · Estrutura e Ciclo de Vida dos Exercícios {#rn06}
- 
-Um planejamento de treinos é composto por treinos. Cada treino tem um nome e ao menos um exercício da biblioteca, na ordem definida pelo treinador. Cada exercício do treino tem séries (no mínimo 1) e repetições ou duração em segundos: apenas uma das duas, sempre maior que zero. O mesmo exercício pode aparecer mais de uma vez no treino, cada vez com seus próprios parâmetros. O estado de execução pertence ao treino como um todo [RN07](#rn07).
- 
+ ```markdown
+Um planejamento de treinamento é composto por treinos, os quais organizam exercícios selecionados da biblioteca com seus respectivos parâmetros de execução (séries, repetições ou duração). Todo exercício inicia com o estado **"A fazer"**; após a execução, o aluno pode alterá-lo para **"Feito"** (ou retorná-lo para **"A fazer"** enquanto não avaliado), sem exigir o envio de vídeo. Cabe exclusivamente ao treinador validá-lo como **"Concluído"** ou devolvê-lo como **"Corrigir/Refazer"**. Ao receber **"Corrigir/Refazer"**, o aluno realiza nova tentativa e marca **"Feito"** novamente; as tentativas anteriores e seus feedbacks são preservados no histórico. Um exercício **"Concluído"** não pode mais ser alterado pelo aluno.
+
 ## RN07 · Estados e Conclusão do Treino {#rn07}
- 
-O treino nasce com o estado "Em andamento". Depois de realizá-lo, o aluno pode marcá-lo como **"Feito"** e desfazer essa marcação enquanto o treino não for avaliado. Cabe exclusivamente ao treinador concluir o treino ("Concluído") ou devolvê-lo para **"Corrigir/Refazer"**, com base em análise presencial ou nos vídeos enviados. A conclusão pode ser registrada mesmo sem a marcação **"Feito"**. Um treino devolvido volta a aceitar registros do aluno e pode ser marcado como "Feito" novamente. A conclusão é irreversível: o treino **"Concluído"** fica somente para leitura e não recebe novos vídeos, dificuldades nem feedbacks do aluno.
- 
+
+O estado do treino resulta da situação de seus exercícios (RN06). Enquanto houver exercício que não esteja "Feito" ou "Concluído", o treino permanece **"Em andamento"**. Quando todos os exercícios estiverem "Feito" ou "Concluído", o aluno pode marcar o treino como **"Feito"**, que fica aguardando validação. Cabe exclusivamente ao treinador registrar a conclusão formal do treino (**"Concluído"**), com base em análise presencial ou dos vídeos enviados; ao fazê-lo, os exercícios ainda não validados passam para "Concluído". Se o treinador devolver algum exercício como **"Corrigir/Refazer"**, o treino volta para "Em andamento".
+
 ## RN08 · Escala e Vigência da Percepção de Dificuldade {#rn08}
- 
-O aluno registra a dificuldade de cada exercício do treino em uma escala inteira de 1 a 5, em que 5 é a maior dificuldade. O registro e a alteração da nota só são permitidos enquanto o treino não estiver "Concluído". Uma nova nota substitui a anterior, sem histórico de versões.
- 
+
+O registro da percepção de dificuldade de um exercício pelo aluno deve obedecer à escala inteira fixa de **1 a 5**. O aluno pode registrar e alterar a nota enquanto o exercício não estiver **"Concluído"** e o treino correspondente não estiver **"Concluído"**. Em nova tentativa (após "Corrigir/Refazer"), a nota pode ser registrada novamente.
+```
 ## RN09 · Limite de Mídia por Submissão de Exercício {#rn09}
  
 Cada tentativa de envio [RN32](#rn32) aceita exatamente 1 (um) arquivo de vídeo, nos formatos `.mp4` ou `.mov`, com duração máxima de **60 segundos** e tamanho máximo de **50 MB**. Uma nova tentativa só é aberta quando o treinador devolve o treino para "Corrigir/Refazer" [RN07](#rn07).
