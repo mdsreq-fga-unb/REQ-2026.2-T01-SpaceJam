@@ -537,7 +537,7 @@
 <summary><span class="sj-requirement-id">RF2413</span><span class="sj-requirement-name">Cadastrar exercício</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador cadastre um exercício na biblioteca de exercícios informando o nome, objetivo do exercício, fundamento (obrigatórios) e orientações para sua execução (opcional).</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador cadastre um exercício na biblioteca informando nome, objetivo e fundamento (obrigatórios), orientações para execução (opcionais) e, se desejar, uma URL válida de vídeo-base associada ao exercício.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us30" class="sj-story"><strong>US30</strong> Como treinador, quero cadastrar um exercício na biblioteca, para usá-los para montar os treinos.</p>
 </div>
@@ -618,9 +618,9 @@
 <summary><span class="sj-requirement-id">RF2418</span><span class="sj-requirement-name">Cadastrar informações complementares do vídeo base</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve disponibilizar campos de texto para que o treinador cadastre um título e uma descrição breve associados a cada vídeo base da biblioteca, permitindo que alunos e treinadores visualizem essas informações durante a consulta.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve disponibilizar campos opcionais e independentes para que o treinador cadastre um título e uma descrição breve associados ao vídeo-base de um exercício. Essas informações podem ser preenchidas, alteradas ou deixadas vazias independentemente da existência de uma URL de vídeo-base. Os dados cadastrados devem ser exibidos ao treinador durante a consulta do exercício e ao aluno quando o exercício estiver prescrito em seu treino.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
-<p id="us35" class="sj-story"><strong>US35</strong> Como treinador, quero cadastrar título e/ou descrições detalhadas nos vídeos base do exercício, para que o aluno entenda completamente a forma e a execução correta.</p>
+<p id="us35" class="sj-story"><strong>US35</strong> Como treinador, quero cadastrar um título e/ou uma descrição para o vídeo-base de um exercício, para fornecer informações complementares sobre sua execução.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE2 - CP4</a><br>Treinador</p></div>
@@ -669,7 +669,7 @@
 <summary><span class="sj-requirement-id">RF2421</span><span class="sj-requirement-name">Consultar exercício da biblioteca</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte os detalhes de um exercício da biblioteca: nome, objetivo do exercício, fundamento, orientações, erros comuns e vídeo base, se possuir.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte os detalhes de um exercício da biblioteca: nome, objetivo, fundamento, orientações, erros comuns e, quando disponíveis, URL, título e descrição do vídeo-base.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us38" class="sj-story"><strong>US38</strong> Como treinador, quero consultar os detalhes de um exercício da biblioteca, para revisar suas especificações técnicas e orientações.</p>
 </div>
@@ -686,7 +686,7 @@
 <summary><span class="sj-requirement-id">RF2422</span><span class="sj-requirement-name">Editar exercício</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite as informações de um exercício cadastrado na biblioteca. Treinos já prescritos mantêm a versão do exercício vigente no momento da prescrição.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite as informações de um exercício cadastrado na biblioteca, incluindo a URL do vídeo-base, possibilitando substituí-la ou removê-la. Treinos já prescritos mantêm a versão do exercício vigente no momento da prescrição.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us39" class="sj-story"><strong>US39</strong> Como treinador, quero editar as informações de um exercício cadastrado na biblioteca, para corrigir eventuais erros ou atualizar seus dados.</p>
 </div>
