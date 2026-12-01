@@ -129,6 +129,8 @@ markdown_extensions:
   - tables
 
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
 
   - pymdownx.details
 
@@ -164,26 +166,34 @@ exclude_docs: |
 
 
 
+
 nav:
   - Início: index.md
-  - Visão do produto e projeto:
-      - "1. Cenário Atual": cenario_atual.md
-      - "2. Solução Proposta": solucao.md
-      - "3. Intervenção Social": intervencao_social.md
-      - "4. Estratégias de Engenharia de Software": estrategia.md
-  - Engenharia de Requisitos:
-      - "5. Atividades e técnicas de ER": engenharia_requisitos.md
-      - "8. Catálogo de requisitos": requisitos.md
-      - "Representação Formal dos Requisitos": representacao_formal.md
-      - "Representação Informal dos Requisitos": representacao_informal.md
-      - "9. Definição do MVP": mvp.md
-      - "10. Backlog e priorização": backlog.md
-      - Matrizes do Miro: artefatos_miro.md
-      - "11. DoR e DoD": dor_dod.md
+
+  - Produto:
+      - Cenário atual: cenario_atual.md
+      - Solução proposta: solucao.md
+      - Aspectos humanos e sociais: intervencao_social.md
+
+  - Requisitos:
+      - Catálogo de requisitos: requisitos.md
+      - Matrizes e rastreabilidade: artefatos_miro.md
+      - Backlog e priorização: backlog.md
+      - Escopo e MVP: mvp.md
+
+  - Processos:
+      - Engenharia de Software: estrategia.md
+      - Engenharia de Requisitos: engenharia_requisitos.md
+      - DoR e DoD: dor_dod.md
+
+  - Execução:
+      - Aplicação do RAD: execucao_rad.md
+      - Cronograma e evidências: cronograma.md
+      - Interação com o cliente: interacao_equipe_cliente.md
       - Verificação e validação: verificacao_validacao.md
-  - Acompanhamento e entregas:
-      - "6. Cronograma e Entregas": cronograma.md
-      - "7. Interação entre Equipe e Cliente": interacao_equipe_cliente.md
-      - Reuniões: reunioes.md
-      - Entregas: entregas.md
-      - "12. Lições Aprendidas": licoes-aprendidas.md
+
+  - Entregas e histórico:
+      - Entregas acadêmicas: entregas.md
+      - Atas de reunião: reunioes.md
+      - Histórico e decisões: historico.md
+      - Lições aprendidas: licoes-aprendidas.md
