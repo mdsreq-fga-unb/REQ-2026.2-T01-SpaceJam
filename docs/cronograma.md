@@ -116,72 +116,125 @@ Premissa de capacidade: **6 pessoas × 2 h/dia** (incluindo fins de semana) = **
 
 ## 6.4 Catálogo de evidências por ciclo
 
-Clique em cada ciclo para expandir ou recolher as evidências registradas no repositório.
+Abra cada ciclo para expandir as evidências registradas no repositório.
 
-??? note "C1–C7 (07/09 a 08/11) — Planejamento, Design e Rastreabilidade"
-    - **C1:** [Cenário Atual](cenario_atual.md), [Solução Proposta](solucao.md), [Intervenção Social](intervencao_social.md).
-    - **C2:** [Ata 17/09](atas/2026-09-17-lucas.md), [Reuniões](reunioes.md), [Engenharia de Requisitos](engenharia_requisitos.md).
-    - **C3:** [Ata 26/09](atas/2026-09-26-lucas.md), [Requisitos](requisitos.md).
-    - **C4:** [Protótipo baixa fidelidade](https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=31-864); registro da apresentação a anexar.
-    - **C5:** Histórico de alterações da documentação e replanejamento da base técnica para o C8.
-    - **C6:** [Protótipo alta fidelidade](https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=168-1123), [Ata 31/10](atas/2026-10-31-lucas.md) e issues de correção; ata de 29/10 a anexar.
-    - **C7:** [Requisitos](requisitos.md), [RNFs](requisitos_nao_funcionais.md), [Backlog](backlog.md) e issues de documentação/rastreabilidade.
+<details class="sj-requirement" id="ev-c1-c7">
+<summary><span class="sj-requirement-id">C1–C7</span><span class="sj-requirement-name">07/09 a 08/11 — Planejamento, Design e Rastreabilidade</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">Histórico</span></span></summary>
+<div class="sj-requirement-body">
+<div class="sj-record-full">
+<p class="sj-record-label">Evidências por ciclo</p>
+<ul>
+<li><strong>C1:</strong> <a href="../cenario_atual/">Cenário Atual</a>, <a href="../solucao/">Solução Proposta</a>, <a href="../intervencao_social/">Intervenção Social</a>.</li>
+<li><strong>C2:</strong> <a href="../atas/2026-09-17-lucas/">Ata 17/09</a>, <a href="../reunioes/">Reuniões</a>, <a href="../engenharia_requisitos/">Engenharia de Requisitos</a>.</li>
+<li><strong>C3:</strong> <a href="../atas/2026-09-26-lucas/">Ata 26/09</a>, <a href="../requisitos/">Requisitos</a>.</li>
+<li><strong>C4:</strong> <a href="https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=31-864">Protótipo baixa fidelidade</a>; registro da apresentação a anexar.</li>
+<li><strong>C5:</strong> Histórico de alterações da documentação e replanejamento da base técnica para o C8.</li>
+<li><strong>C6:</strong> <a href="https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=168-1123">Protótipo alta fidelidade</a>, <a href="../atas/2026-10-31-lucas/">Ata 31/10</a> e issues de correção; ata de 29/10 a anexar.</li>
+<li><strong>C7:</strong> <a href="../requisitos/">Requisitos</a>, <a href="../requisitos_nao_funcionais/">RNFs</a>, <a href="../backlog/">Backlog</a> e issues de documentação/rastreabilidade.</li>
+</ul>
+</div>
+<div class="sj-record-full sj-record-return"><a href="#64-catalogo-de-evidencias-por-ciclo">Voltar ao catálogo de evidências ↑</a></div>
+</div>
+</details>
 
-??? note "C8 (09/11 a 15/11) — Construção (Base, Acesso e Biblioteca)"
-    - [PR #76 — Ambientaliza a develop](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/76)
-    - [PR #78 — Atualização do backlog e MVP](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/78)
-    - [PR #79 — Implementa biblioteca de exercícios](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/79)
-    - [PR #80 — Backend da biblioteca de exercícios](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/80)
+<details class="sj-requirement" id="ev-c8">
+<summary><span class="sj-requirement-id">C8</span><span class="sj-requirement-name">09/11 a 15/11 — Construção (Base, Acesso e Biblioteca)</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">Concluído</span></span></summary>
+<div class="sj-requirement-body">
+<div class="sj-record-full">
+<p class="sj-record-label">Pull requests</p>
+<ul>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/76">PR #76 — Ambientaliza a develop</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/78">PR #78 — Atualização do backlog e MVP</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/79">PR #79 — Implementa biblioteca de exercícios</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/80">PR #80 — Backend da biblioteca de exercícios</a></li>
+</ul>
+</div>
+<div class="sj-record-full sj-record-return"><a href="#64-catalogo-de-evidencias-por-ciclo">Voltar ao catálogo de evidências ↑</a></div>
+</div>
+</details>
 
-??? note "C9 (16/11 a 22/11) — Construção (Perfil, Acompanhamento e Treinos)"
-    - [PR #89 — Redesign V2 das telas de cadastro e login](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/89)
-    - [PR #90 — Integração do backend de acesso e autenticação](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/90)
-    - [PR #91 — Consulta dos próprios dados cadastrais](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/91)
-    - [PR #92 — Consulta do perfil do aluno acompanhado](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/92)
-    - [PR #93 — Consulta dos alunos acompanhados](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/93)
-    - [PR #94 — Edição das informações do perfil do aluno](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/94)
-    - [PR #95 — Troca de senha](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/95)
-    - [PR #96 — Recuperação de senha](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/96)
-    - [PR #129 — Integração front-end e back-end da Iteração 2](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/129)
+<details class="sj-requirement" id="ev-c9">
+<summary><span class="sj-requirement-id">C9</span><span class="sj-requirement-name">16/11 a 22/11 — Construção (Perfil, Acompanhamento e Treinos)</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">Concluído</span></span></summary>
+<div class="sj-requirement-body">
+<div class="sj-record-full">
+<p class="sj-record-label">Pull requests</p>
+<ul>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/89">PR #89 — Redesign V2 das telas de cadastro e login</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/90">PR #90 — Integração do backend de acesso e autenticação</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/91">PR #91 — Consulta dos próprios dados cadastrais</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/92">PR #92 — Consulta do perfil do aluno acompanhado</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/93">PR #93 — Consulta dos alunos acompanhados</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/94">PR #94 — Edição das informações do perfil do aluno</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/95">PR #95 — Troca de senha</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/96">PR #96 — Recuperação de senha</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/129">PR #129 — Integração front-end e back-end da Iteração 2</a></li>
+</ul>
+</div>
+<div class="sj-record-full sj-record-return"><a href="#64-catalogo-de-evidencias-por-ciclo">Voltar ao catálogo de evidências ↑</a></div>
+</div>
+</details>
 
-??? note "C10 (23/11 a 29/11) — Construção e Cutover (Iterações 3 e 4)"
-    Entrega conjunta das iterações 3 e 4 (treino, vídeos, feedback, históricos e complementos) e demonstração em 29/11:
+<details class="sj-requirement" id="ev-c10">
+<summary><span class="sj-requirement-id">C10</span><span class="sj-requirement-name">23/11 a 29/11 — Construção e Cutover (Iterações 3 e 4)</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">Concluído</span></span></summary>
+<div class="sj-requirement-body">
+<div class="sj-record-full">
+<p class="sj-record-label">Entrega conjunta It3 + It4 e validação (29/11)</p>
+<ul>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/130">PR #130 — Consulta, status do aluno e conclusão de treino</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/131">PR #131 — Registro e edição de feedback do aluno</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/132">PR #132 — Integração das funcionalidades da Iteração 3</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/133">PR #133 — Registro de lesões no perfil do aluno</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/134">PR #134 — Consulta dos próprios objetivos do aluno</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/135">PR #135 — Informações complementares dos exercícios</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/136">PR #136 — Integração das funcionalidades de planejamento e treino</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/137">PR #137 — Consulta do próprio planejamento de treinos</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/138">PR #138 — Consulta de exercícios pelo aluno e documentação de erros</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/139">PR #139 — Front-end da Iteração 4: dificuldade, feedback e exclusão de dados</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/140">PR #140 — Front-end de associação de erros, busca e históricos</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/141">PR #141 — Back-end de associação de erros e históricos</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/142">PR #142 — Integração das funcionalidades de planejamento e edição de treinos</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/143">PR #143 — Integração da Iteração 4: associação, busca e históricos</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/144">PR #144 — Avaliação de dificuldade, consulta de feedback e exclusão de dados</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/145">PR #145 — Integração da Iteração 4: dificuldade, feedback e exclusão de dados</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/146">PR #146 — Envio e consulta dos próprios vídeos de execução</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/147">PR #147 — Consulta dos vídeos de execução dos alunos pelo treinador</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/148">PR #148 — Substituição de vídeo enviado</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/149">PR #149 — Consulta do feedback recebido pelo aluno</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/150">PR #150 — Feedback do treinador e notificação do aluno</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/126">Issue #126 — Verificação e validação dos artefatos e acompanhamento das correções</a></li>
+<li>Reunião de demonstração e validação com Lucas em 29/11.</li>
+</ul>
+</div>
+<div class="sj-record-full sj-record-return"><a href="#64-catalogo-de-evidencias-por-ciclo">Voltar ao catálogo de evidências ↑</a></div>
+</div>
+</details>
 
-    - [PR #130 — Consulta, status do aluno e conclusão de treino](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/130)
-    - [PR #131 — Registro e edição de feedback do aluno](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/131)
-    - [PR #132 — Integração das funcionalidades da Iteração 3](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/132)
-    - [PR #133 — Registro de lesões no perfil do aluno](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/133)
-    - [PR #134 — Consulta dos próprios objetivos do aluno](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/134)
-    - [PR #135 — Informações complementares dos exercícios](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/135)
-    - [PR #136 — Integração das funcionalidades de planejamento e treino](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/136)
-    - [PR #137 — Consulta do próprio planejamento de treinos](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/137)
-    - [PR #138 — Consulta de exercícios pelo aluno e documentação de erros](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/138)
-    - [PR #139 — Front-end da Iteração 4: dificuldade, feedback e exclusão de dados](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/139)
-    - [PR #140 — Front-end de associação de erros, busca e históricos](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/140)
-    - [PR #141 — Back-end de associação de erros e históricos](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/141)
-    - [PR #142 — Integração das funcionalidades de planejamento e edição de treinos](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/142)
-    - [PR #143 — Integração da Iteração 4: associação, busca e históricos](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/143)
-    - [PR #144 — Avaliação de dificuldade, consulta de feedback e exclusão de dados](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/144)
-    - [PR #145 — Integração da Iteração 4: dificuldade, feedback e exclusão de dados](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/145)
-    - [PR #146 — Envio e consulta dos próprios vídeos de execução](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/146)
-    - [PR #147 — Consulta dos vídeos de execução dos alunos pelo treinador](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/147)
-    - [PR #148 — Substituição de vídeo enviado](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/148)
-    - [PR #149 — Consulta do feedback recebido pelo aluno](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/149)
-    - [PR #150 — Feedback do treinador e notificação do aluno](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/150)
-    - [Issue #126 — Verificação e validação dos artefatos e acompanhamento das correções](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/126)
-    - Reunião de demonstração e validação com Lucas em 29/11.
+<details class="sj-requirement" id="ev-c11">
+<summary><span class="sj-requirement-id">C11</span><span class="sj-requirement-name">30/11 a 06/12 — Construção (Correções da Entrega Anterior)</span><span class="sj-requirement-tags"><span class="sj-tag">Em andamento</span></span></summary>
+<div class="sj-requirement-body">
+<div class="sj-record-full">
+<p class="sj-record-label">Correções e ajustes (sem novos RFs)</p>
+<ul>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/151">PR #151 — Padronização da navegação e dos estados visuais</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/155">PR #155 — Atualização dos termos e fluxo de consentimento</a></li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/161">PR #161 — Melhorias na navegação mobile de alunos e treinadores</a></li>
+<li>Issues, commits e testes ligados às correções pós-demonstração do C10.</li>
+</ul>
+</div>
+<div class="sj-record-full sj-record-return"><a href="#64-catalogo-de-evidencias-por-ciclo">Voltar ao catálogo de evidências ↑</a></div>
+</div>
+</details>
 
-??? note "C11 (30/11 a 06/12) — Construção (Correções da Entrega Anterior)"
-    Foco exclusivo em correções e ajustes da entrega anterior, sem novas funcionalidades planejadas:
-
-    - [PR #151 — Padronização da navegação e dos estados visuais](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/151)
-    - [PR #155 — Atualização dos termos e fluxo de consentimento](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/155)
-    - [PR #161 — Melhorias na navegação mobile de alunos e treinadores](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/161)
-    - Issues, commits e testes ligados às correções pós-demonstração do C10.
-
-??? note "C12 (07/12 a 08/12) — Cutover (Pendente)"
-    Evidências a registrar após execução: checklist de homologação final, validação assistida com Lucas, testes ponta a ponta, correções críticas, registro de *deploy*, documentação mínima de uso e limitações conhecidas.
-
+<details class="sj-requirement" id="ev-c12">
+<summary><span class="sj-requirement-id">C12</span><span class="sj-requirement-name">07/12 a 08/12 — Cutover (Homologação e Implantação)</span><span class="sj-requirement-tags"><span class="sj-tag">Pendente</span></span></summary>
+<div class="sj-requirement-body">
+<div class="sj-record-full">
+<p class="sj-record-label">Evidências previstas após execução</p>
+<p>Checklist de homologação final, validação assistida com Lucas, testes ponta a ponta, correções críticas, registro de <em>deploy</em>, documentação mínima de uso e limitações conhecidas.</p>
+</div>
+<div class="sj-record-full sj-record-return"><a href="#64-catalogo-de-evidencias-por-ciclo">Voltar ao catálogo de evidências ↑</a></div>
+</div>
+</details>
 ### Critérios transversais e rastreabilidade
 
 - Manter vínculo entre visão do produto, RFs, RNFs e funcionalidades, e entre exercício, vídeo-base, vídeo de execução e feedback.
