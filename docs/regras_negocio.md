@@ -4,7 +4,7 @@ Condições que orientam permissões e comportamentos do produto. Abra uma regra
 
 [Catálogo funcional](requisitos.md) · [Critérios de aceitação](criterios_aceitacao.md)
 
-<p class="sj-reference-status">Em revisão: cadastro, aprovação administrativa e estados dos exercícios ainda precisam de confirmação.</p>
+<p class="sj-reference-status">Em revisão: o fluxo de cadastro de menores de idade (RN16) ainda precisa de confirmação.</p>
 
 ## Consultar regras
 
@@ -30,7 +30,7 @@ Cada usuário possui permissão para editar apenas seus próprios dados pessoais
 O aluno autenticado pode solicitar a exclusão da própria conta e dos seus dados pessoais, vídeos e feedbacks. A solicitação exibe um aviso de que a ação é irreversível e só é executada após confirmação explícita. Depois da exclusão, as credenciais antigas deixam de dar acesso e os vídeos são removidos do armazenamento. Dados que precisem ser mantidos por obrigação legal são anonimizados ou retidos apenas pelo prazo exigido. A exclusão também atende à revogação do consentimento do responsável [RN16](#rn16).
  
 ## RN06 · Estrutura e Ciclo de Vida dos Exercícios {#rn06}
- ```markdown
+
 Um planejamento de treinamento é composto por treinos, os quais organizam exercícios selecionados da biblioteca com seus respectivos parâmetros de execução (séries, repetições ou duração). Todo exercício inicia com o estado **"A fazer"**; após a execução, o aluno pode alterá-lo para **"Feito"** (ou retorná-lo para **"A fazer"** enquanto não avaliado), sem exigir o envio de vídeo. Cabe exclusivamente ao treinador validá-lo como **"Concluído"** ou devolvê-lo como **"Corrigir/Refazer"**. Ao receber **"Corrigir/Refazer"**, o aluno realiza nova tentativa e marca **"Feito"** novamente; as tentativas anteriores e seus feedbacks são preservados no histórico. Um exercício **"Concluído"** não pode mais ser alterado pelo aluno.
 
 ## RN07 · Estados e Conclusão do Treino {#rn07}
@@ -40,10 +40,10 @@ O estado do treino resulta da situação de seus exercícios (RN06). Enquanto ho
 ## RN08 · Escala e Vigência da Percepção de Dificuldade {#rn08}
 
 O registro da percepção de dificuldade de um exercício pelo aluno deve obedecer à escala inteira fixa de **1 a 5**. O aluno pode registrar e alterar a nota enquanto o exercício não estiver **"Concluído"** e o treino correspondente não estiver **"Concluído"**. Em nova tentativa (após "Corrigir/Refazer"), a nota pode ser registrada novamente.
-```
+
 ## RN09 · Limite de Mídia por Submissão de Exercício {#rn09}
  
-Cada tentativa de envio [RN32](#rn32) aceita exatamente 1 (um) arquivo de vídeo, nos formatos `.mp4` ou `.mov`, com duração máxima de **60 segundos** e tamanho máximo de **50 MB**. Uma nova tentativa só é aberta quando o treinador devolve o treino para "Corrigir/Refazer" [RN07](#rn07).
+Cada tentativa de envio [RN32](#rn32) aceita exatamente 1 (um) arquivo de vídeo, nos formatos `.mp4` ou `.mov`, com duração máxima de **60 segundos** e tamanho máximo de **50 MB**. Uma nova tentativa só é aberta quando o treinador devolve o exercício para "Corrigir/Refazer" [RN06](#rn06).
  
 ## RN10 · Imutabilidade de Vídeo Após Feedback {#rn10}
  
@@ -55,7 +55,7 @@ Somente o treinador registra e edita o feedback textual vinculado a uma tentativ
 
 ## RN12 · Política de Recuperação de Senha {#rn12}
 
-A redefinição de senha esquecida ocorre por link enviado ao e-mail cadastrado, válido por 1 hora e de uso único. Um novo pedido invalida o link anterior. A resposta ao pedido é a mesma para e-mail cadastrado ou não, sem revelar se ele existe. A nova senha deve atender à política da [RN24]RN24.
+A redefinição de senha esquecida ocorre por link enviado ao e-mail cadastrado, válido por 1 hora e de uso único. Um novo pedido invalida o link anterior. A resposta ao pedido é a mesma para e-mail cadastrado ou não, sem revelar se ele existe. A nova senha deve atender à política da [RN24](#rn24).
 
 ## RN13 · Integridade Referencial na Exclusão de Planejamentos e Exercícios {#rn13}
  
@@ -71,7 +71,7 @@ O acesso às funcionalidades da plataforma é condicionado ao aceite expresso do
  
 ## RN16 · Consentimento do Responsável para Aluno Menor de Idade {#rn16}
 
-O aluno com menos de 18 anos, identificado pela data de nascimento, só recebe o código do treinador depois que um responsável legal assina o termo de consentimento entregue pelo treinador. O termo cobre os dados cadastrais, os dados de saúde (lesões) e os vídeos de execução, e o treinador guarda o documento assinado. No cadastro, o aluno menor declara que o termo foi assinado; sem essa declaração, o cadastro não é concluído. A revogação do consentimento segue a exclusão de dados da [RN05]RN05.
+O aluno com menos de 18 anos, identificado pela data de nascimento, só recebe o código do treinador depois que um responsável legal assina o termo de consentimento entregue pelo treinador. O termo cobre os dados cadastrais, os dados de saúde (lesões) e os vídeos de execução, e o treinador guarda o documento assinado. No cadastro, o aluno menor declara que o termo foi assinado; sem essa declaração, o cadastro não é concluído. A revogação do consentimento segue a exclusão de dados da [RN05](#rn05).
  
 ## RN17 · Unicidade do Feedback do Aluno por Exercício {#rn17}
  
@@ -87,7 +87,7 @@ O feedback do aluno não pode estar vazio nem ter só espaços em branco, e tem 
  
 ## RN20 · Autoria e Vigência da Edição do Feedback do Aluno {#rn20}
  
-Só o aluno que escreveu o feedback pode registrá-lo e editá-lo, e apenas enquanto o treino correspondente não estiver **"Concluído"**, o que inclui o período em que ele está devolvido para **"Corrigir/Refazer"**. A edição substitui o texto anterior, sem histórico de versões, e o feedback passa a indicar que foi editado. O treinador consulta o feedback do aluno, mas nunca o edita nem exclui.
+Só o aluno que escreveu o feedback pode registrá-lo e editá-lo, e apenas enquanto o exercício e o treino correspondentes não estiverem **"Concluído"**, o que inclui o período em que o exercício está devolvido para **"Corrigir/Refazer"**. A edição substitui o texto anterior, sem histórico de versões, e o feedback passa a indicar que foi editado. O treinador consulta o feedback do aluno, mas nunca o edita nem exclui.
  
 ## RN21 · Preservação do Feedback do Aluno no Histórico {#rn21}
  
@@ -107,7 +107,7 @@ A senha de qualquer usuário deve ter no mínimo 6 caracteres e, na troca, ser d
 
 ## RN25 · Dados Obrigatórios de Cadastro {#rn25}
 
-O cadastro do aluno exige: código do treinador, nome, sobrenome, apelido, e-mail, data de nascimento, altura(centímetros), envergadura(centímetros), com duas casas decimais; peso, em quilogramas, com duas casas decimais; frequência de atividade física, em dias por semana, de 1 a 7; objetivos (até 500 caracteres) e senha. O cadastro do treinador exige código de ativação, nome, sobrenome, apelido, telefone, e-mail e senha. Nos dois cadastros, o aceite dos termos [RN15](#rn15) é obrigatório. Para o aluno menor de idade, também é obrigatória a declaração da [RN16]RN16.
+O cadastro do aluno exige: código do treinador, nome, sobrenome, apelido, e-mail, data de nascimento, altura(centímetros), envergadura(centímetros), com duas casas decimais; peso, em quilogramas, com duas casas decimais; frequência de atividade física, em dias por semana, de 1 a 7; objetivos (até 500 caracteres) e senha. O cadastro do treinador exige código de ativação, nome, sobrenome, apelido, telefone, e-mail e senha. Nos dois cadastros, o aceite dos termos [RN15](#rn15) é obrigatório. Para o aluno menor de idade, também é obrigatória a declaração da [RN16](#rn16).
 
 ## RN26 · Consulta de Dados Cadastrais {#rn26}
 
@@ -135,4 +135,4 @@ Erros comuns e orientações corretivas pertencem a um exercício da biblioteca.
  
 ## RN32 · Vídeo e Feedback por Tentativa {#rn32}
 
-Cada envio de vídeo do aluno é uma tentativa vinculada a um exercício do treino. O feedback do treinador fica associado a uma única tentativa. Uma nova tentativa só é aberta quando o treinador devolve o treino para "Corrigir/Refazer" (RN07, RN09). Ela começa sem feedback e não herda o feedback da anterior. As tentativas anteriores, com os respectivos feedbacks, continuam disponíveis para consulta.
+Cada envio de vídeo do aluno é uma tentativa vinculada a um exercício do treino. O feedback do treinador fica associado a uma única tentativa. Uma nova tentativa só é aberta quando o treinador devolve o exercício para "Corrigir/Refazer" ([RN06](#rn06), [RN09](#rn09)). Ela começa sem feedback e não herda o feedback da anterior. As tentativas anteriores, com os respectivos feedbacks, continuam disponíveis para consulta.
