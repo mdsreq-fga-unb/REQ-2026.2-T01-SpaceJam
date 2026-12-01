@@ -31,7 +31,7 @@
 <summary><span class="sj-requirement-id">RF1101</span><span class="sj-requirement-name">Cadastrar aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno se cadastre informando o código do treinador e os dados: nome, sobrenome, apelido, e-mail, data de nascimento, altura, peso, envergadura, frequência semanal de atividade física, objetivos e senha.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno se cadastre informando o código do treinador e os dados: nome, sobrenome, apelido, e-mail, data de nascimento, altura, peso, envergadura, frequência semanal de atividade física, objetivos e senha. A senha é definida pelo próprio usuário no cadastro, sem credencial temporária nem troca obrigatória no primeiro acesso.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us01" class="sj-story"><strong>US01</strong> Como aluno, quero cadastrar um perfil validando o código do meu treinador, para ter acesso aos meus treinos e ingressar na carteira dele.</p>
 </div>
@@ -48,7 +48,7 @@
 <summary><span class="sj-requirement-id">RF1102</span><span class="sj-requirement-name">Cadastrar treinador</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador se cadastre no sistema com informações: nome, sobrenome, apelido, telefone, senha e email, mediante o código de ativação definido na implantação. Ao concluir o cadastro, o sistema gera o código do treinador, exibido no perfil dele, que os alunos usam para se cadastrar.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador se cadastre no sistema com informações: nome, sobrenome, apelido, telefone, senha e email, mediante o código de ativação definido na implantação. A senha é definida pelo próprio usuário no cadastro, sem credencial temporária nem troca obrigatória no primeiro acesso. Ao concluir o cadastro, o sistema gera o código do treinador, exibido no perfil dele, que os alunos usam para se cadastrar.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us02" class="sj-story"><strong>US02</strong> Como treinador, quero cadastrar minha conta de treinador na plataforma, para poder gerenciar meus alunos, prescrever treinos e avaliar os desempenhos dos alunos.</p>
 </div>
