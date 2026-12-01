@@ -17,6 +17,9 @@ As atas preservam discussões e encaminhamentos da data de cada encontro. Para c
 | 05/10/2026 | Reunião da equipe | [Consultar ata](atas/2026-10-05-equipe.md) |
 | 08/10/2026 | Reunião com Lucas | [Consultar ata](atas/2026-10-08-lucas.md) |
 | 16/11/2026 | Reunião da equipe | [Consultar registro de consulta](#reuniao-equipe-2026-11-16) |
+| 29/11/2026 | Demonstração do incremento com Lucas | [Consultar registro e minutagens](atas/2026-11-29-demonstracao-incremento.md) |
+
+O [registro de verificação e validação](verificacao_validacao.md) reúne os testes internos e o retorno do cliente.
 
 ## Reunião da equipe — 16/11/2026 {#reuniao-equipe-2026-11-16}
 
