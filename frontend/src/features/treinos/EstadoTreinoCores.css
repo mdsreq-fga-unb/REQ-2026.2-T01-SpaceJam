@@ -1,0 +1,19 @@
+.estado-treino-cor[data-status]:is(.treino-selo, .treino-hero-selo, .meu-planejamento__status, .detalhes-planejamento__cartao .detalhes-planejamento__status) {
+  background: var(--estado-treino-fundo);
+  color: var(--estado-treino-texto);
+}
+
+.estado-treino-cor:is([data-status='em-andamento'], [data-status='EM_ANDAMENTO']) {
+  --estado-treino-fundo: #402520;
+  --estado-treino-texto: #ffb092;
+}
+
+.estado-treino-cor:is([data-status='feito'], [data-status='FEITO'], [data-status='concluido'], [data-status='CONCLUIDO']) {
+  --estado-treino-fundo: #20382c;
+  --estado-treino-texto: #b6ebc6;
+}
+
+.estado-treino-cor:is([data-status='corrigir-refazer'], [data-status='CORRIGIR'], [data-status='CORRIGIR_REFAZER']) {
+  --estado-treino-fundo: #3a2a1c;
+  --estado-treino-texto: #ffc59a;
+}

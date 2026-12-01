@@ -1,0 +1,116 @@
+.marca-v2 > .marca-v2__imagem {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.marca-v2 > .marca-v2__imagem > img {
+  display: block;
+  width: 36px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.marca-v2 > span.marca-v2__nome {
+  color: #fafafa;
+  font: 700 24px/30px 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.menu-v2 > .menu-v2__item:is(a, span) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 12px;
+  font: 400 13px/1.25 Barlow, Arial, sans-serif;
+  text-align: center;
+  text-decoration: none;
+}
+
+.menu-v2 > .menu-v2__item:not([aria-current]) {
+  background: #1d1d20;
+  color: #fafafa;
+}
+
+.menu-v2 > .menu-v2__item[aria-disabled='true'] {
+  color: #b8b8bf;
+}
+
+.menu-v2 > .menu-v2__item[aria-current='page'] {
+  background: linear-gradient(100deg, #791710, #d63f1e);
+  box-shadow: inset 0 0 0 1px #ff9a6c;
+  color: #fff;
+  font-weight: 700;
+}
+
+.menu-v2 > .menu-v2__item:focus-visible {
+  outline: 2px solid #ff9a6c;
+  outline-offset: 2px;
+}
+
+.pular-conteudo {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-150%);
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #ffb18a;
+  color: #161618;
+  font: 700 16px/24px Barlow, sans-serif;
+  text-decoration: none;
+}
+
+.pular-conteudo:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid #ffb18a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 359px) {
+  .marca-v2 > span.marca-v2__nome { font-size: 20px; }
+  .menu-v2 > .menu-v2__item:is(a, span) { font-size: 12px; }
+}
+
+@media (max-width: 899px) {
+  .menu-v2 {
+    align-items: center;
+    gap: 8px;
+    min-block-size: 72px;
+  }
+
+  .menu-v2 > .menu-v2__item { height: 48px; }
+}
+
+@media (min-width: 900px) {
+  .marca-v2 > .marca-v2__imagem > img {
+    width: 64px;
+    height: 68px;
+  }
+
+  .sj52__menu.menu-v2,
+  .sj-novo__menu.menu-v2 { padding-block-start: 16px; }
+
+  .sj-planejamentos__menu.menu-v2 { padding-block-start: 40px; }
+  .perfil-acompanhado__navegacao.menu-v2 { padding-block-start: 4px; }
+
+  .menu-v2 > .menu-v2__item:is(a, span) {
+    justify-content: flex-start;
+    padding-inline: 8px;
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .menu-v2 > .menu-v2__item:not([aria-current]) { background: transparent; }
+}
+
+@media (hover: hover) {
+  .menu-v2 > a.menu-v2__item:not([aria-current]):hover {
+    background: #28282d;
+  }
+}
