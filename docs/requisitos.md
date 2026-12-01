@@ -235,7 +235,7 @@
 <summary><span class="sj-requirement-id">RF1213</span><span class="sj-requirement-name">Registrar dificuldade</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno registre o nível de dificuldade em uma escala de 1 a 5 que sentiu ao realizar o exercício.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno registre, em escala inteira de 1 a 5, o nível de dificuldade que sentiu ao realizar o exercício, enquanto o exercício e o treino não estiverem &quot;Concluído&quot;. Em nova tentativa após &quot;Corrigir/Refazer&quot;, o registro pode ser feito novamente.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us13" class="sj-story"><strong>US13</strong> Como aluno, quero registrar a dificuldade que senti na execução do exercício, para o treinador entender em quais momentos e cargas tive mais dificuldade.</p>
 </div>
@@ -251,9 +251,9 @@
 <summary><span class="sj-requirement-id">RF1214</span><span class="sj-requirement-name">Editar dificuldade</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno modifique o nível de dificuldade da escala de 1 a 5 que sentiu ao realizar o exercício, até o momento em que o treino passado não estiver como concluído para o aluno.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno modifique o nível de dificuldade (escala inteira de 1 a 5) que registrou para o exercício, enquanto o exercício e o treino não estiverem &quot;Concluído&quot;. Após a conclusão, o registro fica somente para leitura.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
-<p id="us14" class="sj-story"><strong>US14</strong> Como aluno, quero modificar a dificuldade que registrei enquanto o treino estiver vigente, para ser assertivo e corrigir avaliações precipitadas.</p>
+<p id="us14" class="sj-story"><strong>US14</strong> Como aluno, quero modificar a dificuldade que registrei enquanto o exercício e o treino não estiverem concluídos, para ser assertivo e corrigir avaliações precipitadas.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP2</a><br>Aluno</p></div>
@@ -267,9 +267,9 @@
 <summary><span class="sj-requirement-id">RF1215</span><span class="sj-requirement-name">Registrar conclusão de treino</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador registre a conclusão do treino de acordo com a análise presencial do treinador ou vídeo enviado pelo aluno, quando houver.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador, com base na análise presencial ou no vídeo enviado pelo aluno (quando houver), valide cada exercício marcado como &quot;Feito&quot; (&quot;Concluído&quot;) ou o devolva como &quot;Corrigir/Refazer&quot; com feedback, e registre a conclusão formal do treino (&quot;Concluído&quot;). Ao devolver um exercício, o treino retorna para &quot;Em andamento&quot; e o histórico das tentativas é preservado. Essas ações são exclusivas do treinador.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
-<p id="us15" class="sj-story"><strong>US15</strong> Como treinador, quero registrar conclusão dos treinos dos meus alunos para &quot;Concluído&quot;, para auditar e validar o progresso deles após analisar a execução.</p>
+<p id="us15" class="sj-story"><strong>US15</strong> Como treinador, quero validar ou devolver os exercícios dos meus alunos e registrar a conclusão dos treinos como &quot;Concluído&quot;, para auditar e validar o progresso deles após analisar a execução.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP2</a><br>Treinador</p></div>
@@ -403,7 +403,7 @@
 <summary><span class="sj-requirement-id">RF2306</span><span class="sj-requirement-name">Consultar status de treino</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador identifique o estado de cada treino planejado, como em andamento ou concluído.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador identifique o estado de cada treino planejado (&quot;Em andamento&quot;, &quot;Feito&quot; ou &quot;Concluído&quot;) e o estado de cada exercício (&quot;A fazer&quot;, &quot;Feito&quot;, &quot;Concluído&quot; ou &quot;Corrigir/Refazer&quot;).</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us23" class="sj-story"><strong>US23</strong> Como treinador, quero consultar o andamento e status do treino, para aprimorar o acompanhamento da execução diária de cada aluno.</p>
 </div>
@@ -499,7 +499,7 @@
 <summary><span class="sj-requirement-id">RF2312</span><span class="sj-requirement-name">Registrar status do treino</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno registre o status do treino indicando como &quot;Feito&quot;. Enquanto não estiver &quot;Feito&quot;, constará como &quot;Em andamento&quot;. A conclusão formal (&quot;Concluído&quot;) é registrada pelo treinador.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno registre como &quot;Feito&quot; cada exercício que executou (sem exigir vídeo) e, quando todos estiverem &quot;Feito&quot; ou &quot;Concluído&quot;, o treino. Enquanto isso não ocorrer, o treino consta como &quot;Em andamento&quot;. A validação (&quot;Concluído&quot;) e a devolução (&quot;Corrigir/Refazer&quot;) são registradas exclusivamente pelo treinador.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us29" class="sj-story"><strong>US29</strong> Como aluno, quero marcar um treino como feito, para que o treinador acompanhe meu progresso e valide a conclusão.</p>
 </div>
@@ -869,7 +869,7 @@
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno autenticado edite um feedback que ele mesmo registrou, enquanto o treino ligado a esse feedback não estiver com o estado &quot;Concluído&quot;.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
-<p id="us50" class="sj-story"><strong>US50</strong> Como aluno, quero editar o feedback que registrei num exercício enquanto o treino não estiver concluído, para corrigir ou completar o que relatei ao treinador.</p>
+<p id="us50" class="sj-story"><strong>US50</strong> Como aluno, quero editar o feedback que registrei num exercício enquanto o exercício e o treino não estiverem concluídos, para corrigir ou completar o que relatei ao treinador.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE3 - CP6</a><br>Aluno</p></div>

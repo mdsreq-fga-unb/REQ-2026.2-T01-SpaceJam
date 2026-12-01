@@ -65,9 +65,9 @@ Os dados de cada atleta \(a\) são particionados em dois grupos: dados cadastrai
 
 - \(E\): conjunto de exercícios;
 - \(T\): conjunto de treinos prescritos;
-- \(\text{estado}_T: T \to \{\text{A\_fazer}, \text{Concluido}, \text{Corrigir\_Refazer}\}\).
+- \(\text{estado}_T: T \to \{\text{A\_fazer}, \text{Feito}, \text{Concluido}, \text{Corrigir\_Refazer}\}\).
 
-Cada item de treino prescrito em \(T\) (montado a partir da biblioteca \(E\)) encontra-se sempre em um dos três estados: *A fazer*, *Concluído* ou *Corrigir/Refazer*.
+Cada item de treino prescrito em \(T\) (montado a partir da biblioteca \(E\)) encontra-se sempre em um dos quatro estados: *A fazer*, *Feito*, *Concluído* ou *Corrigir/Refazer*.
 
 ### 1.5 Vídeos e feedbacks
 
@@ -300,7 +300,7 @@ M'=M\setminus\{m\}
 **Tradução em linguagem natural:**
 
 - **Antes:** O treinador logado deve estar vinculado ao atleta autor do vídeo existente \(m\).
-- **Depois:** O feedback é salvo vinculado ao vídeo; se a decisão \(\delta\) for *Devolvido*, o treino \(\tau\) muda para **Corrigir/Refazer**; se for *Aprovado*, passa para **Concluído**.
+- **Depois:** O feedback é salvo vinculado ao vídeo; se a decisão \(\delta\) for *Devolvido*, o exercício \(\tau\) muda para **Corrigir/Refazer** e o treino retorna para **Em andamento**; se for *Aprovado*, passa para **Concluído**.
 
 ### OP-04 — Inativação/Exclusão de Atleta com Retenção Histórica
 

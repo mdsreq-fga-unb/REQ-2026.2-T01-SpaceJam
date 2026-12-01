@@ -31,15 +31,15 @@ O treinador pode excluir o perfil de um atleta que não esteja mais sob seu acom
  
 ## RN06 · Estrutura e Ciclo de Vida dos Exercícios {#rn06}
  
-Um planejamento de treinamento é composto por treinos, os quais organizam exercícios selecionados da biblioteca com seus respectivos parâmetros de execução (séries, repetições ou duração). Todo exercício inicia com o estado **"A fazer"**; após a execução, o aluno pode alterá-lo para **"Feito"** (ou retorná-lo para **"A fazer"** enquanto não avaliado), cabendo exclusivamente ao treinador validá-lo como **"Concluído"** ou devolvê-lo como **"Corrigir/Refazer"** para nova tentativa.
+Um planejamento de treinamento é composto por treinos, os quais organizam exercícios selecionados da biblioteca com seus respectivos parâmetros de execução (séries, repetições ou duração). Todo exercício inicia com o estado **"A fazer"**; após a execução, o aluno pode alterá-lo para **"Feito"** (ou retorná-lo para **"A fazer"** enquanto não avaliado), sem exigir o envio de vídeo. Cabe exclusivamente ao treinador validá-lo como **"Concluído"** ou devolvê-lo como **"Corrigir/Refazer"**. Ao receber **"Corrigir/Refazer"**, o aluno realiza nova tentativa e marca **"Feito"** novamente; as tentativas anteriores e seus feedbacks são preservados no histórico. Um exercício **"Concluído"** não pode mais ser alterado pelo aluno.
  
 ## RN07 · Estados e Conclusão do Treino {#rn07}
  
-Enquanto não estiver concluído, o treino permanece com o estado **"Em andamento"**. Após realizá-lo, o aluno pode marcá-lo como **"Feito"**, e cabe exclusivamente ao treinador registrar a conclusão formal do treino (**"Concluído"**) com base em análise presencial ou dos vídeos enviados.
+O estado do treino resulta da situação de seus exercícios (RN06). Enquanto houver exercício que não esteja "Feito" ou "Concluído", o treino permanece **"Em andamento"**. Quando todos os exercícios estiverem "Feito" ou "Concluído", o aluno pode marcar o treino como **"Feito"**, que fica aguardando validação. Cabe exclusivamente ao treinador registrar a conclusão formal do treino (**"Concluído"**), com base em análise presencial ou dos vídeos enviados; ao fazê-lo, os exercícios ainda não validados passam para "Concluído". Se o treinador devolver algum exercício como "Corrigir/Refazer", o treino volta para "Em andamento".
  
 ## RN08 · Escala e Vigência da Percepção de Dificuldade {#rn08}
  
-O registro da percepção de dificuldade de um exercício pelo aluno deve obedecer à escala inteira fixa de **1 a 5**. O aluno pode alterar a nota registrada apenas enquanto o treino correspondente não estiver com o estado **"Concluído"**.
+O registro da percepção de dificuldade de um exercício pelo aluno deve obedecer à escala inteira fixa de **1 a 5**. O aluno pode registrar e alterar a nota enquanto o exercício não estiver **"Concluído"** e o treino correspondente não estiver **"Concluído"**. Em nova tentativa (após "Corrigir/Refazer"), a nota pode ser registrada novamente.
  
 ## RN09 · Limite de Mídia por Submissão de Exercício {#rn09}
  
