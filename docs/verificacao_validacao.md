@@ -36,6 +36,64 @@ Em 30/11, a revisão aprofundou seis histórias em cinco fluxos do MVP (US15, US
 
 **Conferência das referências em 30/11.** O RF01211 consta como código histórico vinculado ao [RF1215](requisitos.md#rf1215). O Backlog proposto no #152 usa os pares RF1215/US15 e RF2312/US29. A [US11 atual](criterios_aceitacao.md#ca-us11) trata do histórico de lesões e dos dados de avaliação do aluno. A [representação formal](representacao_formal.md#op-03-avaliacao-do-exercicio) passou a distinguir o estado do treino do estado do exercício prescrito. O teste da US45 consulta um exercício devolvido enquanto o treino continua *Em andamento*, e a US15 tem uma operação própria para concluir ou devolver o treino. A revisão documental registra essa distinção na versão integrada; o aceite da regra com o cliente segue separado. [Backlog proposto](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/0867a332281ad3ac499cf259cbdf64e55d55ac15/docs/backlog.md#L114-L116) · [Teste de estados da US45](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/7eb596f06e62a99811d722c4bc386ad1f3e8a898/backend/apps/videos/tests.py#L1439-L1448) · [Testes da US15](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/7eb596f06e62a99811d722c4bc386ad1f3e8a898/backend/apps/treinos/tests_execucao.py#L170-L197)
 
+### Conferência documental do MVP {#cobertura-documental-mvp}
+
+A conferência de 30/11 considerou os 49 requisitos com selo MVP nas fichas do catálogo, na [versão à época da revisão](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/tree/d4d8c7f8ac0c70071cb07bedf4cea85b75a47734/docs). Para cada história, a tabela indica o cenário que descreve o resultado principal. As fichas e as seções de critérios vinculadas detalham as condições de acesso, as regras e os RNFs aplicáveis. Esta tabela registra a leitura dos artefatos. A execução dos cenários permanece documentada nas evidências dos fluxos inspecionados acima.
+
+| História e requisito | Critérios consultados | Resultado descrito na documentação |
+| --- | --- | --- |
+| [US01 · RF1101](requisitos.md#rf1101) | [CA01](criterios_aceitacao.md#ca-us01-01) | Cria a conta do aluno e a vincula ao treinador. |
+| [US02 · RF1102](requisitos.md#rf1102) | [CA01](criterios_aceitacao.md#ca-us02-01) | Ativa a conta de treinador e gera o código de vínculo. |
+| [US03 · RF1103](requisitos.md#rf1103) | [CA01](criterios_aceitacao.md#ca-us03-01) | Encerra a sessão, volta ao login e invalida o acesso anterior. |
+| [US04 · RF1104](requisitos.md#rf1104) | [CA01](criterios_aceitacao.md#ca-us04-01) | Autentica o aluno e abre sua página inicial. |
+| [US05 · RF1105](requisitos.md#rf1105) | [CA01](criterios_aceitacao.md#ca-us05-01) | Autentica o treinador e abre sua página inicial. |
+| [US07 · RF1107](requisitos.md#rf1107) | [CA01](criterios_aceitacao.md#ca-us07-01) | Salva os dados de perfil que o aluno pode editar. |
+| [US08 · RF1108](requisitos.md#rf1108) | [CA01](criterios_aceitacao.md#ca-us08-01) | Atualiza a senha e exige a nova senha no login. |
+| [US10 · RF1110](requisitos.md#rf1110) | [CA01](criterios_aceitacao.md#ca-us10-01), [CA03](criterios_aceitacao.md#ca-us10-03), [CA04](criterios_aceitacao.md#ca-us10-04) | **Parcial.** Os cenários verificam o envio do link, a expiração e a senha inválida. O caso de redefinição bem-sucedida com novo login não está explícito. |
+| [US11 · RF1111](requisitos.md#rf1111) | [CA01](criterios_aceitacao.md#ca-us11-01) | Verifica a persistência de lesões. A descrição do RF se limita a lesões. A história também cita objetivos e aptidão física, e o CA menciona objetivos. |
+| [US12 · RF1212](requisitos.md#rf1212) | [CA02](criterios_aceitacao.md#ca-us12-02), [CA03](criterios_aceitacao.md#ca-us12-03) | Mostra a nota por exercício ou informa que ela não foi registrada. |
+| [US13 · RF1213](requisitos.md#rf1213) | [CA02](criterios_aceitacao.md#ca-us13-02) | Salva a nota no exercício do treino e a disponibiliza ao treinador. |
+| [US14 · RF1214](requisitos.md#rf1214) | [CA01](criterios_aceitacao.md#ca-us14-01) | Permite ao aluno alterar a nota durante a vigência da edição. |
+| [US15 · RF1215](requisitos.md#rf1215) | [CA01](criterios_aceitacao.md#ca-us15-01), [CA02](criterios_aceitacao.md#ca-us15-02) | Conclui o treino pela ação do treinador, inclusive no cenário presencial. |
+| [US18 · RF2301](requisitos.md#rf2301) | [CA03](criterios_aceitacao.md#ca-us18-03) | Confirma que o planejamento salvo aparece para o aluno. |
+| [US19 · RF2302](requisitos.md#rf2302) | [CA01](criterios_aceitacao.md#ca-us19-01) | Atualiza a prescrição do aluno quando o treinador salva a edição. |
+| [US21 · RF2304](requisitos.md#rf2304) | [CA02](criterios_aceitacao.md#ca-us21-02) | Lista os planejamentos anteriores com seus treinos. |
+| [US23 · RF2306](requisitos.md#rf2306) | [CA01](criterios_aceitacao.md#ca-us23-01), [CA02](criterios_aceitacao.md#ca-us23-02) | Mostra o estado do treino, incluindo **Feito** enquanto aguarda avaliação. |
+| [US24 · RF2307](requisitos.md#rf2307) | [CA01](criterios_aceitacao.md#ca-us24-01) | Estrutura o treino com os exercícios e os parâmetros prescritos. |
+| [US25 · RF2308](requisitos.md#rf2308) | [CA01](criterios_aceitacao.md#ca-us25-01) | Salva a nova configuração do treino. |
+| [US27 · RF2310](requisitos.md#rf2310) | [CA02](criterios_aceitacao.md#ca-us27-02), [CA03](criterios_aceitacao.md#ca-us27-03) | Mostra os treinos, exercícios e parâmetros do planejamento vigente e prevê o estado vazio. |
+| [US28 · RF2311](requisitos.md#rf2311) | [CA01](criterios_aceitacao.md#ca-us28-01), [CA02](criterios_aceitacao.md#ca-us28-02) | Lista as execuções anteriores do aluno acompanhado e seus detalhes. |
+| [US29 · RF2312](requisitos.md#rf2312) | [CA01](criterios_aceitacao.md#ca-us29-01) | Registra a execução indicada pelo aluno e mantém a avaliação com o treinador. |
+| [US30 · RF2413](requisitos.md#rf2413) | [CA01](criterios_aceitacao.md#ca-us30-01) | Disponibiliza o exercício cadastrado na biblioteca e nas novas prescrições. |
+| [US33 · RF2416](requisitos.md#rf2416) | [CA03](criterios_aceitacao.md#ca-us33-03) | Exibe os pares de erro e orientação associados ao exercício. |
+| [US35 · RF2418](requisitos.md#rf2418) | [CA01](criterios_aceitacao.md#ca-us35-01), [CA02](criterios_aceitacao.md#ca-us35-02), [CA03](criterios_aceitacao.md#ca-us35-03) | Mostra título e descrição do vídeo-base na consulta e após a edição. |
+| [US36 · RF2419](requisitos.md#rf2419) | [CA01](criterios_aceitacao.md#ca-us36-01) | Disponibiliza a orientação registrada na consulta ao exercício. |
+| [US37 · RF2420](requisitos.md#rf2420) | [CA01](criterios_aceitacao.md#ca-us37-01), [CA02](criterios_aceitacao.md#ca-us37-02) | Atualiza a orientação ou retira a entrada removida da consulta. |
+| [US38 · RF2421](requisitos.md#rf2421) | [CA01](criterios_aceitacao.md#ca-us38-01) | Mostra os dados técnicos do exercício, inclusive orientação e vídeo-base quando disponível. |
+| [US39 · RF2422](requisitos.md#rf2422) | [CA01](criterios_aceitacao.md#ca-us39-01) | Mostra a versão editada na biblioteca e a usa nas novas prescrições. |
+| [US41 · RF2424](requisitos.md#rf2424) | [CA01](criterios_aceitacao.md#ca-us41-01), [CA02](criterios_aceitacao.md#ca-us41-02) | Retorna exercícios pela busca exata ou parcial, sem diferenciar maiúsculas. |
+| [US42 · RF3501](requisitos.md#rf3501) | [CA01](criterios_aceitacao.md#ca-us42-01), [CA04](criterios_aceitacao.md#ca-us42-04) | Valida os limites do arquivo e descreve o vínculo do vídeo salvo ao exercício do treino. |
+| [US43 · RF3502](requisitos.md#rf3502) | [CA02](criterios_aceitacao.md#ca-us43-02) | Substitui o vídeo pela nova tentativa enviada enquanto a ação é permitida. |
+| [US45 · RF3604](requisitos.md#rf3604) | [CA01](criterios_aceitacao.md#ca-us45-01) | Vincula o feedback registrado pelo treinador ao exercício. |
+| [US46 · RF3605](requisitos.md#rf3605) | [CA01](criterios_aceitacao.md#ca-us46-01) | Atualiza o feedback quando o treinador autorizado edita o registro. |
+| [US48 · RF3607](requisitos.md#rf3607) | [CA01](criterios_aceitacao.md#ca-us48-01), [CA04](criterios_aceitacao.md#ca-us48-04) | Exibe o alerta de feedback e abre a avaliação correspondente. |
+| [US49 · RF3608](requisitos.md#rf3608) | [CA01](criterios_aceitacao.md#ca-us49-01), [CA02](criterios_aceitacao.md#ca-us49-02), [CA03](criterios_aceitacao.md#ca-us49-03) | **Parcial.** Os critérios cobrem texto inválido, registro existente e privacidade. O primeiro salvamento válido está descrito no requisito e foi exercitado no reteste. |
+| [US50 · RF3609](requisitos.md#rf3609) | [CA01](criterios_aceitacao.md#ca-us50-01) | Salva o conteúdo editado e indica a edição durante o período permitido. |
+| [US51 · RF3610](requisitos.md#rf3610) | [CA01](criterios_aceitacao.md#ca-us51-01) | Mostra ao treinador o relato do aluno por exercício, incluindo a indicação de edição. |
+| [US52 · RF4701](requisitos.md#rf4701) | [CA01](criterios_aceitacao.md#ca-us52-01) | Lista os alunos vinculados à carteira do treinador. |
+| [US53 · RF4802](requisitos.md#rf4802) | [CA02](criterios_aceitacao.md#ca-us53-02) | Mostra ao aluno os próprios dados de cadastro. |
+| [US55 · RF4804](requisitos.md#rf4804) | [CA01](criterios_aceitacao.md#ca-us55-01), [CA03](criterios_aceitacao.md#ca-us55-03) | Lista os vídeos do aluno e permite a reprodução por endereço protegido. |
+| [US56 · RF4805](requisitos.md#rf4805) | [CA01](criterios_aceitacao.md#ca-us56-01), [CA02](criterios_aceitacao.md#ca-us56-02), [CA03](criterios_aceitacao.md#ca-us56-03) | Disponibiliza ao treinador os vídeos dos alunos da carteira com contexto e reprodução. |
+| [US57 · RF4806](requisitos.md#rf4806) | [CA01](criterios_aceitacao.md#ca-us57-01) | Mostra ao aluno as avaliações que recebeu do treinador. |
+| [US58 · RF4807](requisitos.md#rf4807) | [CA01](criterios_aceitacao.md#ca-us58-01), [CA02](criterios_aceitacao.md#ca-us58-02) | Mostra ao aluno o histórico de seus treinos e os detalhes de cada execução. |
+| [US59 · RF4808](requisitos.md#rf4808) | [CA01](criterios_aceitacao.md#ca-us59-01), [CA02](criterios_aceitacao.md#ca-us59-02) | Mostra ao aluno os próprios objetivos, inclusive após atualizá-los. |
+| [US60 · RF4809](requisitos.md#rf4809) | [CA01](criterios_aceitacao.md#ca-us60-01), [CA02](criterios_aceitacao.md#ca-us60-02) | Mostra os treinos prescritos ao aluno e o detalhe dos exercícios. |
+| [US61 · RF4810](requisitos.md#rf4810) | [CA01](criterios_aceitacao.md#ca-us61-01), [CA02](criterios_aceitacao.md#ca-us61-02) | Mostra ao treinador os dados cadastrais, os objetivos e o histórico de lesões do aluno vinculado. |
+| [US63 · RF4812](requisitos.md#rf4812) | [CA01](criterios_aceitacao.md#ca-us63-01) | Exige o aceite explícito e registra a data e a versão dos termos. |
+| [US64 · RF4813](requisitos.md#rf4813) | [CA01](criterios_aceitacao.md#ca-us64-01) | Processa a exclusão ou a anonimização dos dados da conta. |
+
+Na US11, a [RN04](regras_negocio.md#rn04) permite ao treinador registrar lesões e editar objetivos. Os requisitos do módulo de aptidão física ficaram [fora do MVP](mvp.md#requisitos-fora-do-mvp). Na US49, o [reteste de 30/11](atas/2026-11-29-demonstracao-incremento.md#reteste-feedback) registra o primeiro salvamento válido, a edição e a consulta do feedback. Na US10, a [RN12](regras_negocio.md#rn12) descreve o uso do código ou link temporário para redefinir a senha.
+
 ## Testes de envio e consulta de vídeos em 29/11 {#testes-video-us42-us55}
 
 **Data da execução:** 29/11/2026. **Versão avaliada:** commit `16803e2` da branch `back_front/us42-enviar-video-execucao`. **Ambiente:** aplicativo e API locais, PostgreSQL no Docker para a suíte de backend e Supabase Storage real nos testes ponta a ponta, com contas e vídeo de teste. O relatório inclui capturas no Microsoft Edge em larguras de 1316 px e 390 px. [Versão testada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/16803e2b947f0f73c6c528558326009623688941) · [PR #146](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/146)
@@ -86,5 +144,13 @@ Em 30/11/2026, entre 19h50 e 19h52, na conversa do grupo da equipe no WhatsApp, 
 Na primeira tentativa de 30/11/2026, o endereço temporário via Cloudflare Tunnel retornou `NXDOMAIN`. A tentativa terminou antes da abertura do player. O [GitHub Pages](https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/) é o endereço da documentação.
 
 Mais tarde no mesmo dia, às 22h56, o grupo compartilhou com o treinador a [instância de entrega no Render](https://spacejam-basquete.onrender.com/). A conferência desse endereço verificou a disponibilidade da página pública, com HTTP 200.
+
+### Conferência interna da navegação pública {#navegacao-publica-render}
+
+Em 30/11, a verificação pelo navegador abriu a tela de login do aluno, alternou para o perfil do treinador, abriu **Esqueci minha senha** e voltou ao login. A partir do perfil do aluno, **Criar conta** abriu o formulário com os campos de código do treinador e data de nascimento. Durante a observação, a caixa de aceite permaneceu desativada enquanto a tela indicava o carregamento dos termos. A conferência foi feita sem sessão autenticada e abrangeu a abertura das telas e a navegação entre elas.
+
+O HTML público apresentou o arquivo `index-gaiMgvMS.js`, que identifica o pacote de frontend servido nessa conferência. O ensaio de reprodução abaixo descreve uma medição distinta, dentro da área autenticada.
+
+### Procedimento de medição da reprodução
 
 Com a instância disponível, abrir um vídeo fictício por **Meus vídeos** ([US55 CA03](criterios_aceitacao.md#ca-us55-03)) e medir, com o cache desativado e Fast 4G, o intervalo entre a ação de abrir e reproduzir o vídeo e o primeiro quadro efetivamente apresentado. Registrar a versão publicada, o tamanho do arquivo e os tempos por tentativa. O alvo de 5 segundos para esse ensaio de reprodução é distinto do escopo da [RNF10](requisitos_nao_funcionais.md#rnf10), que mede o carregamento completo de telas sob concorrência.
