@@ -311,7 +311,7 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 - **Método:** conferência local das condições de carregamento (≤ 5 s, Fast 4G e até 50 requisições simultâneas) e análise das divergências de versão/critérios no PR #154 (docs/aplicacao_dor_dod.md e docs/analise_upload_desempenho.md), combinada à execução planejada de throttling Fast 4G e teste de carga (k6 ou Locust) com medição de p95 e HTTP 5xx.
 - **Ambiente:** ambiente local de documentação e análise do PR #154 (docs/aplicacao_dor_dod.md e docs/analise_upload_desempenho.md), sem execução de teste de carga em ambiente de homologação até o momento.
-- **Resultado esperado:** carregamento completo em até 5 s no p95 e   erros HTTP 5xx; no recorte local do PR #154, foi registrada a conciliação de escopo/condições sem medição de carga em homologação.
+- **Resultado esperado:** carregamento completo em até 5 s no p95 e 0 erros HTTP 5xx; no recorte local do PR #154, foi registrada a conciliação de escopo/condições sem medição de carga em homologação.
 - **Evidências:** registros locais em docs/aplicacao_dor_dod.md e docs/analise_upload_desempenho.md (PR #154); relatórios de carga (k6/Locust) e logs HTTP pendentes.
 - **Status:** registro local vinculado ao PR #154; validação de desempenho em ambiente de homologação pendente.
 
