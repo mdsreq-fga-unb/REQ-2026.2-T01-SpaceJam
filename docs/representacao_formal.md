@@ -63,11 +63,13 @@ Os dados de cada atleta \(a\) são particionados em dois grupos: dados cadastrai
 
 **Rastreabilidade:** [CP2](requisitos.md#cp2)–[CP4](requisitos.md#cp4), [RF2307](requisitos.md#rf2307), [RN06](regras_negocio.md#rn06), [RN07](regras_negocio.md#rn07), [RNF04](requisitos_nao_funcionais.md#rnf04).
 
-- \(E\): conjunto de exercícios;
+- \(E\): conjunto de exercícios da biblioteca;
 - \(T\): conjunto de treinos prescritos;
-- \(\text{estado}_T: T \to \{\text{A\_fazer}, \text{Concluido}, \text{Corrigir\_Refazer}\}\).
+- \(P\): conjunto de exercícios prescritos, montados a partir de \(E\), com \(\text{treino}: P \to T\);
+- \(\text{estado}_P: P \to \{\text{A\_fazer}, \text{Feito}, \text{Concluido}, \text{Corrigir\_Refazer}\}\);
+- \(\text{estado}_T: T \to \{\text{Em\_andamento}, \text{Feito}, \text{Corrigir\_Refazer}, \text{Concluido}\}\).
 
-Cada item de treino prescrito em \(T\) (montado a partir da biblioteca \(E\)) encontra-se sempre em um dos três estados: *A fazer*, *Concluído* ou *Corrigir/Refazer*.
+O exercício prescrito começa em *A fazer* ([RN06](regras_negocio.md#rn06)). O treino começa em *Em andamento*. Na [US29](criterios_aceitacao.md#ca-us29), o aluno marca o treino como *Feito*. Na [US15](criterios_aceitacao.md#ca-us15), o treinador registra a conclusão ou devolve o treino para correção.
 
 ### 1.5 Vídeos e feedbacks
 
@@ -271,16 +273,20 @@ M'=M\setminus\{m\}
 - **Antes:** O atleta logado deve ser o autor do vídeo \(m\), não pode existir nenhum feedback vinculado a \(m\) e, em caso de troca, o novo vídeo deve cumprir os limites de formato, duração e tamanho definidos em `INV-05`.
 - **Depois:** O vídeo antigo é removido e, na substituição, o novo passa a integrar o acervo \(M'\).
 
-### OP-03 — Registro de Feedback e Transição de Estado do Treino
+### OP-03 — Registro de Feedback e Avaliação do Exercício {#op-03-avaliacao-do-exercicio}
 
-**Rastreabilidade:** [RF3604](requisitos.md#rf3604), [RN06](regras_negocio.md#rn06), [RN07](regras_negocio.md#rn07).
+**Rastreabilidade:** [RF3604](requisitos.md#rf3604), [RN06](regras_negocio.md#rn06), [RN10](regras_negocio.md#rn10), [RN11](regras_negocio.md#rn11).
+
+Considere \(p\) o exercício prescrito, \(\tau=\text{treino}(p)\), \(m\) a submissão de vídeo atual de \(p\) e \(\delta\) a avaliação opcional do treinador.
 
 **Pré-condição:**
 
 \[
 \begin{aligned}
 &\text{sessao\_ativa}(t)\land \text{perfil}(t)=\text{Treinador}\\
-&\land (t,\text{autor}(m))\in V\land m\in M
+&\land (t,\text{autor}(m))\in V\land m\in M\\
+&\land \neg\exists f\in F:\ \text{video}(f)=m\\
+&\land \text{estado}_T(\tau)\ne\text{Concluido}
 \end{aligned}
 \]
 
@@ -288,19 +294,21 @@ M'=M\setminus\{m\}
 
 \[
 \begin{aligned}
-&F'=F\cup\{f_{\text{novo}}\}
-\land \text{video}(f_{\text{novo}})=m\\
+&F'=F\cup\{f_{\text{novo}}\}\land \text{video}(f_{\text{novo}})=m\\
+&\land \text{estado}'_T(\tau)=\text{estado}_T(\tau)\\
 &\land (\delta=\text{Devolvido}\Rightarrow
-\text{estado}'_T(\tau)=\text{Corrigir\_Refazer})\\
+\text{estado}'_P(p)=\text{Corrigir\_Refazer})\\
 &\land (\delta=\text{Aprovado}\Rightarrow
-\text{estado}'_T(\tau)=\text{Concluido})
+\text{estado}'_P(p)=\text{Concluido})\\
+&\land (\delta=\text{Sem\_avaliacao}\Rightarrow
+\text{estado}'_P(p)=\text{estado}_P(p))
 \end{aligned}
 \]
 
 **Tradução em linguagem natural:**
 
-- **Antes:** O treinador logado deve estar vinculado ao atleta autor do vídeo existente \(m\).
-- **Depois:** O feedback é salvo vinculado ao vídeo; se a decisão \(\delta\) for *Devolvido*, o treino \(\tau\) muda para **Corrigir/Refazer**; se for *Aprovado*, passa para **Concluído**.
+- **Antes:** O treinador logado está vinculado ao aluno. A submissão atual ainda não recebeu feedback e o treino ainda não foi concluído.
+- **Depois:** O feedback fica vinculado ao vídeo. Com avaliação, o exercício é concluído ou devolvido para correção. Sem avaliação, o exercício mantém seu estado. O treino mantém seu estado, e sua conclusão ou devolução segue a operação da [US15](criterios_aceitacao.md#ca-us15).
 
 ### OP-04 — Inativação/Exclusão de Atleta com Retenção Histórica
 

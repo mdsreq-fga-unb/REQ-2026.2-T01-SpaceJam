@@ -79,6 +79,8 @@ A seguir, são descritas as atividades e técnicas de Engenharia de Requisitos a
 - **Verificação interna:** revisão por pares por meio de *Pull Requests* (PRs), conferência dos critérios de aceitação e aplicação de testes unitários automatizados para módulos críticos e testes funcionais manuais para as demais funcionalidades.
 - **Validação incremental com o cliente:** demonstração de funcionalidades prontas ao treinador Lucas (e aos atletas, conforme disponibilidade) para validar a aderência à rotina real de treino e retroalimentar o backlog.
 
+O [registro de verificação e validação](verificacao_validacao.md) reúne os achados da revisão interna, as correções acompanhadas e o retorno do cliente por iteração.
+
 #### Organização e Atualização
 
 - **Gestão do fluxo no quadro Kanban (Miro):** acompanhamento visual das tarefas, responsáveis, prioridades, dependências e estados de execução nas iterações do **quadro Kanban do [Miro](https://miro.com/app/board/uXjVHrFoSVo=/)**, refletindo mudanças e replanejamentos no [backlog](backlog.md).
