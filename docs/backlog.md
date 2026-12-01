@@ -179,10 +179,61 @@ A seleção de escopo combina **MoSCoW** e **Complexidade Técnica (CT, escala 1
 ### Fluxo de Atualização, Validação e Rastreabilidade
 
 1. **Fonte única:** Qualquer alteração de declaração, prioridade ou critério é feita exclusivamente na ficha correspondente em [requisitos.md](requisitos.md), [regras_negocio.md](regras_negocio.md), [requisitos_nao_funcionais.md](requisitos_nao_funcionais.md) ou [criterios_aceitacao.md](criterios_aceitacao.md).
-2. **Reflexo na execução:** Ao concluir um item bloqueador, atualizar o estado dos itens dependentes de `Bloqueado` para `A fazer` na planilha de acompanhamento e nesta página.
-3. **Prioridade vs. Validação (Papel do Validador e Saída de `Em validação`):** A inclusão de um requisito no MVP indica **prioridade de construção**, não entrega concluída. Após a implementação e a revisão por pares interna, o item avança para **`Em validação`**, onde o responsável pela homologação é o cliente **Lucas Cordeiro** (treinador titular do Space Jam). Um item somente transita de **`Em validação`** para **`Concluído`** mediante:
+2. **Busca de impacto e registro:** Ao alterar uma regra ou requisito, procurar o código alterado nos demais documentos e nas tabelas do Miro, ajustar cada ocorrência e registrar a mudança, com origem, artefatos afetados e PR, no [Registro de mudanças](#registro-de-mudancas) (exemplo completo: [MUD-01](#mud-01)).
+3. **Reflexo na execução:** Ao concluir um item bloqueador, atualizar o estado dos itens dependentes de `Bloqueado` para `A fazer` na planilha de acompanhamento e nesta página.
+4. **Prioridade vs. Validação (Papel do Validador e Saída de `Em validação`):** A inclusão de um requisito no MVP indica **prioridade de construção**, não entrega concluída. Após a implementação e a revisão por pares interna, o item avança para **`Em validação`**, onde o responsável pela homologação é o cliente **Lucas Cordeiro** (treinador titular do Space Jam). Um item somente transita de **`Em validação`** para **`Concluído`** mediante:
    * Cumprimento integral dos critérios de aceitação individualizados ([criterios_aceitacao.md](criterios_aceitacao.md)) e do [DoD](dor_dod.md); e
    * Demonstração funcional ou retorno formal do cliente **Lucas Cordeiro** aprovando o comportamento esperado sem pendências bloqueantes (apenas revisão interna ou ausência de retorno do cliente mantém o item em `Em validação`).
+
+### Registro de mudanças nos requisitos {#registro-de-mudancas}
+
+Esta subseção mostra o fluxo acima aplicado a mudanças concretas: da origem (reunião, validação ou revisão) até as regras, os requisitos, as histórias, os critérios de aceitação e o planejamento. Cada nova mudança relevante ganha uma linha em [Outras mudanças registradas](#outras-mudancas), com origem, situação vigente e artefatos atualizados.
+
+#### MUD-01 · Execução do exercício sem vídeo e relato do aluno {#mud-01}
+
+| Campo | Registro |
+| --- | --- |
+| Origem | [Reunião com Lucas de 26/09/2026](atas/2026-09-26-lucas.md). Trechos: 00:30:37–00:32:03 (status do exercício e envio opcional de vídeo) e 00:46:19–00:47:00 (relato do próprio atleta). |
+| Decisão | O aluno pode registrar a execução de um exercício e relatar dificuldades sem enviar vídeo. O relato do aluno é distinto do feedback do treinador. |
+| Situação | Incorporada ao catálogo, ao planejamento e à construção. Itens do backlog em `Em validação` com o cliente (backlog v1.5, 01/12/2026). |
+
+##### Caminho da mudança {#mud-01-caminho}
+
+| Etapa | Artefato | Como a decisão aparece | Quando e onde |
+| --- | --- | --- | --- |
+| 1. Origem | [Ata de 26/09](atas/2026-09-26-lucas.md) | Encaminhamentos: avaliar o registro da execução dos exercícios e diferenciar o relato do atleta do feedback do treinador. | Ata registrada em 10/10 (commit `5ae4374`) |
+| 2. Planejamento | [Cronograma, ciclo C3](cronograma.md#61-ciclos-realizados-e-em-andamento) | O retorno do cliente no C3 registra que o atleta pode registrar conclusão ou dificuldades sem enviar vídeo. | Cronograma |
+| 3. Protótipo | [Protótipo de baixa fidelidade](reunioes.md#validacao-do-prototipo-inicial) ([Figma](https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=31-864)) | Fluxos do atleta e do treinador com a execução do exercício, apresentados ao Lucas antes da construção. | Ciclo C4, semana de 11/10 ([cronograma](cronograma.md#61-ciclos-realizados-e-em-andamento)) |
+| 4. Regras | [RN06](regras_negocio.md#rn06), [RN07](regras_negocio.md#rn07), [RN08](regras_negocio.md#rn08) | O aluno marca o exercício como "Feito" sem exigir vídeo; o treinador valida ou devolve com base em análise presencial ou no vídeo; a dificuldade usa escala de 1 a 5. | Estados por exercício: [PR #167](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/167) (issue #110), 30/11 |
+| 4. Regras | [RN17](regras_negocio.md#rn17) a [RN21](regras_negocio.md#rn21) | Relato do aluno: um por exercício, até 1.000 caracteres, visível só ao aluno e ao treinador, editável enquanto não houver conclusão. | Commit `b5a86d9`, 15/11 |
+| 5. Requisitos | [RF2312](requisitos.md#rf2312), [RF1215](requisitos.md#rf1215), [CP5](requisitos.md#cp5) | Marcação "Feito" sem vídeo; validação pelo treinador "com base na análise presencial ou no vídeo enviado (quando houver)"; envio de vídeo descrito como opcional. | Catálogo |
+| 5. Requisitos | [RF1213](requisitos.md#rf1213), [RF1214](requisitos.md#rf1214), [RF1212](requisitos.md#rf1212) | Registro, edição e consulta da dificuldade, sem depender de vídeo. | Catálogo |
+| 5. Requisitos | [RF3608](requisitos.md#rf3608), [RF3609](requisitos.md#rf3609), [RF3610](requisitos.md#rf3610) | Registro, edição e consulta do relato do aluno, separados do feedback do treinador ([RF3604](requisitos.md#rf3604)). | Commit `b5a86d9`, 15/11 |
+| 6. Histórias e CAs | [US29](criterios_aceitacao.md#ca-us29) | CA06 (sem vídeo) e CA07 (marcação por exercício). | Critérios |
+| 6. Histórias e CAs | [US15](criterios_aceitacao.md#ca-us15) | CA02 (conclusão presencial, sem marcação prévia do aluno) e CA05 (devolução do exercício). | Critérios |
+| 6. Histórias e CAs | [US13](criterios_aceitacao.md#ca-us13), [US49](criterios_aceitacao.md#ca-us49) a [US51](criterios_aceitacao.md#ca-us51) | Dificuldade e relato do aluno, com bloqueio após a conclusão. | Critérios |
+| 7. Backlog | [Iteração 3](#iteracao-3-ciclo-c10-planejamento-prescricao-execucao-e-feedback-textual-do-atleta-23nov-a-29nov) e [Iteração 4](#iteracao-4-ciclo-c11-dificuldade-videos-feedback-assincrono-lgpd-e-homologacao-final-30nov-a-08dez) | RF2312, RF1215, RF3608 e RF3609 na Iteração 3; RF1213, RF1214, RF1212 e RF3610 na Iteração 4. Todos em `Em validação`. | Backlog v1.5, 01/12 |
+| 8. Acompanhamento | [Planilha de Acompanhamento de USs](https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0) | Estado das histórias US13, US15, US29 e US49 a US51 durante a validação com Lucas. | Planilha |
+
+##### Pontos que estavam parciais e foram corrigidos {#mud-01-correcoes}
+
+A mudança de estados para o nível do exercício (issue #110) atualizou a RN06, a RN07 e a RN08, mas outras regras e critérios que dependiam delas continuaram falando em "treino devolvido". A busca de impacto (passo 3) encontrou e corrigiu:
+
+| Onde | Antes | Depois |
+| --- | --- | --- |
+| [RN09](regras_negocio.md#rn09) e [RN32](regras_negocio.md#rn32) | A nova tentativa abria quando o treinador devolvia o **treino**. | A nova tentativa abre quando o treinador devolve o **exercício** (RN06). |
+| [RN20](regras_negocio.md#rn20) | O relato podia ser editado enquanto o **treino** não estivesse concluído, "inclusive devolvido". | O relato pode ser editado enquanto o **exercício e o treino** não estiverem concluídos, inclusive com o exercício devolvido. |
+| [US29](criterios_aceitacao.md#ca-us29) CA01 e CA02 | O treino podia estar em "Corrigir/Refazer"; ao desfazer a marcação, o estado voltava para "Em andamento". | Quem fica em "Corrigir/Refazer" é o exercício; ao desfazer a marcação, o exercício volta para "A fazer" e o treino, se estava "Feito", volta para "Em andamento". |
+| [US19](criterios_aceitacao.md#ca-us19) CA05, [US15](criterios_aceitacao.md#ca-us15) CA03 e CA07, [US45](criterios_aceitacao.md#ca-us45) CA06 | Citavam o treino em "Corrigir/Refazer" ou a devolução do treino. | Citam o exercício devolvido. |
+| `criterios_aceitacao.md` | Os CAs da US15, da US29 e da US42 estavam dentro de blocos de código; o bloco da US42 não era fechado, e as páginas seguintes apareciam como código. | Blocos removidos; os critérios voltam a ser exibidos como fichas. |
+
+
+#### Outras mudanças registradas {#outras-mudancas}
+
+| Código | Mudança | Origem | Situação vigente | Artefatos atualizados |
+| --- | --- | --- | --- | --- |
+| MUD-02 | Testes de aptidão física fora do MVP | [Ata de 26/09](atas/2026-09-26-lucas.md) (testes presenciais) e [ata de 08/10](atas/2026-10-08-lucas.md#priorizacao-discutida); recorte de 13/10 | Confirmada com o cliente em 30/11 ([MVP §3.1](mvp.md#31-registro-de-decisao-sobre-testes-de-aptidao-fisica)). RF1216, RF1217, RF4803 e RF4811 ficam no backlog posterior. | [MVP §3.1](mvp.md#31-registro-de-decisao-sobre-testes-de-aptidao-fisica), [Backlog §10.1](#conciliacao-de-conflitos-entre-catalogo-miro-e-mvp), [Cronograma §6.2](cronograma.md#62-planejamento-dos-proximos-ciclos) |
+| MUD-03 | Aprovação administrativa do treinador substituída por treinador único com código de ativação; vínculo do aluno pelo código do treinador | [Ata de 26/09](atas/2026-09-26-lucas.md) (autocadastro do atleta, com autorização do treinador); regra do treinador único com código de ativação incluída em 16/11 (commit `08153cc`) | [RN01](regras_negocio.md#rn01) e [RN02](regras_negocio.md#rn02) | [US01](criterios_aceitacao.md#ca-us01) e [US02](criterios_aceitacao.md#ca-us02); [Reuniões](reunioes.md). A [representação formal](representacao_formal.md), que ainda descrevia aprovação administrativa, foi descontinuada e marcada como histórica |
 
 <span id="historico-de-revisao"></span>
 
@@ -190,6 +241,7 @@ A seleção de escopo combina **MoSCoW** e **Complexidade Técnica (CT, escala 1
 
 | Data | Versão | Descrição | Autor |
 | :---: | :---: | :--- | :--- |
+| 01/12/2026 | 1.6 | Inclusão da busca de impacto e do registro de mudanças no fluxo de atualização, e da subseção Registro de mudanças, com a MUD-01 rastreada de ponta a ponta e as mudanças MUD-02 e MUD-03. | Eduardo Oliveira |
 | 01/12/2026 | 1.5 | Ajuste dos estados para refletir que apenas os itens das Iterações 1 e 2 estão completamente validados (`Concluído`: 20 RFs + `SETUP-01`), mantendo os 28 RFs das Iterações 3 e 4 em `Em validação` e 1 RF (`RF4812`) `Em refinamento` conforme a Planilha de Acompanhamento de USs. | Equipe Space Jam |
 | 30/11/2026 | 1.4 | Consolidação do plano em 4 iterações (ciclos C8 a C11, 09/nov a 08/dez/2026); atualização da organização da equipe em 3 duplas mistas (Guilherme, Thiago e Paulo no Backend; Luiz, Júlia e Anderson no Frontend); alinhamento do fluxo de menores de idade com consentimento do responsável (RN16/RN25). | Equipe Space Jam |
 | 30/11/2026 | 1.3 | Sincronização completa das iterações com o `cronograma.md` (09/nov a 08/dez/2026), consolidação dos estados reais de execução/validação com a Planilha de Acompanhamento, registro da imagem atualizada da Iteração 1 no Miro e explicitação do cliente Lucas Cordeiro e dos critérios de saída de `Em validação`. | Equipe Space Jam |
