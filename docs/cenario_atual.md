@@ -4,35 +4,40 @@
 ## 1.1 Identificação do Cliente/Parceiro
 
 
-- **Nome:** Lucas Cordeiro (Professor/Treinador de Basquete).
-- **Atuação:** Treinador autônomo de basquete, com foco principal em atendimentos individuais e possibilidade de turmas ou escolinhas.
-- **Representante:** Lucas Cordeiro.
-- **Formas de contato:** WhatsApp e Teams.
-- **Vínculo com o projeto:** Cliente real e parte interessada principal, responsável por apresentar e validar informações sobre o negócio, participar da elicitação e confirmar necessidades e requisitos do produto.
+## 1.1 Identificação do Cliente/Parceiro
+
+| Informação | Descrição |
+| --- | --- |
+| Cliente | Lucas Cordeiro |
+| Atuação | Professor e treinador autônomo de basquete |
+| Modalidade de atendimento | Principalmente treinos individuais, com possibilidade de turmas ou escolinhas |
+| Canais de comunicação | WhatsApp e Teams |
+| Participação no projeto | Elicitação, esclarecimento de necessidades e validação dos requisitos |
 
 
 ## 1.2 Introdução ao Negócio e Contexto
 
+Lucas Cordeiro realiza o acompanhamento individual de
+atletas de basquete, principalmente por meio de treinos
+presenciais, observação da execução dos exercícios,
+aplicação de testes e adaptação dos treinamentos.
 
-O professor Lucas atua na instrução e no desenvolvimento técnico de atletas de basquete,
-principalmente por meio de treinos presenciais individuais. O acompanhamento ocorre durante as
-aulas, com observação da execução e aplicação de testes físicos e específicos da modalidade. A partir
-dos resultados e das necessidades de cada atleta, Lucas adapta o treinamento.
+### Organização da rotina
 
+| Atividade | Forma de realização |
+| --- | --- |
+| Comunicação com atletas | WhatsApp e Instagram |
+| Planejamento e registro de informações | Samsung Notes, Word e caderno |
+| Orientação dos exercícios | Demonstração e correção presencial |
+| Avaliação dos atletas | Observação e aplicação de testes físicos e específicos da modalidade |
+| Adaptação dos treinos | Análise das necessidades e dos resultados individuais |
 
-O contato com atletas e potenciais clientes ocorre pelo WhatsApp e pelo Instagram. Para planejar e organizar treinos e informações dos atletas, Lucas utiliza
-Samsung Notes, Word e um caderno. Além disso, será utilizado o Teams para futuras reuniões.
+### Limitações do cenário atual
 
-
-Durante o treino presencial, Lucas demonstra exercícios, observa e corrige a execução, realiza
-testes e ajusta o planejamento. Entre as informações que considera relevantes estão altura, peso,
-envergadura, histórico de lesões e objetivos.
-
-
-A organização atual funciona, mas poderia ser mais eficiente. Como os registros ficam distribuídos
-entre Samsung Notes, Word e caderno, localizar informações, manter um histórico e comparar a
-evolução dos atletas exige consolidação manual. Além disso, a qualidade dos testes depende de
-condições adequadas de espaço, equipamentos, tempo, auxílio de outras pessoas e padronização.
+- Dificuldade de acompanhamento fora dos encontros presenciais.
+- Necessidade de consolidar informações registradas em ferramentas diferentes.
+- Dificuldade de consultar históricos e comparar a evolução.
+- Dependência de condições adequadas para a realização de testes presenciais.
 
 
 ## 1.3 Rich Picture
@@ -52,14 +57,14 @@ A Rich Picture a seguir representa somente o cenário atual: contato por WhatsAp
 
 ### Problema central
 
-
-**Problema central**
-
 O treinador enfrenta dificuldades para acompanhar continuamente o desenvolvimento individual dos atletas, especialmente fora dos encontros presenciais, e para visualizar e comparar sua evolução ao longo do tempo. Embora as informações de planejamento, testes e desempenho sejam registradas principalmente no Samsung Notes, a ausência de recursos integrados para organizar o histórico, relacionar resultados e acompanhar a execução dos exercícios limita a análise do progresso e a identificação de necessidades de adaptação dos treinamentos.
 
-**Evolução do entendimento do problema**
+!!! note "Evolução do entendimento do problema"
+    A compreensão do problema foi refinada ao longo
+    das interações com o cliente.
 
-Inicialmente, a equipe identificou a dispersão dos registros como o principal problema do negócio. Entretanto, após novas interações com Lucas, verificou-se que as informações são mantidas principalmente no Samsung Notes e que a necessidade mais relevante está relacionada ao acompanhamento da evolução individual dos atletas, inclusive à distância. Dessa forma, a organização e a centralização das informações passaram a ser compreendidas como meios para solucionar o problema mais amplo de acompanhamento contínuo, e não como objetivos isolados.
+    Consulte o [registro HD01 — Reformulação do problema central](historico.md#hd01-reformulacao-do-problema-central)
+    para acompanhar essa evolução.
 
 
 ### Problemas observados
@@ -115,27 +120,16 @@ A justificativa da exclusão dos testes físicos, pendente de confirmação form
 
 ## 1.5 Desafios do Projeto
 
+| Desafio | Implicação para o projeto |
+| --- | --- |
+| Elicitação e validação | Compreender a rotina do treinador e conciliar sua disponibilidade com o desenvolvimento. |
+| Delimitação do problema | Distinguir as necessidades do cenário atual das decisões sobre a solução. |
+| Privacidade e consentimento | Garantir o tratamento adequado de dados, vídeos e feedbacks individuais. |
+| Condições dos testes físicos | Reconhecer os limites do software diante das necessidades de espaço, equipamentos, tempo e padronização. |
+| Escopo acadêmico | Priorizar um MVP compatível com o prazo da disciplina. |
 
-- **Elicitação e validação:** compreender a rotina real do treinador e validar decisões com
-Lucas, cuja disponibilidade pode influenciar o ritmo das entrevistas.
-
-
-- **Delimitação entre problema e solução:** manter a documentação do cenário atual separada
-das decisões sobre o produto proposto.
-
-
-- **Privacidade e consentimento:** tratar vídeos de atletas e feedbacks individuais como
-informações privadas, com acesso restrito.
-
-
-- **Condições de teste e limites da solução:** reconhecer que a plataforma apoia registros,
-histórico e comparação, mas não substitui espaço, equipamentos, tempo, auxílio ou
-padronização necessários aos testes.
-
-
-- **Restrição de escopo acadêmico:** priorizar um MVP realizável durante a disciplina e
-manter ranking, métricas avançadas e expansão para outras modalidades como evoluções futuras.
-
+As decisões decorrentes desses desafios estão registradas
+no [Histórico e decisões do projeto](historico.md).
 
 ## 1.6 Mapa de Stakeholders
 
@@ -290,9 +284,9 @@ deve ser lida como hipóteses do produto, e não como necessidades confirmadas.
 
 
 ??? abstract "Histórico de revisão"
-
     | Data | Versão | Descrição | Autor |
     | --- | --- | --- | --- |
-    | 30/11/2026 | 1.2 | Revisão da leitura da Figura 3 (§1.6): inclusão da evidência que confirma a faixa etária dos atletas (15 e 17 anos), registro de que a representação de atletas menores e responsáveis descreve uma situação confirmada e separação, em "Limites da representação", entre os elementos confirmados (faixa etária, responsáveis, consentimento atendido pelo Termo v1.0) e as hipóteses restantes (perda de vídeos e vínculo com o feedback). | Anderson Fernandes da Silva |
-    | 30/11/2026 | 1.1 | Alinhamento ao fluxo do Termo de Consentimento v1.0 (30/11/2026), aprovado pelo treinador em 28/11/2026: retirada do bloqueio de cadastro de menores e dos dados fictícios; o MVP atende os atletas menores (15 e 17 anos) com o termo assinado pelo responsável, arquivado pelo treinador e declarado no cadastro (RF1101); o RF4814 no pós-MVP fica restrito à automação do módulo parental. Ajustes na tabela de stakeholders, na §1.6, na §1.7 e na subseção de necessidades dos atletas. | Anderson Fernandes da Silva |
-    | 30/11/2026 | 1.0 | Alinhamento do cenário ao recorte do MVP (Unidade 3): ligação entre a oportunidade do produto completo e o que o MVP e o pós-MVP cobrem (§1.4); registro consistente da faixa etária dos atletas (menores, 15 e 17 anos) e da relação com o consentimento legal (RN16/LGPD) e com o RF4814 fora do MVP (§1.6, §1.7); revisão das linhas de Atletas e Pais ou responsáveis na tabela de stakeholders; correção de digitação ("responsáveis"); nova subseção com as necessidades dos atletas como hipóteses derivadas do treinador, que representa a ótica do atleta no MVP. | Anderson Fernandes da Silva |
+    | 01/12/2026 | 1.3 | Reorganização da estrutura do documento, simplificação dos textos, utilização de tabelas para facilitar a leitura, centralização dos registros históricos na página de Histórico e Decisões e correção da formatação do histórico de revisão. | Júlia Amanda |
+    | 30/11/2026 | 1.2 | Revisão da representação dos stakeholders, inclusão de evidências sobre a faixa etária dos atletas e distinção entre informações confirmadas e hipóteses. | Anderson Fernandes da Silva |
+    | 30/11/2026 | 1.1 | Atualização do fluxo de consentimento dos responsáveis, retirada da restrição de cadastro de menores e adequação das seções de stakeholders e segmentação dos usuários. | Anderson Fernandes da Silva |
+    | 30/11/2026 | 1.0 | Alinhamento do cenário atual ao escopo do MVP, revisão dos stakeholders e identificação das necessidades dos atletas como hipóteses derivadas da perspectiva do treinador. | Anderson Fernandes da Silva |
