@@ -1,23 +1,40 @@
 # 2. Solução Proposta
 
 
+
 ## 2.1 Objetivo Geral do Produto
 
+!!! abstract "Objetivo Geral (OG)"
+    Tornar mais eficiente o acompanhamento individual dos
+    atletas de Lucas, por meio de uma aplicação web responsiva
+    capaz de centralizar informações de perfil, resultados de
+    testes, planejamento, exercícios, treinos e histórico
+    de evolução.
 
-O objetivo geral do produto é tornar mais eficiente o acompanhamento individual dos atletas de Lucas, por meio de uma aplicação web responsiva capaz de centralizar informações de perfil, resultados de testes, planejamento, exercícios, treinos e histórico de evolução.
+### Proposta de valor
 
-A solução busca centralizar os recursos de acompanhamento dos atletas em uma única plataforma, facilitando o monitoramento à distância e a análise de seu desenvolvimento ao longo do tempo. O treinador poderá acompanhar o progresso individual e identificar necessidades de melhoria e adaptar os treinamentos. Os atletas, por sua vez, poderão consultar suas atividades e acompanhar a própria evolução de forma organizada.
+| Público | Contribuição da solução |
+| --- | --- |
+| Treinador | Acompanhar o progresso individual, identificar necessidades de melhoria e adaptar os treinamentos. |
+| Atleta | Consultar suas atividades, receber orientações e acompanhar sua evolução de forma organizada. |
 
-Como recurso complementar aos encontros presenciais, o MVP contemplará a funcionalidade de envio privado de vídeos vinculados aos exercícios, permitindo que o treinador forneça feedback individualizado. O envio de vídeos será opcional para o atleta, mas a disponibilização desse recurso integra o escopo previsto para a primeira versão do produto. Os critérios de aceitação, limites de armazenamento e procedimentos de privacidade serão refinados e validados ao longo das iterações com o cliente.
+### Acompanhamento remoto
 
-Esse recurso não substituirá a análise presencial do treinador, mas ampliará as possibilidades de acompanhamento individual fora dos encontros presenciais.
+Como complemento aos encontros presenciais, o MVP contempla
+o envio privado e opcional de vídeos associados aos exercícios,
+permitindo que o treinador forneça feedback individualizado.
 
-Dessa forma, o produto pretende oferecer um ambiente único para organização, acompanhamento e comunicação entre treinador e atleta, respeitando as particularidades e necessidades individuais de cada usuário.
+Os critérios de aceitação, limites de armazenamento e
+procedimentos de privacidade devem ser refinados e validados
+ao longo das iterações com o cliente.
 
+!!! note "Limites da solução"
+    O acompanhamento remoto não substitui a análise presencial
+    do treinador. A plataforma funciona como um recurso
+    complementar de organização, acompanhamento e comunicação.
 
-A figura a seguir representa exclusivamente o cenário futuro apoiado pela solução proposta,
-mantendo a descrição do cenário atual restrita à Seção 1.
-
+A figura a seguir representa o cenário futuro apoiado pela
+solução proposta.
 
 ![Rich Picture do cenário futuro apoiado pela solução proposta](imagens/rich_picture_cenario_futuro.png){:  width="667" height="365" }
 
@@ -25,45 +42,230 @@ mantendo a descrição do cenário atual restrita à Seção 1.
 *Figura 4 — Rich Picture do cenário futuro apoiado pela solução proposta.*
 
 
+
 ## 2.2 Objetivos Específicos (OE) do Produto
 
+Os objetivos específicos abrangem o produto completo. Cada objetivo apresenta sua cobertura na primeira entrega e as funcionalidades reservadas para evolução posterior.
 
-Os objetivos específicos descrevem o **produto completo**. Como o [MVP](mvp.md) é um recorte desse produto, cada objetivo traz a indicação **No MVP**, que separa o que a primeira entrega cobre do que fica para o **pós-MVP** (primeira onda evolutiva). A justificativa do recorte está na [Seção 2.3](#escopo-inicial-do-produto) e no [registro da exclusão dos testes físicos](#exclusao-testes-fisicos).
+!!! info "Delimitação do escopo"
+    Consulte o [MVP](mvp.md), a [Seção 2.3](#escopo-inicial-do-produto) e o [registro da exclusão dos testes físicos](#exclusao-testes-fisicos) para compreender as justificativas do recorte.
 
-- **OE1 — Centralizar as informações dos atletas:** Reduzir a dispersão dos dados de perfil, testes, planejamento e treinos, tornando mais eficiente a consulta do histórico e a comparação da evolução de cada atleta.
+### OE1 — Centralizar as informações dos atletas
 
-    **No MVP coberto sem teste físico** Centraliza o perfil do atleta ([RF1107](requisitos.md#rf1107), [RF4802](requisitos.md#rf4802), [RF4810](requisitos.md#rf4810)), os objetivos ([RF4808](requisitos.md#rf4808)), o histórico de lesões ([RF1111](requisitos.md#rf1111)), os planejamentos e os treinos realizados ([RF2304](requisitos.md#rf2304), [RF2311](requisitos.md#rf2311), [RF4807](requisitos.md#rf4807)). **Pós-MVP:** registro e consulta dos resultados de testes de aptidão física ([RF1216](requisitos.md#rf1216), [RF1217](requisitos.md#rf1217), [RF4803](requisitos.md#rf4803), [RF4811](requisitos.md#rf4811)) e comparação de treinamentos ([RF2305](requisitos.md#rf2305)). Assim, no MVP a evolução é consultada pelo histórico de treinos, e não por resultados de testes comparados ao longo do tempo.
+Consolidar dados de perfil, testes, planejamento e treinos para facilitar a consulta do histórico individual e a comparação da evolução dos atletas.
 
+=== "MVP"
 
-- **OE2 — Apoiar a organização dos treinamentos:** disponibilizar de forma estruturada informações sobre objetivos, histórico de lesões, resultados de testes, exercícios e orientações específicas, auxiliando o treinador na organização e adaptação dos treinamentos. A decisão sobre a adaptação do treinamento permanecerá sob responsabilidade do treinador, não sendo objetivo do produto realizar recomendações ou decisões automatizadas.
+    **Cobertura parcial, sem testes físicos.**
 
-    **No MVP — sem resultado de teste físico.** Para orientar a adaptação, o treinador dispõe de objetivos, lesões, exercícios com orientações e erros comuns ([RF2413](requisitos.md#rf2413), [RF2416](requisitos.md#rf2416), [RF2419](requisitos.md#rf2419)), planejamentos e treinos ([RF2301](requisitos.md#rf2301), [RF2307](requisitos.md#rf2307)), além da dificuldade (escala de 1 a 5) e do relato escrito do atleta ([RF1213](requisitos.md#rf1213), [RF3608](requisitos.md#rf3608)). **Pós-MVP:** uso dos resultados de testes físicos como subsídio para a adaptação, associação de planejamentos e exercícios a objetivos ([RF2303](requisitos.md#rf2303), [RF2415](requisitos.md#rf2415)) e filtro de exercícios por fundamento ([RF2414](requisitos.md#rf2414)).
+    - Perfil do atleta: [RF1107](requisitos.md#rf1107), [RF4802](requisitos.md#rf4802) e [RF4810](requisitos.md#rf4810).
+    - Objetivos: [RF4808](requisitos.md#rf4808).
+    - Histórico de lesões: [RF1111](requisitos.md#rf1111).
+    - Planejamentos e treinos realizados: [RF2304](requisitos.md#rf2304), [RF2311](requisitos.md#rf2311) e [RF4807](requisitos.md#rf4807).
 
+    A evolução individual é acompanhada pelo histórico de treinos, sem comparação longitudinal dos resultados de testes físicos.
 
-- **OE3 — Apoiar a comunicação e o feedback individual:** Oferecer, como recurso complementar, um fluxo rastreável entre exercício, vídeo enviado e feedback privado.
+=== "Pós-MVP"
 
-    **No MVP — cobertura do fluxo central.** O MVP inclui o envio e a substituição de vídeo ([RF3501](requisitos.md#rf3501), [RF3502](requisitos.md#rf3502)), a consulta dos vídeos pelo treinador ([RF4805](requisitos.md#rf4805)), o registro, a edição e a notificação do feedback ([RF3604](requisitos.md#rf3604), [RF3605](requisitos.md#rf3605), [RF3607](requisitos.md#rf3607)), a consulta pelo atleta ([RF4804](requisitos.md#rf4804), [RF4806](requisitos.md#rf4806)) e o relato do atleta ([RF3608](requisitos.md#rf3608)–[RF3610](requisitos.md#rf3610)). **Pós-MVP:** exclusão de vídeos e de feedbacks ([RF3503](requisitos.md#rf3503), [RF3606](requisitos.md#rf3606)).
+    - Registro e consulta dos resultados de testes de aptidão física: [RF1216](requisitos.md#rf1216), [RF1217](requisitos.md#rf1217), [RF4803](requisitos.md#rf4803) e [RF4811](requisitos.md#rf4811).
+    - Comparação de treinamentos: [RF2305](requisitos.md#rf2305).
 
+### OE2 — Apoiar a organização dos treinamentos
 
-- **OE4 — Preservar a privacidade das informações:** Preservar a privacidade dos dados, vídeos e orientações individuais de cada atleta.
+Reunir objetivos, registros de lesões, resultados de testes, exercícios e orientações para auxiliar o treinador no planejamento e na adaptação das atividades.
 
-    **No MVP — cobertura do fluxo central.** O MVP inclui perfis distintos e isolamento por vínculo treinador–atleta ([RN02](regras_negocio.md#rn02), [RN03](regras_negocio.md#rn03)), aceite de termos de uso e privacidade ([RF4812](requisitos.md#rf4812)), solicitação de exclusão dos próprios dados ([RF4813](requisitos.md#rf4813)) e o consentimento do responsável legal pelos atletas menores de idade por meio do [Termo de Consentimento v1.0](https://drive.google.com/file/d/1AzZxZ0BTCBjzgwiGta2gL4it9rUDl7Ge/view?usp=sharing): o responsável assina, o treinador arquiva e o aluno declara a entrega no cadastro ([RF1101](requisitos.md#rf1101), [RN16](regras_negocio.md#rn16)). **Pós-MVP:** automação completa do módulo parental na plataforma ([RF4814](requisitos.md#rf4814)). Ver [Seção 2.6.2](#publico-menor-e-recorte-do-piloto).
+A responsabilidade pelas adaptações permanece com o treinador, sem recomendações ou decisões automatizadas pelo sistema.
+
+=== "MVP"
+
+    **Cobertura sem utilização de resultados de testes físicos.**
+
+    - Consulta dos objetivos e do histórico de lesões dos atletas.
+    - Exercícios, orientações e erros comuns: [RF2413](requisitos.md#rf2413), [RF2416](requisitos.md#rf2416) e [RF2419](requisitos.md#rf2419).
+    - Planejamentos e treinos: [RF2301](requisitos.md#rf2301) e [RF2307](requisitos.md#rf2307).
+    - Registro da dificuldade em escala de 1 a 5 e relato escrito do atleta: [RF1213](requisitos.md#rf1213) e [RF3608](requisitos.md#rf3608).
+
+=== "Pós-MVP"
+
+    - Utilização dos resultados de testes físicos para subsidiar a adaptação dos treinamentos.
+    - Associação de planejamentos e exercícios aos objetivos: [RF2303](requisitos.md#rf2303) e [RF2415](requisitos.md#rf2415).
+    - Filtragem de exercícios por fundamento: [RF2414](requisitos.md#rf2414).
+
+### OE3 — Apoiar a comunicação e o feedback individual
+
+Disponibilizar um recurso complementar de acompanhamento que permita relacionar o exercício, o vídeo enviado pelo atleta e o feedback privado do treinador.
+
+=== "MVP"
+
+    **Cobertura do fluxo central.**
+
+    - Envio e substituição de vídeos: [RF3501](requisitos.md#rf3501) e [RF3502](requisitos.md#rf3502).
+    - Consulta dos vídeos pelo treinador: [RF4805](requisitos.md#rf4805).
+    - Registro, edição e notificação do feedback: [RF3604](requisitos.md#rf3604), [RF3605](requisitos.md#rf3605) e [RF3607](requisitos.md#rf3607).
+    - Consulta pelo atleta: [RF4804](requisitos.md#rf4804) e [RF4806](requisitos.md#rf4806).
+    - Relato do atleta: [RF3608](requisitos.md#rf3608)–[RF3610](requisitos.md#rf3610).
+
+=== "Pós-MVP"
+
+    - Exclusão de vídeos: [RF3503](requisitos.md#rf3503).
+    - Exclusão de feedbacks: [RF3606](requisitos.md#rf3606).
+
+### OE4 — Preservar a privacidade das informações
+
+Proteger as informações pessoais, os conteúdos em vídeo e as orientações individuais dos atletas.
+
+=== "MVP"
+
+    **Cobertura do fluxo central.**
+
+    - Diferenciação dos perfis de acesso e isolamento das informações conforme o vínculo treinador–atleta: [RN02](regras_negocio.md#rn02) e [RN03](regras_negocio.md#rn03).
+    - Aceite dos termos de uso e privacidade: [RF4812](requisitos.md#rf4812).
+    - Solicitação de exclusão dos próprios dados: [RF4813](requisitos.md#rf4813).
+    - Consentimento dos responsáveis legais pelos atletas menores de idade: [RF1101](requisitos.md#rf1101) e [RN16](regras_negocio.md#rn16).
+
+    #### Procedimento de consentimento
+
+    O procedimento utiliza o [Termo de Consentimento v1.0](https://drive.google.com/file/d/1AzZxZ0BTCBjzgwiGta2gL4it9rUDl7Ge/view?usp=sharing).
+
+    1. O responsável legal assina o termo.
+    2. O treinador arquiva o documento.
+    3. O atleta declara a entrega do termo durante o cadastro.
+
+    Consulte a [Seção 2.6.2](#publico-menor-e-recorte-do-piloto) para o detalhamento do procedimento.
+
+=== "Pós-MVP"
+
+    - Automação completa do módulo parental na plataforma: [RF4814](requisitos.md#rf4814).
+
+    Consulte a [Seção 2.6.2](#publico-menor-e-recorte-do-piloto).
+
 
 
 ## 2.3 Características do Produto
 
 As características apresentadas a seguir foram definidas considerando os objetivos específicos do produto e as necessidades identificadas no contexto do cliente.
 
-| OE principal | ID | Contribuição secundária | Característica do Produto | Descrição resumida | Valor de negócio principal |
-|---|---|---|---|---|---|
-| OE1 | CP1 | OE2 | Gestão das informações do atleta | Centralizar informações de perfil, objetivos, histórico de lesões e resultados de testes de cada atleta. | Facilitar o acesso, a organização e a consulta das informações individuais. |
-| OE1 | CP2 | OE2 | Acompanhamento da evolução | Reunir informações históricas de testes e treinos para apoiar a consulta da evolução individual dos atletas. | Apoiar a análise da trajetória de desempenho ao longo do tempo. |
-| OE2 | CP3 | OE1 | Planejamento e acompanhamento dos treinos | Apoiar o registro, a organização e a consulta do planejamento e dos treinos realizados pelos atletas. | Facilitar o acompanhamento da rotina e do planejamento de treinamento. |
-| OE2 | CP4 | OE1 | Biblioteca de exercícios | Organizar exercícios por objetivos e fundamentos, incluindo orientações, erros comuns e materiais demonstrativos. | Facilitar a seleção, organização e compreensão dos exercícios. |
-| OE3 | CP5 | OE4 | Envio privado de vídeos | Permitir que o atleta envie, de forma opcional, um vídeo relacionado à execução de um exercício. | Criar um canal complementar de acompanhamento remoto. |
-| OE3 | CP6 | OE4 | Feedback privado do treinador | Permitir que o treinador registre um feedback vinculado ao vídeo e ao exercício enviado pelo atleta. | Melhorar a comunicação e o acompanhamento entre treinador e atleta. |
-| OE4 | CP7 | OE3 | Perfis distintos de acesso | Diferenciar os acessos e permissões entre treinador e atleta. | Garantir que cada usuário visualize somente as informações pertinentes ao seu perfil. |
-| OE4 | CP8 | OE1 | Privacidade de dados, vídeos e feedbacks | Restringir o acesso aos dados, vídeos e feedbacks individuais de cada atleta. | Proteger a confidencialidade das informações armazenadas. |
+
+
+
+<div class="cp-expandable-grid" markdown="1">
+
+??? abstract "CP1 — Gestão das informações do atleta"
+
+    **OE principal:** OE1
+
+    **Contribuição secundária:** OE2
+
+    **Descrição**
+
+    Centralizar informações de perfil, objetivos, histórico de lesões e resultados de testes de cada atleta.
+
+    **Valor de negócio principal**
+
+    Facilitar o acesso, a organização e a consulta das informações individuais.
+
+??? abstract "CP2 — Acompanhamento da evolução"
+
+    **OE principal:** OE1
+
+    **Contribuição secundária:** OE2
+
+    **Descrição**
+
+    Reunir informações históricas de testes e treinos para apoiar a consulta da evolução individual dos atletas.
+
+    **Valor de negócio principal**
+
+    Apoiar a análise da trajetória de desempenho ao longo do tempo.
+
+??? abstract "CP3 — Planejamento e acompanhamento dos treinos"
+
+    **OE principal:** OE2
+
+    **Contribuição secundária:** OE1
+
+    **Descrição**
+
+    Apoiar o registro, a organização e a consulta do planejamento e dos treinos realizados pelos atletas.
+
+    **Valor de negócio principal**
+
+    Facilitar o acompanhamento da rotina e do planejamento de treinamento.
+
+??? abstract "CP4 — Biblioteca de exercícios"
+
+    **OE principal:** OE2
+
+    **Contribuição secundária:** OE1
+
+    **Descrição**
+
+    Organizar exercícios por objetivos e fundamentos, incluindo orientações, erros comuns e materiais demonstrativos.
+
+    **Valor de negócio principal**
+
+    Facilitar a seleção, organização e compreensão dos exercícios.
+
+??? abstract "CP5 — Envio privado de vídeos"
+
+    **OE principal:** OE3
+
+    **Contribuição secundária:** OE4
+
+    **Descrição**
+
+    Permitir que o atleta envie, de forma opcional, um vídeo relacionado à execução de um exercício.
+
+    **Valor de negócio principal**
+
+    Criar um canal complementar de acompanhamento remoto.
+
+??? abstract "CP6 — Feedback privado do treinador"
+
+    **OE principal:** OE3
+
+    **Contribuição secundária:** OE4
+
+    **Descrição**
+
+    Permitir que o treinador registre um feedback vinculado ao vídeo e ao exercício enviado pelo atleta.
+
+    **Valor de negócio principal**
+
+    Melhorar a comunicação e o acompanhamento entre treinador e atleta.
+
+??? abstract "CP7 — Perfis distintos de acesso"
+
+    **OE principal:** OE4
+
+    **Contribuição secundária:** OE3
+
+    **Descrição**
+
+    Diferenciar os acessos e permissões entre treinador e atleta.
+
+    **Valor de negócio principal**
+
+    Garantir que cada usuário visualize somente as informações pertinentes ao seu perfil.
+
+??? abstract "CP8 — Privacidade de dados, vídeos e feedbacks"
+
+    **OE principal:** OE4
+
+    **Contribuição secundária:** OE1
+
+    **Descrição**
+
+    Restringir o acesso aos dados, vídeos e feedbacks individuais de cada atleta.
+
+    **Valor de negócio principal**
+
+    Proteger a confidencialidade das informações armazenadas.
+
+</div>
+
+
+
 
 ### Escopo inicial do produto {#escopo-inicial-do-produto}
 
@@ -71,16 +273,16 @@ Nesta etapa do projeto, foram identificadas como capacidades prioritárias da so
 
 As oito características (CP1 a CP8) descrevem o **produto completo**. O [MVP](mvp.md) não cobre todas elas integralmente: CP1 e CP2 entram apenas em parte, porque o módulo de testes de aptidão física foi transferido para o pós-MVP ([MVP §3.1](mvp.md#31-registro-de-decisao-sobre-testes-de-aptidao-fisica)). A tabela a seguir mostra a cobertura de cada característica no MVP, com base no recorte de 49 RFs do [Backlog](backlog.md).
 
-| ID | Característica | Cobertura no MVP | O que entra no MVP | O que fica para o pós-MVP |
-|---|---|---|---|---|
-| CP1 | Gestão das informações do atleta | **Parcial** | Cadastro e perfil (altura, peso, envergadura, objetivos e contato), histórico de lesões e consultas do perfil pelo treinador e pelo atleta ([RF1101](requisitos.md#rf1101), [RF1107](requisitos.md#rf1107), [RF1111](requisitos.md#rf1111), [RF4802](requisitos.md#rf4802), [RF4808](requisitos.md#rf4808), [RF4810](requisitos.md#rf4810)). | **Resultados de testes de aptidão física**: registro, edição e consulta ([RF1216](requisitos.md#rf1216), [RF1217](requisitos.md#rf1217), [RF4803](requisitos.md#rf4803), [RF4811](requisitos.md#rf4811)). Exclusão do perfil do aluno ([RF1106](requisitos.md#rf1106)). |
-| CP2 | Acompanhamento da evolução | **Parcial** | Evolução por **adesão e execução**: histórico de planejamentos e de treinos, status e conclusão, dificuldade de 1 a 5 e relato do atleta ([RF2304](requisitos.md#rf2304), [RF2311](requisitos.md#rf2311), [RF4807](requisitos.md#rf4807), [RF2312](requisitos.md#rf2312), [RF1215](requisitos.md#rf1215), [RF1213](requisitos.md#rf1213), [RF1212](requisitos.md#rf1212), [RF3608](requisitos.md#rf3608)). | Evolução por **desempenho físico medido** (resultados de testes ao longo do tempo) e comparação de treinamentos ([RF2305](requisitos.md#rf2305), CT 3,08). O MVP também não mantém histórico das medidas do perfil: [RF1107](requisitos.md#rf1107) guarda somente o valor atual. |
-| CP3 | Planejamento e acompanhamento dos treinos | **Integral no fluxo central** | Cadastro, edição e consulta de planejamentos e treinos ([RF2301](requisitos.md#rf2301), [RF2302](requisitos.md#rf2302), [RF2307](requisitos.md#rf2307), [RF2308](requisitos.md#rf2308), [RF2310](requisitos.md#rf2310), [RF4809](requisitos.md#rf4809), [RF2306](requisitos.md#rf2306)). | Associação de planejamento a objetivo ([RF2303](requisitos.md#rf2303)) e exclusão de planejamento ([RF2309](requisitos.md#rf2309)). |
-| CP4 | Biblioteca de exercícios | **Integral no fluxo central** | Cadastro, edição, consulta e pesquisa de exercícios, com orientações e erros comuns ([RF2413](requisitos.md#rf2413), [RF2416](requisitos.md#rf2416), [RF2418](requisitos.md#rf2418)–[RF2422](requisitos.md#rf2422), [RF2424](requisitos.md#rf2424)). | Filtro por fundamento ([RF2414](requisitos.md#rf2414)), associação a objetivo ([RF2415](requisitos.md#rf2415)), miniatura do vídeo base ([RF2417](requisitos.md#rf2417)) e exclusão ([RF2423](requisitos.md#rf2423)). |
-| CP5 | Envio privado de vídeos | **Integral no fluxo central** | Envio, substituição e consulta de vídeos de execução ([RF3501](requisitos.md#rf3501), [RF3502](requisitos.md#rf3502), [RF4804](requisitos.md#rf4804), [RF4805](requisitos.md#rf4805)). | Exclusão de vídeo enviado ([RF3503](requisitos.md#rf3503)). |
-| CP6 | Feedback privado do treinador | **Integral no fluxo central** | Registro, edição, notificação e consulta do feedback, além do relato do atleta ([RF3604](requisitos.md#rf3604), [RF3605](requisitos.md#rf3605), [RF3607](requisitos.md#rf3607), [RF4806](requisitos.md#rf4806), [RF3608](requisitos.md#rf3608)–[RF3610](requisitos.md#rf3610)). | Exclusão de feedback ([RF3606](requisitos.md#rf3606)). |
-| CP7 | Perfis distintos de acesso | **Integral no fluxo central** | Autenticação e perfis de treinador e atleta, com vínculo privado ([RF1102](requisitos.md#rf1102)–[RF1105](requisitos.md#rf1105), [RF1108](requisitos.md#rf1108), [RF1110](requisitos.md#rf1110), [RF4701](requisitos.md#rf4701)). | Edição do perfil do treinador ([RF1109](requisitos.md#rf1109)). |
-| CP8 | Privacidade de dados, vídeos e feedbacks | **Integral no fluxo central** | Isolamento por vínculo ([RN02](regras_negocio.md#rn02), [RN03](regras_negocio.md#rn03)), aceite de termos ([RF4812](requisitos.md#rf4812)), exclusão dos próprios dados ([RF4813](requisitos.md#rf4813)) e consentimento do responsável pelo [Termo de Consentimento v1.0](https://drive.google.com/file/d/1AzZxZ0BTCBjzgwiGta2gL4it9rUDl7Ge/view?usp=sharing): o responsável assina, o treinador arquiva e o aluno declara a entrega no cadastro ([RF1101](requisitos.md#rf1101), [RN16](regras_negocio.md#rn16)). | **Automação completa do módulo parental** na plataforma: registro e validação documental do consentimento no sistema ([RF4814](requisitos.md#rf4814), CT 4,08). |
+| ID | Cobertura no MVP | O que entra no MVP | O que fica para o pós-MVP |
+|---|---|---|---|
+| CP1 | **Parcial** | Cadastro e perfil (altura, peso, envergadura, objetivos e contato), histórico de lesões e consultas do perfil pelo treinador e pelo atleta ([RF1101](requisitos.md#rf1101), [RF1107](requisitos.md#rf1107), [RF1111](requisitos.md#rf1111), [RF4802](requisitos.md#rf4802), [RF4808](requisitos.md#rf4808), [RF4810](requisitos.md#rf4810)). | **Resultados de testes de aptidão física**: registro, edição e consulta ([RF1216](requisitos.md#rf1216), [RF1217](requisitos.md#rf1217), [RF4803](requisitos.md#rf4803), [RF4811](requisitos.md#rf4811)). Exclusão do perfil do aluno ([RF1106](requisitos.md#rf1106)). |
+| CP2 | **Parcial** | Evolução por **adesão e execução**: histórico de planejamentos e de treinos, status e conclusão, dificuldade de 1 a 5 e relato do atleta ([RF2304](requisitos.md#rf2304), [RF2311](requisitos.md#rf2311), [RF4807](requisitos.md#rf4807), [RF2312](requisitos.md#rf2312), [RF1215](requisitos.md#rf1215), [RF1213](requisitos.md#rf1213), [RF1212](requisitos.md#rf1212), [RF3608](requisitos.md#rf3608)). | Evolução por **desempenho físico medido** (resultados de testes ao longo do tempo) e comparação de treinamentos ([RF2305](requisitos.md#rf2305), CT 3,08). O MVP também não mantém histórico das medidas do perfil: [RF1107](requisitos.md#rf1107) guarda somente o valor atual. |
+| CP3 | **Integral no fluxo central** | Cadastro, edição e consulta de planejamentos e treinos ([RF2301](requisitos.md#rf2301), [RF2302](requisitos.md#rf2302), [RF2307](requisitos.md#rf2307), [RF2308](requisitos.md#rf2308), [RF2310](requisitos.md#rf2310), [RF4809](requisitos.md#rf4809), [RF2306](requisitos.md#rf2306)). | Associação de planejamento a objetivo ([RF2303](requisitos.md#rf2303)) e exclusão de planejamento ([RF2309](requisitos.md#rf2309)). |
+| CP4 | **Integral no fluxo central** | Cadastro, edição, consulta e pesquisa de exercícios, com orientações e erros comuns ([RF2413](requisitos.md#rf2413), [RF2416](requisitos.md#rf2416), [RF2418](requisitos.md#rf2418)–[RF2422](requisitos.md#rf2422), [RF2424](requisitos.md#rf2424)). | Filtro por fundamento ([RF2414](requisitos.md#rf2414)), associação a objetivo ([RF2415](requisitos.md#rf2415)), miniatura do vídeo base ([RF2417](requisitos.md#rf2417)) e exclusão ([RF2423](requisitos.md#rf2423)). |
+| CP5 | **Integral no fluxo central** | Envio, substituição e consulta de vídeos de execução ([RF3501](requisitos.md#rf3501), [RF3502](requisitos.md#rf3502), [RF4804](requisitos.md#rf4804), [RF4805](requisitos.md#rf4805)). | Exclusão de vídeo enviado ([RF3503](requisitos.md#rf3503)). |
+| CP6 | **Integral no fluxo central** | Registro, edição, notificação e consulta do feedback, além do relato do atleta ([RF3604](requisitos.md#rf3604), [RF3605](requisitos.md#rf3605), [RF3607](requisitos.md#rf3607), [RF4806](requisitos.md#rf4806), [RF3608](requisitos.md#rf3608)–[RF3610](requisitos.md#rf3610)). | Exclusão de feedback ([RF3606](requisitos.md#rf3606)). |
+| CP7 | **Integral no fluxo central** | Autenticação e perfis de treinador e atleta, com vínculo privado ([RF1102](requisitos.md#rf1102)–[RF1105](requisitos.md#rf1105), [RF1108](requisitos.md#rf1108), [RF1110](requisitos.md#rf1110), [RF4701](requisitos.md#rf4701)). | Edição do perfil do treinador ([RF1109](requisitos.md#rf1109)). |
+| CP8 | **Integral no fluxo central** | Isolamento por vínculo ([RN02](regras_negocio.md#rn02), [RN03](regras_negocio.md#rn03)), aceite de termos ([RF4812](requisitos.md#rf4812)), exclusão dos próprios dados ([RF4813](requisitos.md#rf4813)) e consentimento do responsável pelo [Termo de Consentimento v1.0](https://drive.google.com/file/d/1AzZxZ0BTCBjzgwiGta2gL4it9rUDl7Ge/view?usp=sharing): o responsável assina, o treinador arquiva e o aluno declara a entrega no cadastro ([RF1101](requisitos.md#rf1101), [RN16](regras_negocio.md#rn16)). | **Automação completa do módulo parental** na plataforma: registro e validação documental do consentimento no sistema ([RF4814](requisitos.md#rf4814), CT 4,08). |
 
 A seleção dessas capacidades foi fundamentada na análise de valor de negócio e esforço técnico realizada pela equipe. Ao longo das iterações do RAD, serão refinados os requisitos, as regras de negócio e os critérios de aceitação de cada funcionalidade, sem que esse refinamento represente, por si só, indefinição sobre a inclusão no MVP das capacidades marcadas acima.
 
@@ -89,40 +291,118 @@ No produto completo, as possibilidades consideradas para a solução incluem o g
 Funcionalidades mais complexas, como análise automática de vídeo, ranking por frequência ou qualidade observada, métricas avançadas, suporte a turmas e expansão para outras modalidades esportivas, não fazem parte da definição inicial  da solução e poderão ser avaliadas posteriormente, caso sejam identificadas como necessidades relevantes e viáveis.
 
 
+
 ## 2.4 Tecnologias a Serem Utilizadas
 
-A solução será desenvolvida como uma aplicação web responsiva, acessível por computadores, smartphones e tablets. A interface deverá se adaptar a diferentes tamanhos de tela, considerando os diferentes contextos de utilização dos usuários.
+A escolha das tecnologias considera o prazo da disciplina, o conhecimento técnico da equipe e a possibilidade de evolução futura do produto.
 
-O treinador poderá utilizar computadores e smartphones para gerenciamento dos atletas, consulta das informações, organização do planejamento, acompanhamento dos treinos e comunicação com os atletas. Para os atletas, o smartphone será considerado o principal dispositivo de acesso, especialmente para consulta de exercícios, orientações, planejamento e envio opcional de vídeos relacionados aos exercícios.
+### Contexto de utilização
 
-Para o desenvolvimento da interface, propõe-se a utilização do **React**, permitindo a construção de componentes reutilizáveis e de uma interface organizada e responsiva.
+O Space Jam foi definido como uma aplicação web responsiva, acessível por computadores, smartphones e tablets, com interfaces adaptadas aos diferentes contextos de utilização.
 
-No desenvolvimento do back-end, será utilizada a linguagem **Python**, responsável pela implementação das regras de negócio, gerenciamento das requisições, autenticação dos usuários e comunicação com o banco de dados. A stack documentada utiliza Django / Django REST Framework, conforme o [RNF02](requisitos_nao_funcionais.md#rnf02). Essa especificação orienta a implementação; não comprova que o ambiente já esteja construído.
+| Usuário | Dispositivos | Principais atividades |
+| --- | --- | --- |
+| Treinador | Computadores e smartphones | Gerenciamento de atletas, consulta de informações, organização do planejamento, acompanhamento dos treinos e comunicação. |
+| Atleta | Principalmente smartphones | Consulta de exercícios, orientações, planejamento e envio opcional de vídeos. |
 
-Para o armazenamento dos dados, será utilizado o **PostgreSQL**, um banco de dados relacional que permitirá estruturar informações referentes aos atletas, testes, exercícios, planejamentos, treinos, vídeos e feedbacks.
+### Stack tecnológica
 
-Considerando que o envio privado de vídeos integra o escopo preliminar do MVP, os arquivos de mídia serão armazenados separadamente dos dados estruturados da aplicação, utilizando uma solução apropriada de armazenamento de arquivos. A tecnologia específica ainda será definida pela equipe, considerando custo, capacidade, segurança, integração e facilidade de gerenciamento.
+<div class="grid cards sj-tech-cards" markdown>
 
-Os formatos e limites de mídia já declarados estão em [RNF06](requisitos_nao_funcionais.md#rnf06) e [RNF13](requisitos_nao_funcionais.md#rnf13). Sua confirmação e verificação permanecem pendentes. Antes da implementação definitiva, também é necessário revisar os seguintes aspectos:
+-   **Frontend**
 
-- tamanho máximo dos arquivos;
-- duração máxima dos vídeos;
-- formatos de arquivo aceitos;
-- mecanismos de autenticação e controle de acesso;
-- políticas de exclusão dos arquivos;
-- período de retenção dos vídeos;
-- custos de armazenamento;
-- regras de acesso aos conteúdos individuais;
-- necessidade de consentimento para o armazenamento e compartilhamento dos vídeos;
-- procedimentos de autorização, consentimento quando aplicável e eventual acesso dos responsáveis legais, considerando a participação de atletas menores de idade.
+    ---
 
-O controle de versão do projeto será realizado utilizando **Git**, possibilitando o desenvolvimento colaborativo, o acompanhamento das alterações e a organização do código produzido pela equipe.
+    **React**
 
-A aplicação também contará com mecanismos de **autenticação e controle de acesso**, diferenciando as permissões entre treinador e atleta. Dessa forma, cada atleta poderá acessar suas próprias informações, enquanto o treinador terá acesso aos dados dos atletas sob seu acompanhamento.
+    Desenvolvimento de interfaces responsivas, organizadas e compostas por componentes reutilizáveis.
 
-A escolha das tecnologias considera a necessidade de desenvolver uma solução funcional dentro do prazo da disciplina, utilizando ferramentas compatíveis com o conhecimento técnico da equipe e que permitam futuras evoluções do produto.
+-   **Backend**
 
+    ---
 
+    **Python · Django · Django REST Framework**
+
+    Implementação das regras de negócio, gerenciamento de requisições, autenticação e comunicação com o banco de dados.
+
+-   **Banco de dados**
+
+    ---
+
+    **PostgreSQL**
+
+    Armazenamento estruturado das informações referentes aos atletas, testes, exercícios, planejamentos, treinos, vídeos e feedbacks.
+
+-   **Controle de versão**
+
+    ---
+
+    **Git**
+
+    Desenvolvimento colaborativo, acompanhamento das alterações e organização do código produzido pela equipe.
+
+</div>
+
+A especificação da stack tecnológica está relacionada ao [RNF02](requisitos_nao_funcionais.md#rnf02).
+
+!!! note "Especificação e implementação"
+    A definição das tecnologias orienta o desenvolvimento, mas não comprova, por si só, que todos os componentes estejam implementados ou integrados.
+
+### Armazenamento de mídia
+
+Considerando que o envio privado de vídeos integra o escopo do MVP, os arquivos de mídia serão armazenados separadamente dos dados estruturados da aplicação.
+
+A tecnologia específica de armazenamento deverá ser definida considerando os seguintes critérios:
+
+| Critério | Aspecto considerado |
+| --- | --- |
+| Custo | Viabilidade financeira do armazenamento. |
+| Capacidade | Volume de arquivos armazenados. |
+| Segurança | Proteção dos vídeos e das informações individuais. |
+| Integração | Compatibilidade com a aplicação. |
+| Gerenciamento | Facilidade de manutenção e administração dos arquivos. |
+
+Os formatos e limites de mídia já declarados estão registrados no [RNF06](requisitos_nao_funcionais.md#rnf06) e no [RNF13](requisitos_nao_funcionais.md#rnf13).
+
+Conforme a especificação, sua confirmação e verificação permanecem pendentes.
+
+??? abstract "Aspectos técnicos a confirmar e verificar"
+
+    **Características dos arquivos**
+
+    - Tamanho máximo dos arquivos.
+    - Duração máxima dos vídeos.
+    - Formatos de arquivo aceitos.
+
+    **Gerenciamento do armazenamento**
+
+    - Políticas de exclusão dos arquivos.
+    - Período de retenção dos vídeos.
+    - Custos de armazenamento.
+
+    **Segurança e privacidade**
+
+    - Mecanismos de autenticação e controle de acesso.
+    - Regras de acesso aos conteúdos individuais.
+    - Necessidade de consentimento para o armazenamento e compartilhamento dos vídeos.
+    - Procedimentos de autorização e consentimento, quando aplicável.
+    - Eventual acesso dos responsáveis legais, considerando a participação de atletas menores de idade.
+
+### Autenticação e controle de acesso
+
+A aplicação contará com mecanismos de autenticação e controle de acesso, diferenciando as permissões dos perfis de treinador e atleta.
+
+| Perfil | Permissões gerais |
+| --- | --- |
+| Atleta | Acessar suas próprias informações e os conteúdos relacionados aos seus treinamentos. |
+| Treinador | Acessar as informações dos atletas sob seu acompanhamento. |
+
+O detalhamento das permissões, das condições de acesso e das regras de privacidade está disponível nos seguintes artefatos:
+
+- [Catálogo de requisitos](requisitos.md).
+- [Requisitos não funcionais](requisitos_nao_funcionais.md).
+- [Regras de negócio](regras_negocio.md).
+- [Fluxo de consentimento no MVP](#publico-menor-e-recorte-do-piloto).
 
 
 
@@ -162,17 +442,25 @@ A análise das plataformas indica que existem soluções que oferecem recursos r
 
 ## 2.6 Viabilidade da Proposta
 
+### Viabilidade técnica
+
 A proposta é considerada viável no contexto da disciplina, principalmente devido à possibilidade de delimitação do escopo e priorização das funcionalidades essenciais para a construção de um MVP funcional.
 
 O produto possui uma estrutura que pode ser dividida em módulos relativamente independentes, como cadastro de atletas, exercícios, planejamento, histórico, comunicação por vídeo e, no pós-MVP, testes de aptidão física. Essa divisão permite que a equipe desenvolva e valide as funcionalidades de maneira incremental e acrescente o módulo de testes sem refazer os demais.
 
 As tecnologias propostas são amplamente utilizadas no desenvolvimento de aplicações web, o que reduz os riscos relacionados à implementação. Além disso, a arquitetura proposta permite que funcionalidades mais complexas sejam deixadas para etapas futuras sem comprometer o funcionamento do MVP.
 
+### Envolvimento do cliente
+
 Outro fator favorável é a possibilidade de contato com o cliente durante o desenvolvimento. A participação do treinador permitirá validar se as funcionalidades desenvolvidas correspondem ao seu método de trabalho.
+
+### Viabilidade do escopo
 
 O recorte do MVP foi definido para enfrentar a dificuldade de acompanhamento contínuo da evolução individual dos atletas, identificada durante a elicitação com o treinador. Para isso, o MVP combina a centralização das informações de perfil, lesões, objetivos e histórico de treinos com recursos de planejamento, acompanhamento de exercícios e comunicação remota. O registro e a consulta de resultados de testes de aptidão física **não fazem parte da entrega atual**: foram transferidos para o pós-MVP, conforme a [Seção 2.3](#escopo-inicial-do-produto) e o [registro da exclusão dos testes físicos](#exclusao-testes-fisicos).
 
 A organização dos registros constitui a base para a consulta do histórico. No MVP, essa consulta mostra a adesão e a execução dos treinos; a comparação do desempenho físico medido depende do módulo de testes do pós-MVP. O planejamento e o fluxo de vídeos e feedback permitem ampliar o acompanhamento para além dos encontros presenciais. Dessa forma, essas funcionalidades são complementares e contribuem para o mesmo objetivo: tornar o acompanhamento esportivo mais organizado, contínuo e individualizado.
+
+### Riscos e limitações
 
 O principal risco está relacionado ao prazo da disciplina, especialmente no desenvolvimento do fluxo de vídeos e no gerenciamento adequado dos dados. Por esse motivo, em consonância com o escopo delimitado no item 2.3, funcionalidades de maior complexidade (como análise automática de vídeos, métricas avançadas, rankings e suporte a múltiplas turmas) foram mantidas fora do MVP inicial. Pelo mesmo motivo de foco no prazo, o módulo de testes de aptidão física e a automação do módulo parental ([RF4814](requisitos.md#rf4814), CT 4,08) também ficaram para o pós-MVP. No MVP, o consentimento dos responsáveis é atendido pelo Termo de Consentimento v1.0 ([Seção 2.6.2](#publico-menor-e-recorte-do-piloto)).
 
@@ -290,10 +578,16 @@ Em termos gerais, o produto completo deverá reduzir o esforço do treinador par
 De maneira geral, o produto deverá contribuir para um acompanhamento mais organizado, individualizado e rastreável, funcionando como uma ferramenta de apoio ao trabalho presencial do treinador, sem substituir sua avaliação profissional durante os treinos.
 
 
+!!! note "Histórico e evolução do escopo"
+    As decisões anteriores, alterações de escopo e respectivas justificativas estão disponíveis no [Histórico e Decisões do Projeto](historico.md).
+
+    Os registros históricos são preservados como evidências da evolução do produto, mesmo quando não representam mais o escopo vigente.
+
 ??? abstract "Histórico de revisão"
 
     | Data | Versão | Descrição | Autor |
     | --- | --- | --- | --- |
+    | 01/12/2026 | 0.8 | Reorganização da documentação da solução proposta, apresentação dos objetivos em abas, características do produto em cards expansíveis, reorganização das tecnologias e melhoria da navegação interna, preservando a rastreabilidade e os registros históricos. | Seu nome |
     | 30/11/2026 | 0.7 | Inclusão do acordo com o cliente sobre a construção da solução a partir da conversa com o treinador e sobre a participação dos atletas, prevista para as férias escolares do início do ano devido a provas, trabalhos e ENEM (§2.6.2); referência a esse acordo no registro da exclusão dos testes físicos, que mantém o status de pendente de confirmação específica (§2.7.3). | Anderson Fernandes da Silva |
     | 30/11/2026 | 0.6 | Alinhamento ao fluxo do Termo de Consentimento v1.0 (30/11/2026), aprovado pelo treinador em 28/11/2026: o MVP atende os atletas menores (15 e 17 anos), sem restrição a maiores de 18 nem bloqueio de cadastro; o RF4814 no pós-MVP passa a se referir apenas à automação do módulo parental. Ajustes em OE4 (§2.2), CP8 (§2.3, agora integral no fluxo central), §2.6.2 (público menor e fluxo do termo, com evidências) e §2.7 (benefícios para atletas reais e tabela do pós-MVP). | Anderson Fernandes da Silva |
     | 30/11/2026 | 0.5 | Alinhamento da visão ao recorte do MVP (Unidade 3): indicação de cobertura "No MVP" em cada objetivo específico (§2.2); tabela de cobertura por característica, com CP1, CP2 e CP8 parciais (§2.3); remoção da ideia de que os testes físicos fazem parte da entrega atual e explicação de que Lucas representa a ótica do atleta (§2.6, §2.6.2); relação entre público menor de idade (15 e 17 anos), consentimento legal (RN16/LGPD) e bloqueio de cadastro de menores com RF4814 fora do MVP (§2.6.2); divisão dos benefícios em demonstráveis pelo MVP e dependentes do pós-MVP, com explicação da evolução por adesão e execução e registro da exclusão dos testes físicos, pendente de confirmação de Lucas (§2.7). | Anderson Fernandes da Silva |
