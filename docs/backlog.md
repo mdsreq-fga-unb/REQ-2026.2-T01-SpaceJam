@@ -2,7 +2,7 @@
 
 # Backlog e Organização da Execução
 
-Este documento organiza a **sequência de execução por iteração, dependências, responsáveis e estados** do trabalho da equipe, combinando o acompanhamento da **Iteração 1** no <a href="https://miro.com/app/board/uXjVHrFoSVo=/" target="_blank" rel="noopener">Quadro de Iteração no Miro</a> com o controle consolidado das **Iterações 1 a 5** na <a href="https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0" target="_blank" rel="noopener">Planilha de Acompanhamento do Backlog</a> e apontando diretamente para o registro único da especificação:
+Este documento organiza a **sequência de execução por iteração, dependências, responsáveis e estados** do trabalho da equipe, combinando o acompanhamento da **Iteração 1** no <a href="https://miro.com/app/board/uXjVHrFoSVo=/" target="_blank" rel="noopener">Quadro de Iteração no Miro</a> com o controle consolidado das **Iterações 2 a 4** na <a href="https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0" target="_blank" rel="noopener">Planilha de Acompanhamento do Backlog</a> e apontando diretamente para o registro único da especificação:
 
 <div class="sj-catalog-links"><a href="../requisitos/">Catálogo de RFs e USs</a><a href="../requisitos/#indice-mvp">Recorte do MVP</a><a href="../requisitos_nao_funcionais/">Catálogo de RNFs</a><a href="../regras_negocio/">Regras de Negócio</a><a href="../criterios_aceitacao/">Critérios de Aceitação</a><a href="../dor_dod/">DoR e DoD</a></div>
 
