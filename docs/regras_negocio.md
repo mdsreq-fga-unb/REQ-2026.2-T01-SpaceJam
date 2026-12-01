@@ -10,7 +10,8 @@ Condições que orientam permissões e comportamentos do produto. Abra uma regra
 
 ## RN01 · Treinador Único com Código de Ativação {#rn01}
  
-A plataforma permite o cadastro de apenas um usuário com o perfil "Treinador". Para concluir o cadastro, o usuário deve informar um código de ativação previamente definido pela equipe responsável pela implantação do sistema e entregue ao treinador. O sistema valida automaticamente o código informado. Caso o código seja válido e ainda não tenha sido utilizado, o cadastro é concluído com sucesso. Caso o código seja inválido ou já tenha sido utilizado, o cadastro é rejeitado e uma mensagem de erro é exibida ao usuário. Após a conclusão do primeiro cadastro de treinador, o sistema bloqueia novos cadastros com esse perfil.
+A plataforma permite o cadastro de apenas um usuário com o perfil "Treinador", mediante código de ativação definido na implantação e entregue ao treinador. Caso já exista um treinador cadastrado, novos cadastros desse perfil não ficam disponíveis e são bloqueados pelo sistema. Caso o código informado seja inválido, o cadastro é rejeitado sem criar a conta (detalhes de validação e mensagens de interface constam nos critérios de aceitação da US02).
+
  
 ## RN02 · Vínculo Obrigatório do Aluno pelo Código do Treinador {#rn02}
  
@@ -106,4 +107,5 @@ A senha de qualquer usuário deve ter no mínimo 6 caracteres. O aluno entra com
 
 ## RN25 · Dados Obrigatórios de Cadastro {#rn25}
 
-O cadastro do aluno exige código do treinador, nome, sobrenome, apelido, e-mail, data de nascimento, altura (cm), peso (kg), envergadura (cm), frequência de atividade física (dias por semana, de 1 a 7), objetivos e senha. O cadastro do treinador exige código de ativação, nome, sobrenome, apelido, telefone, e-mail e senha. Em ambos, o aceite dos termos ([RN15](#rn15)) é obrigatório.
+O cadastro do aluno exige código do treinador, nome, sobrenome, apelido, e-mail, data de nascimento, altura (cm), peso (kg), envergadura (cm), frequência de atividade física (dias por semana, de 1 a 7), objetivos e senha. O cadastro do treinador exige código de ativação, nome, sobrenome, apelido, telefone, e-mail e senha. Em ambos os perfis, o próprio usuário define sua senha no cadastro (não há credencial temporária nem troca obrigatória de senha no primeiro acesso) e o aceite dos termos ([RN15](#rn15)) é obrigatório.
+
