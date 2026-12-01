@@ -208,7 +208,7 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **MVP:** Obrigatório
 
-**Descrição:** O sistema deve aplicar controle de acesso rígido baseado em papéis (RBAC) e em vínculo de cadastro, garantindo que endpoints e visões referentes ao perfil Professor (Treinador) não sejam acessíveis por Alunos (Atletas), e assegurando que cada aluno acesse exclusivamente seus próprios dados, treinos e mídias, enquanto cada treinador visualize e gerencie apenas os registros dos alunos vinculados à sua própria carteira.
+**Descrição:** O sistema deve aplicar controle de acesso rígido baseado em papéis (RBAC) e em vínculo de cadastro, garantindo que endpoints e visões referentes ao perfil Professor (Treinador) não sejam acessíveis por Alunos (Atletas), e assegurando que cada aluno acesse exclusivamente seus próprios dados, treinos e mídias, enquanto cada treinador visualize e gerencie apenas os registros dos alunos vinculados à sua própria carteira. Requisições não autenticadas recebem 401 antes de qualquer outra verificação, e o acesso a um recurso de outra carteira recebe 403.
 
 **Origem e perfis:**
 
