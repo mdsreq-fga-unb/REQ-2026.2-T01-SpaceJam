@@ -27,51 +27,51 @@ Cada usuário possui permissão para editar apenas seus próprios dados pessoais
  
 ## RN05 · Política de Exclusão de Conta e Dados (LGPD) {#rn05}
  
-O treinador pode excluir o perfil de um atleta que não esteja mais sob seu acompanhamento. Adicionalmente, qualquer titular de dados (atleta ou treinador) pode solicitar a exclusão de sua própria conta, dados pessoais, vídeos e feedbacks, respeitando-se as obrigações legais de retenção ou anonimização de registros históricos.
+O aluno autenticado pode solicitar a exclusão da própria conta e dos seus dados pessoais, vídeos e feedbacks. A solicitação exibe um aviso de que a ação é irreversível e só é executada após confirmação explícita. Depois da exclusão, as credenciais antigas deixam de dar acesso e os vídeos são removidos do armazenamento. Dados que precisem ser mantidos por obrigação legal são anonimizados ou retidos apenas pelo prazo exigido. A exclusão também atende à revogação do consentimento do responsável [RN16](#rn16).
  
 ## RN06 · Estrutura e Ciclo de Vida dos Exercícios {#rn06}
- 
+ ```markdown
 Um planejamento de treinamento é composto por treinos, os quais organizam exercícios selecionados da biblioteca com seus respectivos parâmetros de execução (séries, repetições ou duração). Todo exercício inicia com o estado **"A fazer"**; após a execução, o aluno pode alterá-lo para **"Feito"** (ou retorná-lo para **"A fazer"** enquanto não avaliado), sem exigir o envio de vídeo. Cabe exclusivamente ao treinador validá-lo como **"Concluído"** ou devolvê-lo como **"Corrigir/Refazer"**. Ao receber **"Corrigir/Refazer"**, o aluno realiza nova tentativa e marca **"Feito"** novamente; as tentativas anteriores e seus feedbacks são preservados no histórico. Um exercício **"Concluído"** não pode mais ser alterado pelo aluno.
- 
+
 ## RN07 · Estados e Conclusão do Treino {#rn07}
- 
-O estado do treino resulta da situação de seus exercícios (RN06). Enquanto houver exercício que não esteja "Feito" ou "Concluído", o treino permanece **"Em andamento"**. Quando todos os exercícios estiverem "Feito" ou "Concluído", o aluno pode marcar o treino como **"Feito"**, que fica aguardando validação. Cabe exclusivamente ao treinador registrar a conclusão formal do treino (**"Concluído"**), com base em análise presencial ou dos vídeos enviados; ao fazê-lo, os exercícios ainda não validados passam para "Concluído". Se o treinador devolver algum exercício como "Corrigir/Refazer", o treino volta para "Em andamento".
- 
+
+O estado do treino resulta da situação de seus exercícios (RN06). Enquanto houver exercício que não esteja "Feito" ou "Concluído", o treino permanece **"Em andamento"**. Quando todos os exercícios estiverem "Feito" ou "Concluído", o aluno pode marcar o treino como **"Feito"**, que fica aguardando validação. Cabe exclusivamente ao treinador registrar a conclusão formal do treino (**"Concluído"**), com base em análise presencial ou dos vídeos enviados; ao fazê-lo, os exercícios ainda não validados passam para "Concluído". Se o treinador devolver algum exercício como **"Corrigir/Refazer"**, o treino volta para "Em andamento".
+
 ## RN08 · Escala e Vigência da Percepção de Dificuldade {#rn08}
- 
+
 O registro da percepção de dificuldade de um exercício pelo aluno deve obedecer à escala inteira fixa de **1 a 5**. O aluno pode registrar e alterar a nota enquanto o exercício não estiver **"Concluído"** e o treino correspondente não estiver **"Concluído"**. Em nova tentativa (após "Corrigir/Refazer"), a nota pode ser registrada novamente.
- 
+```
 ## RN09 · Limite de Mídia por Submissão de Exercício {#rn09}
  
-Cada submissão de execução permite exatamente **1 (um) arquivo de vídeo**, restrito aos formatos `.mp4` ou `.mov`, com duração máxima de **60 segundos** e tamanho máximo de **100 MB**. Uma nova tentativa só gera nova submissão caso o exercício seja devolvido para correção.
+Cada tentativa de envio [RN32](#rn32) aceita exatamente 1 (um) arquivo de vídeo, nos formatos `.mp4` ou `.mov`, com duração máxima de **60 segundos** e tamanho máximo de **50 MB**. Uma nova tentativa só é aberta quando o treinador devolve o treino para "Corrigir/Refazer" [RN07](#rn07).
  
 ## RN10 · Imutabilidade de Vídeo Após Feedback {#rn10}
  
-O aluno pode substituir ou excluir um vídeo de execução enviado exclusivamente enquanto o treinador ainda não tiver registrado nenhum feedback avaliativo vinculado àquela mídia.
+O aluno pode substituir o vídeo da tentativa atual somente enquanto o treinador não tiver registrado feedback sobre ela. Depois do feedback, o vídeo dessa tentativa não pode mais ser alterado.
  
 ## RN11 · Exclusividade do Treinador sobre o Feedback {#rn11}
  
-Somente o treinador pode registrar, editar ou excluir o feedback textual dado a um aluno. O aluno pode apenas consultá-lo.
+Somente o treinador registra e edita o feedback textual vinculado a uma tentativa de vídeo do aluno [RN32](#rn32). O texto do feedback não pode ficar vazio nem conter só espaços. O aluno apenas consulta esse feedback. No MVP não há exclusão de feedback.
 
 ## RN12 · Política de Recuperação de Senha {#rn12}
 
-A redefinição de senha esquecida ocorre mediante envio de código ou link temporário ao e-mail cadastrado, com prazo de validade limitado e uso único, exigindo que a nova senha atenda à política de senha da [RN24](#rn24).
+A redefinição de senha esquecida ocorre por link enviado ao e-mail cadastrado, válido por 1 hora e de uso único. Um novo pedido invalida o link anterior. A resposta ao pedido é a mesma para e-mail cadastrado ou não, sem revelar se ele existe. A nova senha deve atender à política da [RN24]RN24.
 
 ## RN13 · Integridade Referencial na Exclusão de Planejamentos e Exercícios {#rn13}
  
-A exclusão de um exercício da biblioteca ou de um planejamento de treino deve preservar intactos o histórico e os registros de treinos já realizados pelos atletas, impedindo apenas sua utilização em novas prescrições.
+A exclusão de um exercício da biblioteca ou de um planejamento de treino deve preservar intactos o histórico e os registros de treinos já realizados pelos alunos, impedindo apenas sua utilização em novas prescrições.
  
 ## RN14 · Gestão da Biblioteca de Exercícios {#rn14}
  
-A catalogação e edição de exercícios, vídeos-base, erros comuns e orientações corretivas na biblioteca são restritas ao treinador, assegurando a consistência das orientações exibidas aos atletas nos treinos prescritos.
+A biblioteca de exercícios é única e acessível somente ao treinador. O cadastro, a consulta, a pesquisa e a edição de exercícios, vídeos-base, erros comuns e orientações corretivas são restritos a ele. O aluno vê os exercícios apenas nos treinos prescritos para ele, com os dados vigentes no momento da prescrição [RN23](#rn23).
  
 ## RN15 · Obrigatoriedade de Aceite dos Termos e Privacidade {#rn15}
  
 O acesso às funcionalidades da plataforma é condicionado ao aceite expresso dos Termos de Uso e da Política de Privacidade vigentes no cadastro ou primeiro acesso (com registro de data e versão), sendo exigido novo aceite sempre que houver atualização dos termos.
  
-## RN16 · Consentimento Legal para Atletas Menores de Idade {#rn16}
- 
-Para atletas com idade inferior a 18 anos, o tratamento de dados pessoais, clínicos e mídias de execução exige o registro prévio do consentimento específico de pelo menos um responsável legal, em conformidade com o art. 14 da LGPD.
+## RN16 · Consentimento do Responsável para Aluno Menor de Idade {#rn16}
+
+O aluno com menos de 18 anos, identificado pela data de nascimento, só recebe o código do treinador depois que um responsável legal assina o termo de consentimento entregue pelo treinador. O termo cobre os dados cadastrais, os dados de saúde (lesões) e os vídeos de execução, e o treinador guarda o documento assinado. No cadastro, o aluno menor declara que o termo foi assinado; sem essa declaração, o cadastro não é concluído. A revogação do consentimento segue a exclusão de dados da [RN05]RN05.
  
 ## RN17 · Unicidade do Feedback do Aluno por Exercício {#rn17}
  
@@ -87,15 +87,15 @@ O feedback do aluno não pode estar vazio nem ter só espaços em branco, e tem 
  
 ## RN20 · Autoria e Vigência da Edição do Feedback do Aluno {#rn20}
  
-Só o aluno que escreveu o feedback pode editá-lo, e apenas enquanto o treino correspondente não estiver com o estado **"Concluído"**. O treinador pode consultar o feedback do aluno, mas nunca editá-lo ou excluí-lo.
+Só o aluno que escreveu o feedback pode registrá-lo e editá-lo, e apenas enquanto o treino correspondente não estiver **"Concluído"**, o que inclui o período em que ele está devolvido para **"Corrigir/Refazer"**. A edição substitui o texto anterior, sem histórico de versões, e o feedback passa a indicar que foi editado. O treinador consulta o feedback do aluno, mas nunca o edita nem exclui.
  
 ## RN21 · Preservação do Feedback do Aluno no Histórico {#rn21}
  
-O feedback do aluno faz parte do histórico do treino. Depois que o treino é concluído, o feedback fica somente para leitura e continua disponível para consulta do treinador, respeitando o direito de exclusão previsto na [RN05](#rn05).
+O feedback do aluno faz parte do histórico do treino. No MVP, o aluno não pode excluí-lo; o feedback só é removido pela exclusão de dados do titular [RN05](#rn05). Depois que o treino é concluído, o feedback fica somente para leitura e continua disponível para consulta do treinador.
 
 ## RN22 · Dados Obrigatórios do Exercício {#rn22}
  
-Todo exercício da biblioteca deve ter nome, fundamento e objetivo preenchidos. Já orientações, erros comuns e vídeo base são opcionais. O fundamento é escolhido de uma lista fechada: Arremesso, Drible, Passe, Defesa, Rebote e Condicionamento físico.
+Todo exercício da biblioteca deve ter nome, fundamento e objetivo preenchidos. São opcionais, e independentes entre si:as orientações, os erros comuns, o vídeo-base, o título do vídeo-base (até 120 caracteres), a descrição do vídeo-base (até 500 caracteres). O fundamento é escolhido de uma lista fechada: Arremesso, Drible, Passe, Defesa, Rebote e Condicionamento físico.
  
 ## RN23 · Preservação do Exercício Prescrito {#rn23}
  
@@ -103,9 +103,36 @@ Ao ser incluído em um treino, o exercício é registrado no treino com os dados
 
 ## RN24 · Credenciais e Unicidade de Identificadores {#rn24}
 
-A senha de qualquer usuário deve ter no mínimo 6 caracteres. O aluno entra com apelido e senha; o treinador entra com e-mail e senha. O apelido e o e-mail são únicos no sistema. Em caso de falha no login, a mensagem não informa qual dos dois dados está incorreto.
+A senha de qualquer usuário deve ter no mínimo 6 caracteres e, na troca, ser diferente da atual. O aluno entra com apelido e senha; o treinador entra com e-mail e senha. O apelido e o e-mail são únicos no sistema. Em caso de falha no login, a mensagem não informa qual dos dois dados está incorreto.
 
 ## RN25 · Dados Obrigatórios de Cadastro {#rn25}
 
-O cadastro do aluno exige código do treinador, nome, sobrenome, apelido, e-mail, data de nascimento, altura (cm), peso (kg), envergadura (cm), frequência de atividade física (dias por semana, de 1 a 7), objetivos e senha. O cadastro do treinador exige código de ativação, nome, sobrenome, apelido, telefone, e-mail e senha. Em ambos os perfis, o próprio usuário define sua senha no cadastro (não há credencial temporária nem troca obrigatória de senha no primeiro acesso) e o aceite dos termos ([RN15](#rn15)) é obrigatório.
+O cadastro do aluno exige: código do treinador, nome, sobrenome, apelido, e-mail, data de nascimento, altura(centímetros), envergadura(centímetros), com duas casas decimais; peso, em quilogramas, com duas casas decimais; frequência de atividade física, em dias por semana, de 1 a 7; objetivos (até 500 caracteres) e senha. O cadastro do treinador exige código de ativação, nome, sobrenome, apelido, telefone, e-mail e senha. Nos dois cadastros, o aceite dos termos [RN15](#rn15) é obrigatório. Para o aluno menor de idade, também é obrigatória a declaração da [RN16]RN16.
 
+## RN26 · Consulta de Dados Cadastrais {#rn26}
+
+A consulta de dados cadastrais mostra os dados do cadastro (RN25), os objetivos e o histórico de lesões, sempre somente para leitura, e nunca expõe credenciais (senha ou tokens). O aluno consulta apenas os próprios dados e é identificado pela sessão, sem informar ID. O treinador consulta apenas os alunos da sua carteira (RN03).
+ 
+## RN27 · Planejamento Vigente Único {#rn27}
+
+Cada aluno possui no máximo um planejamento vigente. A criação de um novo planejamento pelo treinador encerra automaticamente o vigente anterior, que passa ao histórico do aluno. Os treinos do planejamento encerrado são preservados no estado em que se encontravam e ficam somente para leitura (RN13). Novos treinos só podem ser criados em um planejamento vigente.
+ 
+## RN28 · Histórico de Lesões do Aluno {#rn28}
+
+O histórico de lesões é uma lista de registros do aluno. Cada registro tem uma descrição obrigatória (de 1 a 300 caracteres, sem ser só espaços) e a data de registro gerada pelo sistema. Novos registros se somam aos anteriores. Só o treinador registra (RN04), e o aluno apenas consulta (RN26). No MVP não há edição nem exclusão de registros.
+ 
+## RN29 · Edição de Treino Prescrito {#rn29}
+
+O treinador pode editar o nome e os exercícios de um treino de planejamento vigente enquanto o treino não estiver "Concluído". Exercícios incluídos na edição são copiados da biblioteca no momento da inclusão (RN23). Se o treino estiver "Feito", incluir um exercício o devolve para "Em andamento". Treinos "Concluídos" ou de planejamentos no histórico ficam somente para leitura (RN13, RN27).
+ 
+## RN30 · Edição de Planejamento {#rn30}
+
+O treinador pode alterar o nome de um planejamento vigente de um aluno da sua carteira e remover dele os treinos ainda não executados, isto é, os que estão "Em andamento". O aluno vinculado não muda. Treinos executados não podem ser removidos (RN13), e planejamentos no histórico ficam somente para leitura (RN27).
+ 
+## RN31 · Erros Comuns e Orientações Corretivas {#rn31}
+
+Erros comuns e orientações corretivas pertencem a um exercício da biblioteca. Cada erro exige uma orientação corretiva de até 1.000 caracteres. Só o treinador cadastra, edita, associa ou remove esses pares (RN14). O aluno vê os pares apenas nos exercícios prescritos nos seus treinos, com os dados copiados no momento da prescrição (RN23), e nunca acessa a biblioteca. A ausência de pares não impede a consulta nem a prescrição do exercício (RN22).
+ 
+## RN32 · Vídeo e Feedback por Tentativa {#rn32}
+
+Cada envio de vídeo do aluno é uma tentativa vinculada a um exercício do treino. O feedback do treinador fica associado a uma única tentativa. Uma nova tentativa só é aberta quando o treinador devolve o treino para "Corrigir/Refazer" (RN07, RN09). Ela começa sem feedback e não herda o feedback da anterior. As tentativas anteriores, com os respectivos feedbacks, continuam disponíveis para consulta.
