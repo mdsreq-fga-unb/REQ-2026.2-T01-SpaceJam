@@ -1,0 +1,2034 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Visão de Produto e Projeto — Requisitos de Software (FGA0313) · T01 · 2026.2 · FCTE/UnB">
+      
+      
+        <meta name="author" content="Equipe Space Jam">
+      
+      
+        <link rel="canonical" href="https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/verificacao_validacao/">
+      
+      
+        <link rel="prev" href="../interacao_equipe_cliente/">
+      
+      
+        <link rel="next" href="../entregas/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../imagens/space-jam-logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Verificação e validação - Space Jam</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../stylesheets/catalogo.css">
+    
+      <link rel="stylesheet" href="../stylesheets/artefatos-miro.css">
+    
+      <link rel="stylesheet" href="../stylesheets/status-requisitos.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#revisao-por-pares" class="md-skip">
+          Ir para o conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Space Jam" class="md-header__button md-logo" aria-label="Space Jam" data-md-component="logo">
+      
+  <img src="../imagens/space-jam-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Space Jam
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Verificação e validação
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando a pesquisa
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam" title="Ir ao repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+  <button type="button" class="sj-sidebar-toggle" aria-controls="sj-primary-nav" aria-expanded="true" aria-label="Recolher navegação">
+    <span>Navegação</span><span aria-hidden="true">☰</span>
+  </button>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Space Jam" class="md-nav__button md-logo" aria-label="Space Jam" data-md-component="logo">
+      
+  <img src="../imagens/space-jam-logo.svg" alt="logo">
+
+    </a>
+    Space Jam
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam" title="Ir ao repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Produto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Produto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cenario_atual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cenário atual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../solucao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solução proposta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intervencao_social/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspectos humanos e sociais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requisitos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Requisitos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catálogo de requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artefatos_miro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matrizes e rastreabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backlog e priorização
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mvp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Escopo e MVP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../estrategia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engenharia de Software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../engenharia_requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engenharia de Requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dor_dod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DoR e DoD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execução
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Execução
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../execucao_rad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aplicação do RAD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cronograma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cronograma e evidências
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interacao_equipe_cliente/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interação com o cliente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verificação e validação
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verificação e validação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Nesta página">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Nesta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#revisao-por-pares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revisão por pares e registro das correções
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resultado-principal-126" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado principal nos critérios selecionados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Resultado principal nos critérios selecionados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cobertura-documental-mvp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conferência documental do MVP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testes-video-us42-us55" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testes de envio e consulta de vídeos em 29/11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validacao-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação com o cliente
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Validação com o cliente">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formularios-de-avaliacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retorno dos formulários de 30/11
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adiamento-testes-fisicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adiamento dos testes físicos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducao-video-hospedada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tentativa de medir a reprodução no ambiente de entrega
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tentativa de medir a reprodução no ambiente de entrega">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#navegacao-publica-render" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conferência interna da navegação pública
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#procedimento-de-medicao-da-reproducao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procedimento de medição da reprodução
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entregas e histórico
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Entregas e histórico
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entregas acadêmicas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reunioes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de reunião
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../historico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histórico e decisões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licoes-aprendidas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lições aprendidas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Nesta página">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Nesta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#revisao-por-pares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revisão por pares e registro das correções
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resultado-principal-126" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado principal nos critérios selecionados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Resultado principal nos critérios selecionados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cobertura-documental-mvp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conferência documental do MVP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testes-video-us42-us55" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testes de envio e consulta de vídeos em 29/11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validacao-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validação com o cliente
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Validação com o cliente">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formularios-de-avaliacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retorno dos formulários de 30/11
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adiamento-testes-fisicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adiamento dos testes físicos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducao-video-hospedada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tentativa de medir a reprodução no ambiente de entrega
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tentativa de medir a reprodução no ambiente de entrega">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#navegacao-publica-render" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conferência interna da navegação pública
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#procedimento-de-medicao-da-reproducao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procedimento de medição da reprodução
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/edit/docs/docs/verificacao_validacao.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="verificacao-validacao-126">Verificação dos artefatos e validação do incremento<a class="headerlink" href="#verificacao-validacao-126" title="Permanent link">&para;</a></h1>
+<p>A verificação interna compara o que o catálogo, a regra, a história, o critério e a representação dizem sobre o mesmo comportamento. Registra o problema, o ajuste e o resultado da conferência. A validação com o cliente registra o retorno sobre os fluxos avaliados e as decisões que resultaram desse retorno.</p>
+<p>O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/162#evidencias-da-126">pacote de evidências do PR #162</a> reúne as respostas dos seis formulários, o extrato dos testes de vídeo e trechos das conversas e da demonstração, com dados pessoais ocultados. <a href="https://github.com/user-attachments/files/35652354/Evidencias-issue-126.zip">Baixar o ZIP</a></p>
+<p>Em 27/11/2026, Luiz comparou catálogo, regras, critérios e representação informal da branch <code>docs</code> no commit <code>be5c5f4</code>. A verificação interna abaixo registra achados, correções e pontos a retestar. A demonstração ao cliente foi registrada separadamente. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/tree/be5c5f43c0d4c9b2a946088de0fe4aaeda0e8a74/docs">Versão documental examinada</a></p>
+<table>
+<thead>
+<tr>
+<th>Achado</th>
+<th>Correção ou encaminhamento</th>
+<th>Verificação e situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A <a href="../criterios_aceitacao/#ca-us37-03">US37 CA03</a> exige preservar erros e orientações nos treinos já prescritos.</td>
+<td>A prescrição criada na US24 guarda os dados do exercício no momento da inclusão, conforme a <a href="../regras_negocio/#rn23">RN23</a>.</td>
+<td>Em 27/11, na <code>develop</code> em <code>6f2c875</code>, a API com PostgreSQL manteve os dois pares originais nas consultas de aluno e treinador. A nova prescrição, criada depois de editar um par e remover outro, trouxe somente o par atualizado. O teste equivalente da US37 ainda estava ignorado. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/106">PR #106</a> · <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/136">PR #136</a> · <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/6f2c875cf5fc5cb7530cccb95032deec4728459b">Versão testada</a></td>
+</tr>
+<tr>
+<td>Na revisão da <a href="../criterios_aceitacao/#ca-us19-03">US19 CA03</a>, confirmar uma remoção já persistia a exclusão antes de salvar.</td>
+<td>A remoção passa a valer ao salvar. Cancelar descarta a alteração.</td>
+<td>O PR #142 testou remoção seguida de cancelamento, persistência ao salvar e preservação do feedback do aluno. A suíte de treinos registrou 140 testes aprovados com PostgreSQL. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/142">PR #142</a></td>
+</tr>
+<tr>
+<td>O cenário narrativo atribuía ao atleta o estado “Concluído”. A RN06 descreve estados por exercício e a RN07 descreve estados por treino.</td>
+<td>O cenário passa a distinguir a dificuldade por exercício, a marcação “Feito” pelo aluno e a conclusão pelo treinador.</td>
+<td>A <a href="../representacao_informal/#2-historias-do-dia-a-dia">representação atualizada</a> aponta para os critérios da US13, US29 e US15. A <a href="../backlog/#mud-01-correcoes">MUD-01</a> acompanha as correções desse fluxo. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/132">PR #132</a> · <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/145">PR #145</a></td>
+</tr>
+<tr>
+<td>O progresso e a proteção da mídia eram tratados juntos nos vínculos da <a href="../criterios_aceitacao/#ca-us42">US42</a>.</td>
+<td>O <a href="../criterios_aceitacao/#ca-us42-02">CA02</a> descreve o progresso orientado pela <a href="../requisitos_nao_funcionais/#rnf07">RNF07</a>. O <a href="../criterios_aceitacao/#ca-us42-04">CA04</a> especifica o acesso ao arquivo protegido conforme a <a href="../requisitos_nao_funcionais/#rnf12">RNF12</a>.</td>
+<td>O progresso do upload foi conferido no <a href="../aplicacao_dor_dod/#ensaio-local-rnf07-rnf10">ensaio local</a>.</td>
+</tr>
+<tr>
+<td>O <a href="../aplicacao_dor_dod/">bloqueio de cadastro de menores de 24/11</a> impediria o uso pelo público descrito pelo treinador, que informou atender somente menores. O ingresso depende da autorização prevista na <a href="../regras_negocio/#rn16">RN16</a>.</td>
+<td>A equipe responsável por contas integrou o cadastro com declaração de consentimento do responsável na <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/155">US63, PR #155</a>.</td>
+<td>Na <code>develop</code>, o <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/b1fa33cd9787e332984a23a056881d47b2ef4264">commit <code>b1fa33c</code></a> permite o cadastro de menor com a declaração e recusa a submissão sem ela. Cabe à equipe de implantação confirmar a revisão publicada e conferir o fluxo de autorização com o treinador no piloto. <a href="../atas/2026-11-29-demonstracao-incremento/">Discussão de 29/11</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="revisao-por-pares">Revisão por pares e registro das correções<a class="headerlink" href="#revisao-por-pares" title="Permanent link">&para;</a></h2>
+<p>O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/160">PR #160</a> registra a inspeção do catálogo, das regras e dos CAs, com resultados e correções nos vínculos. O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/157">PR #157</a> detalha a proposta de rastreabilidade e informa a atualização correspondente no Miro. Esses registros complementam a comparação feita em 27/11. Os textos abaixo indicam o recorte conferido nos testes e nos artefatos desta proposta.</p>
+<table>
+<thead>
+<tr>
+<th>Ponto conferido</th>
+<th>Tratamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conclusão do treino e seleção de pares (US15 CA01 e US33 CA02)</td>
+<td>O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/157">PR #157</a> vinculou a conclusão à RN07 e a associação à RN31. O CA02 descreve o par sem orientação como indisponível. No #143, a lista omitiu esses pares e a API recusou a associação quando o ID foi enviado.</td>
+</tr>
+<tr>
+<td>Vínculo e privacidade do vídeo e do feedback (US42 CA04, US45 CA01 e US57 CA01)</td>
+<td>A redação desses critérios fica no <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/158">PR #158</a>. A revisão de RNFs e suas referências fica no <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/165">PR #165</a>. Este registro acompanha o que foi verificado.</td>
+</tr>
+<tr>
+<td>Situação das fichas</td>
+<td>As verificações do catálogo preservam o estado registrado para cada versão. Ficha atualizada requer conferência do registro antes de ser exibida como validada.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="resultado-principal-126">Resultado principal nos critérios selecionados<a class="headerlink" href="#resultado-principal-126" title="Permanent link">&para;</a></h2>
+<p>Em 30/11, a revisão aprofundou seis histórias em cinco fluxos do MVP (US15, US21, US29, US33, US42 e US51). A seleção cobre as inconsistências que motivaram a issue: estados de treino, critérios centrados em desempenho ou acesso e divergências entre a regra, a redação e o comportamento da aplicação. Cada linha aponta para a ficha, o resultado funcional e a evidência usada na conferência. O recorte é amostral.</p>
+<table>
+<thead>
+<tr>
+<th>História</th>
+<th>Critério principal conferido</th>
+<th>Evidência e encaminhamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../requisitos/#rf1215">RF1215/US15</a> e <a href="../requisitos/#rf2312">RF2312/US29</a></td>
+<td><a href="../criterios_aceitacao/#ca-us15-01">US15 CA01</a> e <a href="../criterios_aceitacao/#ca-us29-01">US29 CA01</a></td>
+<td>A conclusão pelo treinador e a marcação <strong>Feito</strong> pelo aluno são ações distintas. Os critérios vigentes especificam estados por exercício, e o reteste de 30/11 registrou a marcação no nível do treino na versão demonstrada. <a href="../backlog/#mud-01-correcoes">MUD-01</a> · <a href="../atas/2026-11-29-demonstracao-incremento/#reteste-feedback">Reteste de US29</a></td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2304">RF2304/US21</a></td>
+<td><a href="../criterios_aceitacao/#ca-us21-02">CA02</a></td>
+<td>Exige listar os planejamentos anteriores com seus treinos. O caso funcional fica separado do prazo de carga do CA01. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/142">Implementação e testes no PR #142</a></td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2416">RF2416/US33</a></td>
+<td><a href="../criterios_aceitacao/#ca-us33-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us33-02">CA02</a> e <a href="../criterios_aceitacao/#ca-us33-03">CA03</a></td>
+<td>17 testes de API passaram em <code>09f22dd</code> com SQLite. A associação preservou os pares existentes e criou cópias independentes. Pares sem orientação ficaram fora da lista de candidatos, e a API recusou a associação quando um desses IDs foi enviado. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/09f22dddf4318c7f42d27ed4013e3eb91c9bcc4c/backend/apps/exercicios/tests.py#L1576">Testes de associação</a></td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf3501">RF3501/US42</a></td>
+<td><a href="../criterios_aceitacao/#ca-us42-01">CA01</a> e <a href="../criterios_aceitacao/#ca-us42-02">CA02</a></td>
+<td>O limite anterior de 100 MB foi ajustado para os 50 MB que o aplicativo aplica na versão <code>12dc3db</code>. O teto consta no CA de envio, no <a href="../criterios_aceitacao/#ca-us43-03">CA de substituição</a>, na <a href="../regras_negocio/#rn09">RN09</a> e no <a href="../requisitos_nao_funcionais/#rnf13">RNF13</a>. O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/146">PR #146</a> registra também o progresso de um envio real.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf3610">RF3610/US51</a></td>
+<td><a href="../criterios_aceitacao/#ca-us51-01">CA01</a> e <a href="../criterios_aceitacao/#ca-us51-03">CA03</a></td>
+<td>A API retornou o feedback editado ao treinador vinculado no treino concluído. O <a href="../aplicacao_dor_dod/#ensaio-local-rnf07-rnf10">ensaio local</a> cumpriu cinco segundos com rede emulada e carga simultânea. O resultado se limita ao ensaio local. <a href="../atas/2026-11-29-demonstracao-incremento/#reteste-feedback">Reteste de US51</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conferência das referências em 30/11.</strong> O RF01211 é um código histórico vinculado ao <a href="../requisitos/#rf1215">RF1215</a>, e a <a href="../criterios_aceitacao/#ca-us11">US11</a> trata do registro de lesões. A <a href="../backlog/#mud-01-correcoes">MUD-01</a> acompanha a distinção entre a devolução do exercício e a conclusão do treino. O teste da US45 verificou um exercício devolvido com o treino ainda <strong>Em andamento</strong>, e os testes da US15 registraram os cenários da versão examinada. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/7eb596f06e62a99811d722c4bc386ad1f3e8a898/backend/apps/videos/tests.py#L1439-L1448">Teste de estados da US45</a> · <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/blob/7eb596f06e62a99811d722c4bc386ad1f3e8a898/backend/apps/treinos/tests_execucao.py#L170-L197">Testes da US15</a></p>
+<h3 id="cobertura-documental-mvp">Conferência documental do MVP<a class="headerlink" href="#cobertura-documental-mvp" title="Permanent link">&para;</a></h3>
+<p>A conferência de 30/11 considerou os 49 requisitos com selo MVP nas fichas do catálogo. Em 01/12, as referências da tabela foram conferidas contra a versão vigente. Para cada história, a tabela indica o cenário que descreve o resultado principal. A execução dos cenários permanece documentada nas evidências dos fluxos inspecionados acima.</p>
+<table>
+<thead>
+<tr>
+<th>História e requisito</th>
+<th>Critérios consultados</th>
+<th>Resultado descrito na documentação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../requisitos/#rf1101">US01 · RF1101</a></td>
+<td><a href="../criterios_aceitacao/#ca-us01-01">CA01</a></td>
+<td>Cria a conta do aluno e a vincula ao treinador.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf1102">US02 · RF1102</a></td>
+<td><a href="../criterios_aceitacao/#ca-us02-01">CA01</a></td>
+<td>Ativa a conta de treinador e gera o código de vínculo.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf1103">US03 · RF1103</a></td>
+<td><a href="../criterios_aceitacao/#ca-us03-01">CA01</a></td>
+<td>Encerra a sessão, volta ao login e invalida o acesso anterior.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf1104">US04 · RF1104</a></td>
+<td><a href="../criterios_aceitacao/#ca-us04-01">CA01</a></td>
+<td>Autentica o aluno e abre sua página inicial.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf1105">US05 · RF1105</a></td>
+<td><a href="../criterios_aceitacao/#ca-us05-01">CA01</a></td>
+<td>Autentica o treinador e abre sua página inicial.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf1107">US07 · RF1107</a></td>
+<td><a href="../criterios_aceitacao/#ca-us07-01">CA01</a></td>
+<td>Salva os dados de perfil que o aluno pode editar.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf1108">US08 · RF1108</a></td>
+<td><a href="../criterios_aceitacao/#ca-us08-01">CA01</a></td>
+<td>Atualiza a senha e exige a nova senha no login.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf1110">US10 · RF1110</a></td>
+<td><a href="../criterios_aceitacao/#ca-us10-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us10-06">CA06</a></td>
+<td>Envia o link de recuperação e confirma o acesso com a nova senha após a redefinição.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf1111">US11 · RF1111</a></td>
+<td><a href="../criterios_aceitacao/#ca-us11-01">CA01</a></td>
+<td>Registra a lesão com data e apresenta a entrada no histórico do perfil.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf1212">US12 · RF1212</a></td>
+<td><a href="../criterios_aceitacao/#ca-us12-02">CA02</a>, <a href="../criterios_aceitacao/#ca-us12-03">CA03</a></td>
+<td>Mostra a nota por exercício ou informa que ela não foi registrada.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf1213">US13 · RF1213</a></td>
+<td><a href="../criterios_aceitacao/#ca-us13-02">CA02</a></td>
+<td>Salva a nota no exercício do treino e a disponibiliza ao treinador.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf1214">US14 · RF1214</a></td>
+<td><a href="../criterios_aceitacao/#ca-us14-01">CA01</a></td>
+<td>Permite ao aluno alterar a nota durante a vigência da edição.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf1215">US15 · RF1215</a></td>
+<td><a href="../criterios_aceitacao/#ca-us15-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us15-02">CA02</a>, <a href="../criterios_aceitacao/#ca-us15-06">CA06</a></td>
+<td>O treinador conclui o exercício avaliado, inclusive presencialmente, e pode concluir o treino quando os exercícios estiverem feitos ou concluídos.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2301">US18 · RF2301</a></td>
+<td><a href="../criterios_aceitacao/#ca-us18-02">CA02</a>, <a href="../criterios_aceitacao/#ca-us18-05">CA05</a></td>
+<td>Cria o planejamento vigente e permite ao aluno consultá-lo mesmo antes da inclusão de treinos.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2302">US19 · RF2302</a></td>
+<td><a href="../criterios_aceitacao/#ca-us19-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us19-04">CA04</a></td>
+<td>Atualiza o nome do planejamento vigente e permite remover um treino elegível, preservando a ordem e o estado dos demais.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2304">US21 · RF2304</a></td>
+<td><a href="../criterios_aceitacao/#ca-us21-02">CA02</a></td>
+<td>Lista os planejamentos anteriores com seus treinos.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2306">US23 · RF2306</a></td>
+<td><a href="../criterios_aceitacao/#ca-us23-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us23-02">CA02</a></td>
+<td>Mostra o estado do treino, incluindo <strong>Feito</strong> enquanto aguarda avaliação.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2307">US24 · RF2307</a></td>
+<td><a href="../criterios_aceitacao/#ca-us24-01">CA01</a></td>
+<td>Estrutura o treino com os exercícios e os parâmetros prescritos.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2308">US25 · RF2308</a></td>
+<td><a href="../criterios_aceitacao/#ca-us25-01">CA01</a></td>
+<td>Salva a nova configuração do treino.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2310">US27 · RF2310</a></td>
+<td><a href="../criterios_aceitacao/#ca-us27-02">CA02</a>, <a href="../criterios_aceitacao/#ca-us27-03">CA03</a></td>
+<td>Mostra os treinos, exercícios e parâmetros do planejamento vigente e prevê o estado vazio.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2311">US28 · RF2311</a></td>
+<td><a href="../criterios_aceitacao/#ca-us28-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us28-02">CA02</a></td>
+<td>Lista as execuções anteriores do aluno acompanhado e seus detalhes.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2312">US29 · RF2312</a></td>
+<td><a href="../criterios_aceitacao/#ca-us29-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us29-06">CA06</a>, <a href="../criterios_aceitacao/#ca-us29-07">CA07</a></td>
+<td>Registra o exercício como <strong>Feito</strong> mesmo sem vídeo e condiciona a marcação do treino ao estado dos exercícios.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2413">US30 · RF2413</a></td>
+<td><a href="../criterios_aceitacao/#ca-us30-01">CA01</a></td>
+<td>Disponibiliza o exercício cadastrado na biblioteca e nas novas prescrições.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2416">US33 · RF2416</a></td>
+<td><a href="../criterios_aceitacao/#ca-us33-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us33-03">CA03</a></td>
+<td>Associa os pares de erro e orientação como cópias próprias do exercício e exibe os pares associados.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2418">US35 · RF2418</a></td>
+<td><a href="../criterios_aceitacao/#ca-us35-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us35-02">CA02</a>, <a href="../criterios_aceitacao/#ca-us35-03">CA03</a></td>
+<td>Mostra título e descrição do vídeo-base na consulta e após a edição.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2419">US36 · RF2419</a></td>
+<td><a href="../criterios_aceitacao/#ca-us36-01">CA01</a></td>
+<td>Disponibiliza a orientação registrada na consulta ao exercício.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2420">US37 · RF2420</a></td>
+<td><a href="../criterios_aceitacao/#ca-us37-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us37-02">CA02</a></td>
+<td>Atualiza a orientação ou retira a entrada removida da consulta.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2421">US38 · RF2421</a></td>
+<td><a href="../criterios_aceitacao/#ca-us38-01">CA01</a></td>
+<td>Mostra os dados técnicos do exercício, inclusive orientação e vídeo-base quando disponível.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2422">US39 · RF2422</a></td>
+<td><a href="../criterios_aceitacao/#ca-us39-01">CA01</a></td>
+<td>Mostra a versão editada na biblioteca e a usa nas novas prescrições.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf2424">US41 · RF2424</a></td>
+<td><a href="../criterios_aceitacao/#ca-us41-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us41-02">CA02</a></td>
+<td>Retorna exercícios pela busca exata ou parcial, sem diferenciar maiúsculas.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf3501">US42 · RF3501</a></td>
+<td><a href="../criterios_aceitacao/#ca-us42-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us42-04">CA04</a></td>
+<td>Valida os limites do arquivo e descreve o vínculo do vídeo salvo ao exercício do treino.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf3502">US43 · RF3502</a></td>
+<td><a href="../criterios_aceitacao/#ca-us43-02">CA02</a></td>
+<td>Substitui o vídeo pela nova tentativa enviada enquanto a ação é permitida.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf3604">US45 · RF3604</a></td>
+<td><a href="../criterios_aceitacao/#ca-us45-01">CA01</a></td>
+<td>Vincula o feedback registrado pelo treinador ao exercício.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf3605">US46 · RF3605</a></td>
+<td><a href="../criterios_aceitacao/#ca-us46-01">CA01</a></td>
+<td>Atualiza o feedback quando o treinador autorizado edita o registro.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf3607">US48 · RF3607</a></td>
+<td><a href="../criterios_aceitacao/#ca-us48-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us48-04">CA04</a></td>
+<td>Exibe o alerta de feedback e abre a avaliação correspondente.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf3608">US49 · RF3608</a></td>
+<td><a href="../criterios_aceitacao/#ca-us49-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us49-02">CA02</a>, <a href="../criterios_aceitacao/#ca-us49-03">CA03</a></td>
+<td><strong>Parcial.</strong> Os critérios cobrem texto inválido, registro existente e privacidade. O primeiro salvamento válido está descrito no requisito e foi exercitado no reteste.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf3609">US50 · RF3609</a></td>
+<td><a href="../criterios_aceitacao/#ca-us50-01">CA01</a></td>
+<td>Salva o conteúdo editado e indica a edição durante o período permitido.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf3610">US51 · RF3610</a></td>
+<td><a href="../criterios_aceitacao/#ca-us51-01">CA01</a></td>
+<td>Mostra ao treinador o relato do aluno por exercício, incluindo a indicação de edição.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf4701">US52 · RF4701</a></td>
+<td><a href="../criterios_aceitacao/#ca-us52-01">CA01</a></td>
+<td>Lista os alunos vinculados à carteira do treinador.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf4802">US53 · RF4802</a></td>
+<td><a href="../criterios_aceitacao/#ca-us53-02">CA02</a></td>
+<td>Mostra ao aluno os próprios dados de cadastro.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf4804">US55 · RF4804</a></td>
+<td><a href="../criterios_aceitacao/#ca-us55-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us55-03">CA03</a></td>
+<td>Lista os vídeos do aluno e permite a reprodução por endereço protegido.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf4805">US56 · RF4805</a></td>
+<td><a href="../criterios_aceitacao/#ca-us56-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us56-02">CA02</a>, <a href="../criterios_aceitacao/#ca-us56-03">CA03</a></td>
+<td>Disponibiliza ao treinador os vídeos dos alunos da carteira com contexto e reprodução.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf4806">US57 · RF4806</a></td>
+<td><a href="../criterios_aceitacao/#ca-us57-01">CA01</a></td>
+<td>Mostra ao aluno as avaliações que recebeu do treinador.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf4807">US58 · RF4807</a></td>
+<td><a href="../criterios_aceitacao/#ca-us58-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us58-02">CA02</a></td>
+<td>Mostra ao aluno o histórico de seus treinos e os detalhes de cada execução.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf4808">US59 · RF4808</a></td>
+<td><a href="../criterios_aceitacao/#ca-us59-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us59-02">CA02</a></td>
+<td>Mostra ao aluno os próprios objetivos, inclusive após atualizá-los.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf4809">US60 · RF4809</a></td>
+<td><a href="../criterios_aceitacao/#ca-us60-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us60-02">CA02</a></td>
+<td>Mostra os treinos prescritos ao aluno e o detalhe dos exercícios.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf4810">US61 · RF4810</a></td>
+<td><a href="../criterios_aceitacao/#ca-us61-01">CA01</a>, <a href="../criterios_aceitacao/#ca-us61-02">CA02</a></td>
+<td>Mostra ao treinador os dados cadastrais, os objetivos e o histórico de lesões do aluno vinculado.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf4812">US63 · RF4812</a></td>
+<td><a href="../criterios_aceitacao/#ca-us63-01">CA01</a></td>
+<td>Exige o aceite explícito e registra a data e a versão dos termos.</td>
+</tr>
+<tr>
+<td><a href="../requisitos/#rf4813">US64 · RF4813</a></td>
+<td><a href="../criterios_aceitacao/#ca-us64-01">CA01</a></td>
+<td>Processa a exclusão ou a anonimização dos dados da conta.</td>
+</tr>
+</tbody>
+</table>
+<p>Os requisitos do módulo de aptidão física ficaram <a href="../mvp/#requisitos-fora-do-mvp">fora do MVP</a>. Na US49, o <a href="../atas/2026-11-29-demonstracao-incremento/#reteste-feedback">reteste de 30/11</a> registra o primeiro salvamento válido, a edição e a consulta do feedback. Na US10, a <a href="../regras_negocio/#rn12">RN12</a> descreve o uso do link temporário para redefinir a senha.</p>
+<h2 id="testes-video-us42-us55">Testes de envio e consulta de vídeos em 29/11<a class="headerlink" href="#testes-video-us42-us55" title="Permanent link">&para;</a></h2>
+<p><strong>Data da execução:</strong> 29/11/2026. <strong>Versão avaliada:</strong> commit <code>16803e2</code> da branch <code>back_front/us42-enviar-video-execucao</code>. <strong>Ambiente:</strong> aplicativo e API locais, PostgreSQL no Docker para a suíte de backend e Supabase Storage real nos testes ponta a ponta, com contas e vídeo de teste. O relatório inclui capturas no Microsoft Edge em larguras de 1316 px e 390 px. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/commit/16803e2b947f0f73c6c528558326009623688941">Versão testada</a> · <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/146">PR #146</a></p>
+<table>
+<thead>
+<tr>
+<th>História e critério</th>
+<th>Resultado registrado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US42 · <a href="../criterios_aceitacao/#ca-us42-01">Limites</a>, <a href="../criterios_aceitacao/#ca-us42-02">progresso</a> e <a href="../criterios_aceitacao/#ca-us42-03">prévia</a></td>
+<td>O teste conferiu formato, duração e o limite de 50 MB aplicado naquela versão. A prévia foi aberta sem iniciar o envio. A captura de um envio de 12,7 MB mostra a barra a 56%, com 7,1 MB enviados.</td>
+</tr>
+<tr>
+<td>US42 · <a href="../criterios_aceitacao/#ca-us42-04">Vínculo e acesso</a> e <a href="../criterios_aceitacao/#ca-us42-05">substituição</a></td>
+<td>O vídeo ficou vinculado ao exercício. O aluno titular e o treinador vinculado puderam assistir. Nos cenários com outro aluno e outro treinador, a API retornou HTTP 403. Antes da avaliação, a substituição removeu o arquivo anterior do armazenamento.</td>
+</tr>
+<tr>
+<td>US55 · <a href="../criterios_aceitacao/#ca-us55-01">Lista própria</a>, <a href="../criterios_aceitacao/#ca-us55-02">bloqueio de terceiros</a>, <a href="../criterios_aceitacao/#ca-us55-03">reprodução protegida</a> e <a href="../criterios_aceitacao/#ca-us55-04">lista vazia</a></td>
+<td><strong>Meus vídeos</strong> exibiu somente os envios do aluno autenticado. A tentativa de acesso por outro aluno retornou HTTP 403. A reprodução usou um link temporário com validade de 10 minutos. Sem envios, a tela exibiu <strong>Nenhum vídeo enviado</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>O PDF <strong>Evidências de entrega · US42 e US55</strong>, compartilhado no grupo Evidências em 30/11, registra <strong>26 de 26 cenários ponta a ponta</strong> executados com o Supabase real. A suíte de backend registrou <strong>416 testes aprovados</strong>, dos quais 72 em <code>apps.videos</code>, e um teste ignorado. A suíte de frontend registrou <strong>417 aprovados e 13 ignorados</strong>. As capturas dos fluxos estão nas páginas 7 a 12 e o resumo das suítes na página 13 do PDF.</p>
+<p>Os resultados documentam a verificação interna dessa versão. A medição do tempo até o primeiro quadro no ambiente de entrega segue no <a href="#reproducao-video-hospedada">ensaio de reprodução hospedada</a>. A validação com o cliente tem registro próprio na seção seguinte.</p>
+<h2 id="validacao-cliente">Validação com o cliente<a class="headerlink" href="#validacao-cliente" title="Permanent link">&para;</a></h2>
+<p>O <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/159">PR #159</a> detalha o escopo do vídeo do primeiro protótipo e a devolutiva do treinador. A evidência registra a reação inicial e a sugestão de organizar por fundamentos. A consulta direta aos atletas permanece sem registro.</p>
+<p><strong>Demonstração do aplicativo.</strong> A devolutiva de 22/11 aprova o visual do primeiro protótipo apresentado. Em 29/11, Thiago demonstrou o aplicativo nos perfis de treinador e aluno. Lucas comentou o exemplo de exercício, a associação de erros e orientações e a possibilidade de reaproveitar treinos inteiros. O <a href="../atas/2026-11-29-demonstracao-incremento/">registro da reunião</a> identifica os participantes e vincula os fluxos e encaminhamentos às minutagens da gravação. A <a href="../atas/2026-11-29-demonstracao-incremento/#versao-demonstrada">conferência da versão</a> vincula o recorte a <code>09f22dd</code>, commit de referência da <code>develop</code> no horário da reunião. A URL e o SHA da instância exibida ainda precisam de confirmação. O <a href="../atas/2026-11-29-demonstracao-incremento/#reteste-feedback">reteste interno do feedback</a> cobre a consulta pelo treinador. <a href="https://docs.google.com/document/d/1pVuvSq5PfPDG7rpzu4ueUvvtmoXinEzKwGMjECMtsxI/edit">Roteiro RAD da equipe</a> · <a href="https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=133-873">Primeiro protótipo</a> · <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues/126">Issue #126</a></p>
+<h3 id="formularios-de-avaliacao">Retorno dos formulários de 30/11<a class="headerlink" href="#formularios-de-avaliacao" title="Permanent link">&para;</a></h3>
+<p>Em 30/11/2026, Júlia enviou seis formulários ao treinador Lucas pelo grupo do projeto. Às 22h22, ele confirmou no grupo que havia respondido. A equipe conferiu uma resposta de Lucas em cada um dos quatro formulários <strong>Validação do Protótipo</strong> e nos dois formulários <strong>Validação do Incremento (Implementação)</strong> já enviados. Em todos os seis, o resultado registrado foi <strong>aprovado sem necessidade de ajustes</strong>, com nota <strong>5 de 5</strong> em todas as perguntas de escala.</p>
+<table>
+<thead>
+<tr>
+<th>Objeto e versão de referência</th>
+<th>Resposta em 30/11</th>
+<th>Fluxos avaliados e observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protótipo da iteração 1 · <a href="https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=133-873">primeira versão apresentada, em vinho</a></td>
+<td>22h09</td>
+<td>Cadastro e acesso de aluno e treinador, saída da conta e cadastro, consulta e edição de exercícios. Lucas destacou a gestão das informações dos alunos e a biblioteca de exercícios. Também mencionou a biblioteca de treinos.</td>
+</tr>
+<tr>
+<td>Protótipo da iteração 2 · V2 Escuro · <a href="https://www.figma.com/design/XbBxhRxrz7L9hsyGYis5JS/Space-Jam--c%C3%B3pia---c%C3%B3pia-?node-id=4236-11369">quadro da iteração 2</a></td>
+<td>22h15</td>
+<td>Conta e senha, histórico de lesões, planejamento e prescrição, carteira e perfil do aluno, erros e orientações, termos e privacidade. Lucas destacou a biblioteca de erros comuns e voltou a mencionar a biblioteca de treinos.</td>
+</tr>
+<tr>
+<td>Protótipo da iteração 3 · V2 Escuro · <a href="https://www.figma.com/design/XbBxhRxrz7L9hsyGYis5JS/Space-Jam--c%C3%B3pia---c%C3%B3pia-?node-id=4236-11371">quadro da iteração 3</a></td>
+<td>22h20</td>
+<td>Edição e histórico de planejamentos, edição e status de treinos, conclusão ou devolução, vídeos, feedback do aluno, objetivos e consulta do próprio planejamento. Lucas destacou a revisão de vídeos.</td>
+</tr>
+<tr>
+<td>Protótipo da iteração 4 · V2 Escuro · <a href="https://www.figma.com/design/XbBxhRxrz7L9hsyGYis5JS/Space-Jam--c%C3%B3pia---c%C3%B3pia-?node-id=4236-11368">quadro da iteração 4</a></td>
+<td>22h22</td>
+<td>Consulta, registro e edição de dificuldade, históricos, associação de erros e orientações, busca por exercício, substituição de vídeo, feedback e notificações, e exclusão de dados. Lucas destacou a edição da dificuldade.</td>
+</tr>
+<tr>
+<td>Incremento apresentado da iteração 1 · demonstração em reunião</td>
+<td>22h11</td>
+<td>Acesso, cadastro e biblioteca de exercícios. Lucas não relatou dificuldades, não pediu correções e indicou que o projeto podia seguir.</td>
+</tr>
+<tr>
+<td>Incremento apresentado da iteração 2 · demonstração em reunião</td>
+<td>22h18</td>
+<td>Conta, planejamento, carteira, acompanhamento e orientações. Lucas não relatou dificuldades, não pediu correções e não indicou novas prioridades.</td>
+</tr>
+</tbody>
+</table>
+<p>O grupo indicou o primeiro desenho em vinho para a iteração 1 e os protótipos com visual revisado para as demais. Os quadros V2 Escuro reúnem as telas de referência de cada iteração. Os formulários de implementação 1 e 2 registram a avaliação dos incrementos apresentados em reunião. O commit <code>09f22dd</code> identifica o recorte reproduzível da demonstração de 29/11.</p>
+<p><strong>Aceite dos formulários.</strong> Os aceites dos protótipos e dos incrementos 1 e 2 registram a avaliação retrospectiva do que foi apresentado. As respostas não solicitaram correções.</p>
+<p><strong>Retorno da interação.</strong> Na <a href="../atas/2026-11-29-demonstracao-incremento/">demonstração de 29/11</a>, o treinador perguntou se seria possível atribuir um treino inteiro do histórico a outro atleta. A equipe explicou que a versão demonstrada permite reaproveitar exercícios e pares de erro e orientação. A reutilização do treino inteiro ficou registrada como sugestão. O encontro também esclareceu o perfil etário dos alunos e motivou a conferência da regra de consentimento. Em 30/11, o treinador concordou com o adiamento do módulo de testes físicos. Às 22h56, concordou em testar o site e recebeu o endereço da versão publicada.</p>
+<h3 id="adiamento-testes-fisicos">Adiamento dos testes físicos<a class="headerlink" href="#adiamento-testes-fisicos" title="Permanent link">&para;</a></h3>
+<p>Em 30/11/2026, entre 19h50 e 19h52, na conversa do grupo da equipe no WhatsApp, a equipe confirmou que o módulo de testes físicos ficou fora do MVP atual. A discussão registrou que o módulo foi concebido pela perspectiva do treinador e que, até aquela data, não houve validação com alunos. O registro documenta uma decisão de escopo e o limite da validação realizada. <a href="../mvp/#requisitos-fora-do-mvp">Decisão no documento do MVP</a> · <a href="../requisitos/#us62">Consulta dos resultados pelo treinador (US62)</a></p>
+<p>Às 22h55, no grupo com o cliente, Lucas respondeu que estava de acordo com manter os testes físicos em quadra e continuar anotando os resultados no Samsung Notes enquanto o módulo na aplicação web fica adiado.</p>
+<h2 id="reproducao-video-hospedada">Tentativa de medir a reprodução no ambiente de entrega<a class="headerlink" href="#reproducao-video-hospedada" title="Permanent link">&para;</a></h2>
+<p>Na primeira tentativa de 30/11/2026, o endereço temporário via Cloudflare Tunnel retornou <code>NXDOMAIN</code>. A tentativa terminou antes da abertura do player. O <a href="https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/">GitHub Pages</a> é o endereço da documentação.</p>
+<p>Mais tarde no mesmo dia, às 22h56, o grupo compartilhou com o treinador a <a href="https://spacejam-basquete.onrender.com/">instância de entrega no Render</a>. A conferência desse endereço verificou a disponibilidade da página pública, com HTTP 200.</p>
+<h3 id="navegacao-publica-render">Conferência interna da navegação pública<a class="headerlink" href="#navegacao-publica-render" title="Permanent link">&para;</a></h3>
+<p>Em 30/11, a verificação pelo navegador abriu a tela de login do aluno, alternou para o perfil do treinador, abriu <strong>Esqueci minha senha</strong> e voltou ao login. A partir do perfil do aluno, <strong>Criar conta</strong> abriu o formulário com os campos de código do treinador e data de nascimento. Durante a observação, a caixa de aceite permaneceu desativada enquanto a tela indicava o carregamento dos termos. A conferência foi feita sem sessão autenticada e abrangeu a abertura das telas e a navegação entre elas.</p>
+<p>O HTML público apresentou o arquivo <code>index-gaiMgvMS.js</code>, que identifica o pacote de frontend servido nessa conferência. O ensaio de reprodução abaixo descreve uma medição distinta, dentro da área autenticada.</p>
+<h3 id="procedimento-de-medicao-da-reproducao">Procedimento de medição da reprodução<a class="headerlink" href="#procedimento-de-medicao-da-reproducao" title="Permanent link">&para;</a></h3>
+<p>Com a instância disponível, abrir um vídeo fictício por <strong>Meus vídeos</strong> (<a href="../criterios_aceitacao/#ca-us55-03">US55 CA03</a>) e medir, com o cache desativado e Fast 4G, o intervalo entre a ação de abrir e reproduzir o vídeo e o primeiro quadro efetivamente apresentado. Registrar a versão publicada, o tamanho do arquivo e os tempos por tentativa. O alvo de 5 segundos para esse ensaio de reprodução é distinto do escopo da <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a>, que mede o carregamento completo de telas sob concorrência.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar ao topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../interacao_equipe_cliente/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Interação com o cliente">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Interação com o cliente
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../entregas/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Entregas acadêmicas">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Entregas acadêmicas
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Equipe Space Jam · Engenharia de Software · FCTE/UnB · 2026.2
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.highlight", "search.suggest", "content.action.edit", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/sj-navigation.js"></script>
+      
+        <script src="../javascripts/sj-tables.js"></script>
+      
+        <script src="../javascripts/sj-catalog.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

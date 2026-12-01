@@ -1,0 +1,2560 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Visão de Produto e Projeto — Requisitos de Software (FGA0313) · T01 · 2026.2 · FCTE/UnB">
+      
+      
+        <meta name="author" content="Equipe Space Jam">
+      
+      
+        <link rel="canonical" href="https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/execucao_rad/">
+      
+      
+        <link rel="prev" href="../dor_dod/">
+      
+      
+        <link rel="next" href="../cronograma/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../imagens/space-jam-logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Aplicação do RAD - Space Jam</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../stylesheets/catalogo.css">
+    
+      <link rel="stylesheet" href="../stylesheets/artefatos-miro.css">
+    
+      <link rel="stylesheet" href="../stylesheets/status-requisitos.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#visao-geral" class="md-skip">
+          Ir para o conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Space Jam" class="md-header__button md-logo" aria-label="Space Jam" data-md-component="logo">
+      
+  <img src="../imagens/space-jam-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Space Jam
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Aplicação do RAD
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando a pesquisa
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam" title="Ir ao repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+  <button type="button" class="sj-sidebar-toggle" aria-controls="sj-primary-nav" aria-expanded="true" aria-label="Recolher navegação">
+    <span>Navegação</span><span aria-hidden="true">☰</span>
+  </button>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Space Jam" class="md-nav__button md-logo" aria-label="Space Jam" data-md-component="logo">
+      
+  <img src="../imagens/space-jam-logo.svg" alt="logo">
+
+    </a>
+    Space Jam
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam" title="Ir ao repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Produto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Produto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cenario_atual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cenário atual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../solucao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solução proposta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intervencao_social/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspectos humanos e sociais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requisitos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Requisitos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catálogo de requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artefatos_miro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matrizes e rastreabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backlog e priorização
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mvp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Escopo e MVP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../estrategia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engenharia de Software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../engenharia_requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engenharia de Requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dor_dod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DoR e DoD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execução
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Execução
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aplicação do RAD
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aplicação do RAD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Nesta página">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Nesta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#visao-geral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visão geral
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-aplicacao-das-etapas-do-rad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Aplicação das etapas do RAD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-evolucao-da-execucao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Evolução da execução
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-planejamento-inicial-e-refinamento-c1-a-c7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Planejamento inicial e refinamento — C1 a C7
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-execucao-das-iteracoes-de-desenvolvimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Execução das iterações de desenvolvimento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Execução das iterações de desenvolvimento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-iteracao-1-c8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Iteração 1 — C8
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-iteracao-2-c9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Iteração 2 — C9
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-iteracoes-3-e-4-c10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Iterações 3 e 4 — C10
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-refinamento-e-correcoes-c11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Refinamento e correções — C11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-homologacao-e-implantacao-c12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Homologação e implantação — C12
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Homologação e implantação — C12">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atividades-previstas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atividades previstas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#registro-da-homologacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registro da homologação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-feedback-e-evolucao-dos-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Feedback e evolução dos requisitos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Feedback e evolução dos requisitos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-registro-da-execucao-sem-obrigatoriedade-de-video" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Registro da execução sem obrigatoriedade de vídeo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-sugestao-de-biblioteca-de-treinos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Sugestão de biblioteca de treinos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-rastreabilidade-da-construcao-e-integracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Rastreabilidade da construção e integração
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Rastreabilidade da construção e integração">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#criterios-para-caracterizacao-de-um-incremento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critérios para caracterização de um incremento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-adaptacoes-e-limitacoes-do-processo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Adaptações e limitações do processo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-consideracoes-sobre-a-execucao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Considerações sobre a execução
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cronograma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cronograma e evidências
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interacao_equipe_cliente/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interação com o cliente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verificacao_validacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verificação e validação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entregas e histórico
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Entregas e histórico
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entregas acadêmicas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reunioes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de reunião
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../historico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histórico e decisões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licoes-aprendidas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lições aprendidas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Nesta página">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Nesta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#visao-geral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visão geral
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-aplicacao-das-etapas-do-rad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Aplicação das etapas do RAD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-evolucao-da-execucao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Evolução da execução
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-planejamento-inicial-e-refinamento-c1-a-c7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Planejamento inicial e refinamento — C1 a C7
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-execucao-das-iteracoes-de-desenvolvimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Execução das iterações de desenvolvimento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Execução das iterações de desenvolvimento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-iteracao-1-c8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Iteração 1 — C8
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-iteracao-2-c9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Iteração 2 — C9
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-iteracoes-3-e-4-c10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Iterações 3 e 4 — C10
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-refinamento-e-correcoes-c11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Refinamento e correções — C11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-homologacao-e-implantacao-c12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Homologação e implantação — C12
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Homologação e implantação — C12">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atividades-previstas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atividades previstas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#registro-da-homologacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registro da homologação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-feedback-e-evolucao-dos-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Feedback e evolução dos requisitos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Feedback e evolução dos requisitos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-registro-da-execucao-sem-obrigatoriedade-de-video" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Registro da execução sem obrigatoriedade de vídeo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-sugestao-de-biblioteca-de-treinos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Sugestão de biblioteca de treinos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-rastreabilidade-da-construcao-e-integracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Rastreabilidade da construção e integração
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Rastreabilidade da construção e integração">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#criterios-para-caracterizacao-de-um-incremento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critérios para caracterização de um incremento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-adaptacoes-e-limitacoes-do-processo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Adaptações e limitações do processo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-consideracoes-sobre-a-execucao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Considerações sobre a execução
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/edit/docs/docs/execucao_rad.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="aplicacao-do-rad-no-space-jam">Aplicação do RAD no Space Jam<a class="headerlink" href="#aplicacao-do-rad-no-space-jam" title="Permanent link">&para;</a></h1>
+<h2 id="visao-geral">Visão geral<a class="headerlink" href="#visao-geral" title="Permanent link">&para;</a></h2>
+<p>O Space Jam adota uma abordagem híbrida, com ciclo de vida
+iterativo e incremental e utilização do processo
+Rapid Application Development (RAD).</p>
+<p>A definição e a justificativa do processo estão disponíveis
+na página de <a href="../estrategia/">Engenharia de Software</a>.</p>
+<p>Esta página apresenta a aplicação efetiva do processo,
+relacionando as atividades realizadas, os resultados
+obtidos, as evidências e as adaptações ocorridas durante
+o desenvolvimento.</p>
+<div class="admonition info">
+<p class="admonition-title">Organização da documentação</p>
+<ul>
+<li><strong>Processo:</strong> <a href="../estrategia/">Estratégia de Engenharia de Software</a>.</li>
+<li><strong>Planejamento e evidências:</strong> <a href="../cronograma/">Cronograma</a>.</li>
+<li><strong>Escopo:</strong> <a href="../mvp/">MVP</a> e <a href="../backlog/">Backlog</a>.</li>
+<li><strong>Critérios de prontidão e conclusão:</strong> <a href="../dor_dod/">DoR e DoD</a>.</li>
+<li><strong>Decisões anteriores:</strong> <a href="../historico/">Histórico e Decisões</a>.</li>
+</ul>
+</div>
+<h2 id="1-aplicacao-das-etapas-do-rad">1. Aplicação das etapas do RAD<a class="headerlink" href="#1-aplicacao-das-etapas-do-rad" title="Permanent link">&para;</a></h2>
+<div class="grid cards sj-tech-cards">
+<ul>
+<li>
+<p><strong>Requirements Planning</strong></p>
+<hr />
+<p>Compreensão das necessidades, definição e refinamento
+dos requisitos, priorização e preparação dos itens
+para desenvolvimento.</p>
+</li>
+<li>
+<p><strong>User Design</strong></p>
+<hr />
+<p>Representação das funcionalidades por protótipos,
+discussão dos fluxos e refinamento da solução
+a partir das avaliações.</p>
+</li>
+<li>
+<p><strong>Construction</strong></p>
+<hr />
+<p>Desenvolvimento das funcionalidades, integração,
+revisão de código e verificação dos critérios
+de aceitação.</p>
+</li>
+<li>
+<p><strong>Cutover</strong></p>
+<hr />
+<p>Disponibilização dos incrementos, demonstração,
+avaliação pelo cliente, correções e implantação
+da versão acordada.</p>
+</li>
+</ul>
+</div>
+<p>As etapas não foram conduzidas como uma sequência rígida
+e isolada em todos os ciclos. A intensidade de cada
+atividade variou conforme as necessidades do projeto,
+as dependências técnicas e a disponibilidade dos envolvidos.</p>
+<h2 id="2-evolucao-da-execucao">2. Evolução da execução<a class="headerlink" href="#2-evolucao-da-execucao" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Ciclos</th>
+<th>Foco predominante</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1–C3</td>
+<td>Requirements Planning</td>
+<td>Visão do produto, levantamento e refinamento inicial dos requisitos.</td>
+</tr>
+<tr>
+<td>C4–C7</td>
+<td>User Design e refinamento</td>
+<td>Protótipos, revisão documental e reorganização do desenvolvimento.</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>Construction — Iteração 1</td>
+<td>Base técnica, acesso e biblioteca de exercícios.</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>Construction — Iteração 2</td>
+<td>Perfil, acompanhamento e organização dos treinamentos.</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>Construction e Cutover parcial</td>
+<td>Entrega conjunta das iterações 3 e 4 e demonstração.</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>Refinamento e Construction</td>
+<td>Correções e tratamento das pendências.</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>Cutover</td>
+<td>Homologação e implantação planejadas.</td>
+</tr>
+</tbody>
+</table>
+<p>Consulte a <a href="../cronograma/#61-linha-do-tempo-e-status-c1-a-c12">linha do tempo completa</a>
+para verificar os períodos, os estados e os resultados
+registrados em cada ciclo.</p>
+<h2 id="3-planejamento-inicial-e-refinamento-c1-a-c7">3. Planejamento inicial e refinamento — C1 a C7<a class="headerlink" href="#3-planejamento-inicial-e-refinamento-c1-a-c7" title="Permanent link">&para;</a></h2>
+<details class="abstract">
+<summary>C1 — Visão inicial do produto</summary>
+<p>A equipe estruturou o entendimento inicial do problema,
+da solução pretendida e dos impactos sociais do produto.</p>
+<p><strong>Resultados e evidências</strong></p>
+<ul>
+<li><a href="../cenario_atual/">Cenário atual</a>.</li>
+<li><a href="../solucao/">Solução proposta</a>.</li>
+<li><a href="../intervencao_social/">Intervenção social</a>.</li>
+</ul>
+</details>
+<details class="abstract">
+<summary>C2 — Diagnóstico com o cliente</summary>
+<p>A reunião de 17/09 permitiu aprofundar a compreensão
+da rotina do treinador e iniciar a identificação
+das necessidades do acompanhamento esportivo.</p>
+<p><strong>Resultado:</strong> direcionamento dos fluxos prioritários
+e identificação de dúvidas para refinamento posterior.</p>
+<p><a href="../atas/2026-09-17-lucas/">Ata de 17/09</a></p>
+</details>
+<details class="abstract">
+<summary>C3 — Análise e priorização</summary>
+<p>Os requisitos foram discutidos com Lucas, incluindo
+atribuição de valor de negócio e esclarecimento
+dos comportamentos esperados.</p>
+<p><strong>Resultado:</strong> refinamento dos fluxos de cadastro,
+execução dos exercícios, envio de vídeos e comunicação.</p>
+<p>Permaneceram pendências relacionadas aos requisitos
+não funcionais, às permissões e ao recorte do MVP.</p>
+<p><a href="../atas/2026-09-26-lucas/">Ata de 26/09</a></p>
+</details>
+<details class="abstract">
+<summary>C4 — Prototipação de baixa fidelidade</summary>
+<p>Foi elaborado um protótipo do fluxo principal
+para representar a solução proposta.</p>
+<p><strong>Resultado:</strong> representação inicial das interfaces
+e dos fluxos de utilização.</p>
+<p>O retorno positivo atribuído ao cliente ainda
+necessita de confirmação por registro formal.</p>
+<p><a href="https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=31-864">Protótipo de baixa fidelidade</a></p>
+</details>
+<details class="abstract">
+<summary>C5 — Adaptação do planejamento</summary>
+<p>A preparação da base técnica, inicialmente prevista
+para este ciclo, não foi executada no período.</p>
+<p>A equipe direcionou o trabalho para ajustes na
+documentação decorrentes dos feedbacks recebidos.</p>
+<p><strong>Impacto:</strong> transferência da preparação técnica
+para o C8.</p>
+<p>A ausência da entrega técnica não significa ausência
+de atividades no ciclo.</p>
+</details>
+<details class="abstract">
+<summary>C6 — Prototipação de alta fidelidade</summary>
+<p>A equipe produziu a representação de alta fidelidade
+e realizou ajustes nos artefatos do projeto.</p>
+<p><strong>Resultados:</strong></p>
+<ul>
+<li>Refinamento da representação da solução.</li>
+<li>Revisão do recorte do MVP.</li>
+<li>Transferência das atividades de cadastro para C8.</li>
+</ul>
+<p>A confirmação formal do retorno sobre o protótipo
+apresentado em 29/10 permanece pendente.</p>
+<p><a href="https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=168-1123">Protótipo de alta fidelidade</a></p>
+<p><a href="../atas/2026-10-31-lucas/">Ata de 31/10</a></p>
+</details>
+<details class="abstract">
+<summary>C7 — Padronização e rastreabilidade</summary>
+<p>O ciclo foi direcionado ao tratamento das inconsistências
+documentais e à organização dos artefatos.</p>
+<p><strong>Resultado:</strong> refinamento da documentação que orienta
+os ciclos posteriores de construção.</p>
+<p>Não houve validação direta com o cliente neste ciclo,
+conforme o registro do cronograma.</p>
+<p><a href="../requisitos/">Catálogo de requisitos</a> ·
+<a href="../backlog/">Backlog</a></p>
+</details>
+<h2 id="4-execucao-das-iteracoes-de-desenvolvimento">4. Execução das iterações de desenvolvimento<a class="headerlink" href="#4-execucao-das-iteracoes-de-desenvolvimento" title="Permanent link">&para;</a></h2>
+<p>A organização das funcionalidades em quatro iterações
+orientou a construção incremental do MVP.</p>
+<p>A relação entre requisitos, responsáveis, revisores,
+capacidade e evidências técnicas está disponível no
+<a href="../cronograma/#62-detalhamento-dos-ciclos-c8-a-c12">detalhamento dos ciclos</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Validação retrospectiva dos protótipos</p>
+<p>Os formulários referentes às quatro iterações foram
+respondidos por Lucas em 30/11/2026, após os períodos
+de construção correspondentes.</p>
+<p>Essas avaliações constituem evidências de validação
+dos protótipos, mas não demonstram que a avaliação
+formal ocorreu antes da implementação.</p>
+<p>Também não substituem os testes e a homologação
+do software construído.</p>
+</div>
+<h3 id="41-iteracao-1-c8">4.1 Iteração 1 — C8<a class="headerlink" href="#41-iteracao-1-c8" title="Permanent link">&para;</a></h3>
+<p><strong>Período:</strong> 09/11 a 15/11/2026.</p>
+<p><strong>Objetivo:</strong> estabelecer a estrutura necessária ao
+desenvolvimento e disponibilizar os fluxos iniciais.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Requirements Planning</label><label for="__tabbed_1_2">User Design</label><label for="__tabbed_1_3">Construction</label><label for="__tabbed_1_4">Cutover</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>A equipe organizou as histórias de usuário e os
+requisitos selecionados para a primeira iteração.</p>
+<p>O planejamento considerou as dependências da
+infraestrutura, autenticação e biblioteca de exercícios.</p>
+<p><strong>Evidências</strong></p>
+<ul>
+<li><a href="../atas/2026-11-09-equipe/">Ata da equipe de 09/11</a>.</li>
+<li><a href="../backlog/">Backlog</a>.</li>
+<li><a href="../cronograma/#621-escopo-de-rfs-por-ciclo">Escopo de RFs por ciclo</a>.</li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>Foram utilizadas as representações de alta fidelidade
+dos fluxos previstos para a iteração.</p>
+<p>A avaliação formal posterior contemplou cadastro,
+acesso, saída da conta e biblioteca de exercícios.</p>
+<p><strong>Resultado da avaliação de 30/11:</strong> aprovação
+do protótipo sem necessidade de ajustes.</p>
+<p><a href="https://drive.google.com/file/d/1eW2qO_mK30oWq36yHqaPYlY-OaLCYoE7/view?usp=sharing">Formulário de validação da Iteração 1</a></p>
+</div>
+<div class="tabbed-block">
+<p>O trabalho compreendeu a preparação dos ambientes
+frontend e backend e o desenvolvimento das
+funcionalidades iniciais.</p>
+<p><strong>Entregas registradas</strong></p>
+<ul>
+<li>Configuração da base técnica.</li>
+<li>Cadastro e autenticação.</li>
+<li>Biblioteca de exercícios.</li>
+</ul>
+<p><strong>Evidências</strong></p>
+<p><a href="../cronograma/#64-catalogo-de-evidencias-por-ciclo">Consultar PRs e evidências do C8</a>.</p>
+</div>
+<div class="tabbed-block">
+<p>O cronograma registra a preparação da disponibilização
+em homologação para os ciclos seguintes.</p>
+<p>Não há, nos registros consultados, confirmação
+suficiente de uma homologação individual do
+incremento da Iteração 1 durante o C8.</p>
+<p>A avaliação retrospectiva do protótipo permanece
+registrada separadamente.</p>
+</div>
+</div>
+</div>
+<p><strong>Resultado da iteração:</strong> estabelecimento da base
+necessária ao desenvolvimento dos demais fluxos.</p>
+<h3 id="42-iteracao-2-c9">4.2 Iteração 2 — C9<a class="headerlink" href="#42-iteracao-2-c9" title="Permanent link">&para;</a></h3>
+<p><strong>Período:</strong> 16/11 a 22/11/2026.</p>
+<p><strong>Objetivo:</strong> ampliar os recursos de acompanhamento
+individual e organização dos treinos.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:4"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Requirements Planning</label><label for="__tabbed_2_2">User Design</label><label for="__tabbed_2_3">Construction</label><label for="__tabbed_2_4">Cutover</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>O refinamento considerou as condições de privacidade,
+consentimento, permissões e dependências dos fluxos
+posteriores de vídeo e feedback.</p>
+<p><strong>Artefatos relacionados</strong></p>
+<ul>
+<li><a href="../requisitos/">Requisitos</a>.</li>
+<li><a href="../requisitos_nao_funcionais/">Requisitos não funcionais</a>.</li>
+<li><a href="../regras_negocio/">Regras de negócio</a>.</li>
+<li><a href="../backlog/">Backlog</a>.</li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>A representação contemplou os fluxos de perfil,
+conta, planejamento, acompanhamento dos atletas,
+orientações e privacidade.</p>
+<p><strong>Resultado da avaliação de 30/11:</strong> aprovação
+do protótipo sem necessidade de ajustes.</p>
+<p><a href="https://drive.google.com/file/d/16tKdEbbLoPs6Dz8NScWNI8oQyoHheQsX/view?usp=drive_link">Formulário de validação da Iteração 2</a></p>
+</div>
+<div class="tabbed-block">
+<p>Foram encaminhadas entregas relacionadas ao perfil,
+acompanhamento dos atletas, planejamento e treinos.</p>
+<p>A rastreabilidade entre funcionalidades e alterações
+de código está registrada no catálogo de evidências.</p>
+<p><a href="../cronograma/#64-catalogo-de-evidencias-por-ciclo">Consultar PRs e evidências do C9</a>.</p>
+</div>
+<div class="tabbed-block">
+<p>A disponibilização em homologação consta na estratégia
+registrada para este período.</p>
+<p>Entretanto, ainda é necessário identificar a versão
+disponibilizada e o resultado de eventual avaliação
+individual do incremento com o cliente.</p>
+</div>
+</div>
+</div>
+<p><strong>Resultado da iteração:</strong> ampliação das funcionalidades
+de acompanhamento e preparação das dependências para
+os fluxos seguintes.</p>
+<h3 id="43-iteracoes-3-e-4-c10">4.3 Iterações 3 e 4 — C10<a class="headerlink" href="#43-iteracoes-3-e-4-c10" title="Permanent link">&para;</a></h3>
+<p><strong>Período:</strong> 23/11 a 29/11/2026.</p>
+<p><strong>Objetivo:</strong> avançar na integração dos fluxos de
+planejamento, execução de treinos, vídeos e feedback.</p>
+<div class="admonition info">
+<p class="admonition-title">Entrega conjunta</p>
+<p>As iterações 3 e 4 mantiveram escopos individuais
+de requisitos, mas foram apresentadas conjuntamente
+no C10.</p>
+<p>A documentação considera essa execução conjunta
+sem pressupor duas homologações independentes.</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:4"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><input id="__tabbed_3_4" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Requirements Planning</label><label for="__tabbed_3_2">User Design</label><label for="__tabbed_3_3">Construction</label><label for="__tabbed_3_4">Cutover</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>O trabalho foi direcionado às dependências entre
+os fluxos de execução, acompanhamento, comunicação
+e avaliação individual.</p>
+<p>A distribuição das funcionalidades de cada
+iteração permanece registrada no cronograma.</p>
+<p><a href="../cronograma/#621-escopo-de-rfs-por-ciclo">Escopo de RFs por ciclo</a>.</p>
+</div>
+<div class="tabbed-block">
+<p>As representações contemplaram os fluxos de treino,
+históricos, dificuldade, vídeos, feedback e notificações.</p>
+<p>Os dois protótipos receberam aprovação sem
+necessidade de ajustes em 30/11.</p>
+<p><strong>Evidências</strong></p>
+<ul>
+<li><a href="https://drive.google.com/file/d/1j_KNbACqMNesVyTwpjrSeZMZCBEzxZR4/view?usp=sharing">Validação do protótipo — Iteração 3</a>.</li>
+<li><a href="https://drive.google.com/file/d/1pq4nZcpy92dvFPuUjF0IBahlprEm06O8/view?usp=sharing">Validação do protótipo — Iteração 4</a>.</li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>Os esforços de construção e integração abrangeram
+funcionalidades das duas iterações.</p>
+<p><strong>Exemplos de evidências de desenvolvimento</strong></p>
+<table>
+<thead>
+<tr>
+<th>Funcionalidade</th>
+<th>PR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status e conclusão do treino</td>
+<td><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/132">#132</a></td>
+</tr>
+<tr>
+<td>Edição de planejamento e treino</td>
+<td><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/142">#142</a></td>
+</tr>
+<tr>
+<td>Histórico e orientações</td>
+<td><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/143">#143</a></td>
+</tr>
+<tr>
+<td>Registro e edição da dificuldade</td>
+<td><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/145">#145</a></td>
+</tr>
+<tr>
+<td>Envio e consulta de vídeos</td>
+<td><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/146">#146</a></td>
+</tr>
+<tr>
+<td>Substituição de vídeo</td>
+<td><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/148">#148</a></td>
+</tr>
+<tr>
+<td>Feedback e notificações</td>
+<td><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/150">#150</a></td>
+</tr>
+</tbody>
+</table>
+<p><a href="../cronograma/#64-catalogo-de-evidencias-por-ciclo">Consultar catálogo completo de evidências</a>.</p>
+</div>
+<div class="tabbed-block">
+<p>O cronograma registra a demonstração conjunta
+dos incrementos em 29/11/2026.</p>
+<table>
+<thead>
+<tr>
+<th>Informação</th>
+<th>Registro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>29/11/2026</td>
+</tr>
+<tr>
+<td>Objeto</td>
+<td>Incrementos das iterações 3 e 4</td>
+</tr>
+<tr>
+<td>Cliente</td>
+<td>Lucas Cordeiro</td>
+</tr>
+<tr>
+<td>Versão apresentada</td>
+<td>Identificação técnica a complementar</td>
+</tr>
+<tr>
+<td>Ambiente utilizado</td>
+<td>A complementar</td>
+</tr>
+<tr>
+<td>Demais participantes</td>
+<td>A complementar</td>
+</tr>
+<tr>
+<td>Encaminhamento</td>
+<td>Correções no C11</td>
+</tr>
+</tbody>
+</table>
+<p>A demonstração representa uma atividade de avaliação
+do incremento, mas não equivale à homologação
+definitiva do MVP.</p>
+</div>
+</div>
+</div>
+<p><strong>Resultado:</strong> apresentação conjunta dos incrementos,
+com encaminhamento de ajustes para o ciclo seguinte.</p>
+<h2 id="5-refinamento-e-correcoes-c11">5. Refinamento e correções — C11<a class="headerlink" href="#5-refinamento-e-correcoes-c11" title="Permanent link">&para;</a></h2>
+<p><strong>Período:</strong> 30/11 a 06/12/2026.</p>
+<p><strong>Situação:</strong> em andamento.</p>
+<p>O ciclo foi destinado ao tratamento das pendências
+resultantes da entrega conjunta anterior, sem previsão
+de ampliação do escopo funcional.</p>
+<table>
+<thead>
+<tr>
+<th>Etapa RAD</th>
+<th>Atividade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements Planning</td>
+<td>Análise e priorização das pendências.</td>
+</tr>
+<tr>
+<td>User Design</td>
+<td>Refinamento das interfaces afetadas pelas correções, quando necessário.</td>
+</tr>
+<tr>
+<td>Construction</td>
+<td>Correção dos problemas e verificação dos comportamentos afetados.</td>
+</tr>
+<tr>
+<td>Cutover</td>
+<td>Preparação da versão para homologação final.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidências de alterações registradas</strong></p>
+<ul>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/151">PR #151</a>.</li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/155">PR #155</a>.</li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/161">PR #161</a>.</li>
+</ul>
+<p>Os resultados finais das correções e dos testes devem
+ser registrados após a conclusão das respectivas
+atividades.</p>
+<h2 id="6-homologacao-e-implantacao-c12">6. Homologação e implantação — C12<a class="headerlink" href="#6-homologacao-e-implantacao-c12" title="Permanent link">&para;</a></h2>
+<p><strong>Período planejado:</strong> 07/12 a 08/12/2026.</p>
+<p><strong>Situação:</strong> pendente.</p>
+<p>O último ciclo concentra as atividades de preparação,
+avaliação e disponibilização da versão acordada.</p>
+<h3 id="atividades-previstas">Atividades previstas<a class="headerlink" href="#atividades-previstas" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Verificação dos critérios de aceitação.</li>
+<li>Testes dos fluxos integrados.</li>
+<li>Verificação das permissões e requisitos não funcionais.</li>
+<li>Homologação assistida com Lucas.</li>
+<li>Tratamento de problemas críticos identificados.</li>
+<li>Implantação da versão acordada.</li>
+<li>Registro das limitações e evoluções futuras.</li>
+</ul>
+<h3 id="registro-da-homologacao">Registro da homologação<a class="headerlink" href="#registro-da-homologacao" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Informação</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data efetiva</td>
+<td>A registrar</td>
+</tr>
+<tr>
+<td>Versão ou commit apresentado</td>
+<td>A registrar</td>
+</tr>
+<tr>
+<td>Ambiente e endereço de acesso</td>
+<td>A registrar</td>
+</tr>
+<tr>
+<td>Participantes</td>
+<td>A registrar</td>
+</tr>
+<tr>
+<td>Funcionalidades avaliadas</td>
+<td>A registrar</td>
+</tr>
+<tr>
+<td>Resultado dos testes</td>
+<td>A registrar</td>
+</tr>
+<tr>
+<td>Retorno do cliente</td>
+<td>A registrar</td>
+</tr>
+<tr>
+<td>Pendências identificadas</td>
+<td>A registrar</td>
+</tr>
+<tr>
+<td>Decisão de homologação</td>
+<td>A registrar</td>
+</tr>
+<tr>
+<td>Evidência de implantação</td>
+<td>A registrar</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Atividades planejadas</p>
+<p>As informações desta seção representam o planejamento
+do C12. Sua conclusão depende da realização das
+atividades e do registro das respectivas evidências.</p>
+</div>
+<h2 id="7-feedback-e-evolucao-dos-requisitos">7. Feedback e evolução dos requisitos<a class="headerlink" href="#7-feedback-e-evolucao-dos-requisitos" title="Permanent link">&para;</a></h2>
+<h3 id="71-registro-da-execucao-sem-obrigatoriedade-de-video">7.1 Registro da execução sem obrigatoriedade de vídeo<a class="headerlink" href="#71-registro-da-execucao-sem-obrigatoriedade-de-video" title="Permanent link">&para;</a></h3>
+<p>Este caso demonstra a influência das necessidades
+apresentadas pelo cliente no refinamento dos requisitos
+e na organização dos fluxos de desenvolvimento.</p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Registro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Necessidade</td>
+<td>Acompanhar a realização dos exercícios mesmo fora dos encontros presenciais.</td>
+</tr>
+<tr>
+<td>Questão analisada</td>
+<td>Dependência entre registro da execução e envio de vídeo.</td>
+</tr>
+<tr>
+<td>Alternativa discutida</td>
+<td>Permitir o acompanhamento da execução independentemente do envio de mídia.</td>
+</tr>
+<tr>
+<td>Retorno do cliente</td>
+<td>Em 26/09, Lucas esclareceu que o atleta deveria poder registrar a conclusão e suas dificuldades sem enviar vídeo.</td>
+</tr>
+<tr>
+<td>Decisão</td>
+<td>Tratar o vídeo como recurso complementar e opcional.</td>
+</tr>
+<tr>
+<td>Efeito</td>
+<td>Refinamento dos requisitos e separação dos fluxos de execução e comunicação por vídeo.</td>
+</tr>
+<tr>
+<td>Construção</td>
+<td>Implementações registradas para execução, dificuldade e envio de vídeos.</td>
+</tr>
+<tr>
+<td>Validação</td>
+<td>Aprovação retrospectiva dos protótipos das iterações correspondentes.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidência da discussão</strong></p>
+<p><a href="../atas/2026-09-26-lucas/#trechos-de-referencia">Ata de 26/09 — Status do exercício e envio opcional de vídeo</a>.</p>
+<p><strong>Evidências relacionadas à construção</strong></p>
+<ul>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/132">PR #132 — Status e conclusão de treino</a>.</li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/145">PR #145 — Dificuldade</a>.</li>
+<li><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/146">PR #146 — Envio e consulta de vídeo</a>.</li>
+</ul>
+<p>A confirmação do comportamento integrado, incluindo
+a possibilidade de concluir atividades sem vídeo,
+depende da verificação dos critérios de aceitação
+e dos testes correspondentes.</p>
+<h3 id="72-sugestao-de-biblioteca-de-treinos">7.2 Sugestão de biblioteca de treinos<a class="headerlink" href="#72-sugestao-de-biblioteca-de-treinos" title="Permanent link">&para;</a></h3>
+<p>Durante a avaliação dos protótipos das iterações 1 e 2,
+realizada em 30/11, Lucas sugeriu a inclusão de uma
+biblioteca de treinos.</p>
+<p>A sugestão foi registrada como possibilidade de evolução
+do produto, sem alteração imediata do recorte do MVP.</p>
+<table>
+<thead>
+<tr>
+<th>Informação</th>
+<th>Registro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Origem</td>
+<td>Formulários de avaliação dos protótipos.</td>
+</tr>
+<tr>
+<td>Sugestão</td>
+<td>Biblioteca de treinos.</td>
+</tr>
+<tr>
+<td>Encaminhamento</td>
+<td>Evolução futura.</td>
+</tr>
+<tr>
+<td>Impacto no MVP</td>
+<td>Sem alteração do escopo vigente.</td>
+</tr>
+</tbody>
+</table>
+<p>Os registros das avaliações estão disponíveis no
+<a href="../cronograma/#61-linha-do-tempo-e-status-c1-a-c12">cronograma</a>.</p>
+<h2 id="8-rastreabilidade-da-construcao-e-integracao">8. Rastreabilidade da construção e integração<a class="headerlink" href="#8-rastreabilidade-da-construcao-e-integracao" title="Permanent link">&para;</a></h2>
+<p>O código e as alterações de desenvolvimento estão
+disponíveis no repositório do projeto.</p>
+<p><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam">Repositório Space Jam</a></p>
+<p><a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pulls">Pull Requests do projeto</a></p>
+<p>O catálogo de evidências do cronograma estabelece
+ligações entre ciclos, histórias de usuário, requisitos,
+alterações de código e capturas das interfaces.</p>
+<p><a href="../cronograma/#64-catalogo-de-evidencias-por-ciclo">Catálogo de evidências por ciclo</a>.</p>
+<h3 id="criterios-para-caracterizacao-de-um-incremento">Critérios para caracterização de um incremento<a class="headerlink" href="#criterios-para-caracterizacao-de-um-incremento" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Evidência</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>História e requisito</td>
+<td>Identificar o comportamento planejado.</td>
+</tr>
+<tr>
+<td>Pull Request ou commit</td>
+<td>Identificar as alterações realizadas.</td>
+</tr>
+<tr>
+<td>Registro de revisão</td>
+<td>Evidenciar a análise das alterações.</td>
+</tr>
+<tr>
+<td>Resultado de testes</td>
+<td>Verificar o comportamento implementado.</td>
+</tr>
+<tr>
+<td>Evidência de integração</td>
+<td>Verificar a comunicação entre os componentes.</td>
+</tr>
+<tr>
+<td>Aplicação da DoD</td>
+<td>Avaliar as condições de conclusão.</td>
+</tr>
+<tr>
+<td>Avaliação do cliente</td>
+<td>Validar a adequação da solução às necessidades.</td>
+</tr>
+</tbody>
+</table>
+<p>A existência de um PR ou captura de tela, isoladamente,
+não comprova o atendimento integral dos critérios
+de aceitação.</p>
+<p>Os registros de revisão, testes e integração devem
+ser associados às funcionalidades correspondentes.</p>
+<h2 id="9-adaptacoes-e-limitacoes-do-processo">9. Adaptações e limitações do processo<a class="headerlink" href="#9-adaptacoes-e-limitacoes-do-processo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Adaptação</th>
+<th>Efeito na execução</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Priorização da documentação nos ciclos iniciais</td>
+<td>Postergação de atividades técnicas.</td>
+</tr>
+<tr>
+<td>Preparação técnica transferida para C8</td>
+<td>Reorganização das dependências de construção.</td>
+</tr>
+<tr>
+<td>Revisão do escopo</td>
+<td>Concentração dos esforços nas funcionalidades do MVP.</td>
+</tr>
+<tr>
+<td>Entrega conjunta das iterações 3 e 4</td>
+<td>Concentração das atividades de integração e demonstração no C10.</td>
+</tr>
+<tr>
+<td>Avaliação retrospectiva dos protótipos</td>
+<td>Formalização posterior do retorno do cliente.</td>
+</tr>
+<tr>
+<td>C11 destinado a correções</td>
+<td>Priorização da estabilização do incremento.</td>
+</tr>
+<tr>
+<td>C12 reservado à homologação</td>
+<td>Concentração das atividades finais de avaliação e implantação.</td>
+</tr>
+</tbody>
+</table>
+<p>Essas adaptações demonstram que a execução do processo
+não correspondeu integralmente à previsão inicial.</p>
+<p>Os motivos e efeitos das mudanças de planejamento
+estão registrados no <a href="../cronograma/">Cronograma</a>
+e devem ser complementados no
+<a href="../historico/">Histórico e Decisões</a>.</p>
+<h2 id="10-consideracoes-sobre-a-execucao">10. Considerações sobre a execução<a class="headerlink" href="#10-consideracoes-sobre-a-execucao" title="Permanent link">&para;</a></h2>
+<p>A aplicação do RAD no Space Jam combinou atividades
+de planejamento de requisitos, prototipação,
+construção incremental e avaliação da solução.</p>
+<p>A execução apresentou adaptações em relação à
+estratégia inicial, especialmente na distribuição
+dos ciclos e no momento das avaliações formais.</p>
+<p>A continuidade do acompanhamento deve priorizar
+a verificação das funcionalidades integradas,
+o tratamento das pendências e a homologação
+da versão final.</p>
+<details class="abstract">
+<summary>Histórico de revisão</summary>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Versão</th>
+<th>Descrição</th>
+<th>Autor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01/12/2026</td>
+<td>1.0</td>
+<td>Estruturação das evidências de aplicação do RAD, relacionando planejamento, execução, validação e adaptações dos ciclos.</td>
+<td>Júlia Amanda</td>
+</tr>
+</tbody>
+</table>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar ao topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../dor_dod/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: DoR e DoD">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                DoR e DoD
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../cronograma/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Cronograma e evidências">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Cronograma e evidências
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Equipe Space Jam · Engenharia de Software · FCTE/UnB · 2026.2
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.highlight", "search.suggest", "content.action.edit", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/sj-navigation.js"></script>
+      
+        <script src="../javascripts/sj-tables.js"></script>
+      
+        <script src="../javascripts/sj-catalog.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

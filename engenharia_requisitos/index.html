@@ -1,0 +1,1924 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Visão de Produto e Projeto — Requisitos de Software (FGA0313) · T01 · 2026.2 · FCTE/UnB">
+      
+      
+        <meta name="author" content="Equipe Space Jam">
+      
+      
+        <link rel="canonical" href="https://mdsreq-fga-unb.github.io/REQ-2026.2-T01-SpaceJam/engenharia_requisitos/">
+      
+      
+        <link rel="prev" href="../estrategia/">
+      
+      
+        <link rel="next" href="../dor_dod/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../imagens/space-jam-logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Engenharia de Requisitos - Space Jam</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../stylesheets/catalogo.css">
+    
+      <link rel="stylesheet" href="../stylesheets/artefatos-miro.css">
+    
+      <link rel="stylesheet" href="../stylesheets/status-requisitos.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#51-atividades-e-tecnicas-de-er" class="md-skip">
+          Ir para o conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="Space Jam" class="md-header__button md-logo" aria-label="Space Jam" data-md-component="logo">
+      
+  <img src="../imagens/space-jam-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Space Jam
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Engenharia de Requisitos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando a pesquisa
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam" title="Ir ao repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+  <button type="button" class="sj-sidebar-toggle" aria-controls="sj-primary-nav" aria-expanded="true" aria-label="Recolher navegação">
+    <span>Navegação</span><span aria-hidden="true">☰</span>
+  </button>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Space Jam" class="md-nav__button md-logo" aria-label="Space Jam" data-md-component="logo">
+      
+  <img src="../imagens/space-jam-logo.svg" alt="logo">
+
+    </a>
+    Space Jam
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam" title="Ir ao repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Produto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Produto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cenario_atual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cenário atual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../solucao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solução proposta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intervencao_social/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aspectos humanos e sociais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Requisitos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Requisitos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catálogo de requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../artefatos_miro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matrizes e rastreabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backlog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backlog e priorização
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mvp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Escopo e MVP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../estrategia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engenharia de Software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engenharia de Requisitos
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engenharia de Requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Nesta página">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Nesta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-atividades-e-tecnicas-de-er" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Atividades e Técnicas de ER
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.1 Atividades e Técnicas de ER">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#planejamento-de-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planejamento de Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-do-usuario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design do Usuário
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#construcao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Construção
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cutover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cutover
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-estrutura-do-processo-de-er-dimensao-temporal-e-atividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Estrutura do Processo de ER: Dimensão Temporal e Atividades
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 Estrutura do Processo de ER: Dimensão Temporal e Atividades">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cadeia-de-rastreabilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cadeia de Rastreabilidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sintese-causal-tecnica-aplicada-resultado-obtido-efeito-nos-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Síntese Causal: Técnica Aplicada → Resultado Obtido → Efeito nos Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapeamento-das-atividades-de-er-as-fases-do-rad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mapeamento das atividades de ER às fases do RAD
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dor_dod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DoR e DoD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Execução
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Execução
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../execucao_rad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aplicação do RAD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cronograma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cronograma e evidências
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interacao_equipe_cliente/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interação com o cliente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verificacao_validacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verificação e validação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entregas e histórico
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Entregas e histórico
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entregas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entregas acadêmicas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reunioes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de reunião
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../historico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Histórico e decisões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licoes-aprendidas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lições aprendidas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="Nesta página">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Nesta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-atividades-e-tecnicas-de-er" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Atividades e Técnicas de ER
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.1 Atividades e Técnicas de ER">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#planejamento-de-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planejamento de Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#design-do-usuario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design do Usuário
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#construcao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Construção
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cutover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cutover
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-estrutura-do-processo-de-er-dimensao-temporal-e-atividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Estrutura do Processo de ER: Dimensão Temporal e Atividades
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 Estrutura do Processo de ER: Dimensão Temporal e Atividades">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cadeia-de-rastreabilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cadeia de Rastreabilidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sintese-causal-tecnica-aplicada-resultado-obtido-efeito-nos-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Síntese Causal: Técnica Aplicada → Resultado Obtido → Efeito nos Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapeamento-das-atividades-de-er-as-fases-do-rad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mapeamento das atividades de ER às fases do RAD
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/edit/docs/docs/engenharia_requisitos.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="5-engenharia-de-requisitos">5. Engenharia de Requisitos<a class="headerlink" href="#5-engenharia-de-requisitos" title="Permanent link">&para;</a></h1>
+<p>No projeto <strong>Space Jam</strong>, o processo de Engenharia de Requisitos (ER) está organizado de forma integrada às quatro fases do modelo <em>Rapid Application Development</em> (RAD): <strong>Planejamento de Requisitos</strong>, <strong>Design do Usuário</strong>, <strong>Construção</strong> e <strong>Cutover</strong>. Essas fases orientam as atividades de elicitação, análise, declaração, representação, verificação, validação e organização/atualização dos requisitos. O processo contempla a elaboração de protótipos e a validação dos fluxos junto ao treinador Lucas Cordeiro e, futuramente, junto aos atletas, conforme a disponibilidade dos envolvidos.</p>
+<h2 id="51-atividades-e-tecnicas-de-er">5.1 Atividades e Técnicas de ER<a class="headerlink" href="#51-atividades-e-tecnicas-de-er" title="Permanent link">&para;</a></h2>
+<p>A seguir, são descritas as atividades e técnicas de Engenharia de Requisitos aplicadas ao longo das quatro fases do RAD, explicitando <strong>como cada técnica foi executada, os resultados obtidos e os impactos concretos sobre os requisitos, regras, critérios e protótipos</strong>. A manutenção do escopo textual está centralizada no <a href="../requisitos/">catálogo</a>, com as <a href="../backlog/#historico-de-revisao">orientações de atualização do backlog</a>. Para acompanhar o andamento das entregas, a equipe usa a <strong><a href="https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0">Planilha de Acompanhamento de Histórias de Usuário</a></strong>, os frames de iteração no <strong><a href="https://miro.com/app/board/uXjVHrFoSVo=/">Miro</a></strong> e as issues e pull requests do repositório, conforme a <a href="../interacao_equipe_cliente/#quadro-de-acompanhamento">seção 7.2</a>; o uso previsto anteriormente do GitHub Projects foi descontinuado. As mudanças nos requisitos são registradas no <a href="../backlog/#registro-de-mudancas">Registro de mudanças</a>.</p>
+<h3 id="planejamento-de-requisitos">Planejamento de Requisitos<a class="headerlink" href="#planejamento-de-requisitos" title="Permanent link">&para;</a></h3>
+<h4 id="elicitacao-e-descoberta">Elicitação e Descoberta<a class="headerlink" href="#elicitacao-e-descoberta" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Entrevista com o stakeholder:</strong> entrevistas semiestruturadas com o treinador Lucas Cordeiro para compreender o acompanhamento em quadra, a rotina de treinos e as oportunidades de melhoria, registradas nas atas de <a href="../atas/2026-09-17-lucas/">17/09/2026</a>, <a href="../atas/2026-09-26-lucas/">26/09/2026</a> e <a href="../atas/2026-10-08-lucas/">08/10/2026</a>.</li>
+<li><em>Impacto direto das decisões de 26/09 e 08/10 nos artefatos:</em><ul>
+<li><strong>Autocadastro e vínculo por convite (<code>RN01</code>–<code>RN03</code>):</strong> substituiu o fluxo inicial de geração de senha aleatória pelo treinador (<a href="../requisitos/#rf1106">RF1106</a>, descontinuado) pelo autocadastro do aluno (<a href="../requisitos/#rf1101">RF1101</a>) e do treinador (<a href="../requisitos/#rf1102">RF1102</a>) mediante código de convite privado e código de ativação do treinador titular.</li>
+<li><strong>Execução sem envio obrigatório de vídeo:</strong> definiu que o envio de vídeo pelo atleta (<a href="../requisitos/#rf3501">RF3501</a>) é opcional durante a execução, permitindo ao treinador concluir treinos com base na observação presencial em quadra ou no vídeo enviado (<a href="../requisitos/#rf1215">RF1215</a>).</li>
+<li><strong>Revisão de estados e feedback:</strong> originou a separação entre o feedback avaliativo privado do treinador (<a href="../requisitos/#rf3604">RF3604</a>–<a href="../requisitos/#rf3607">RF3607</a>, <a href="../regras_negocio/#rn10">RN10</a>–<a href="../regras_negocio/#rn11">RN11</a>) e o relato textual/dificuldade registrados pelo aluno (<a href="../requisitos/#rf1213">RF1213</a>, <a href="../requisitos/#rf3608">RF3608</a>–<a href="../requisitos/#rf3610">RF3610</a>, <a href="../regras_negocio/#rn17">RN17</a>–<a href="../regras_negocio/#rn21">RN21</a>), além da revisão dos estados do treino (<a href="../regras_negocio/#rn06">RN06</a>–<a href="../regras_negocio/#rn07">RN07</a>) refletida nas fichas, critérios de aceitação e telas do protótipo navegável no Figma.</li>
+</ul>
+</li>
+<li><strong>Brainstorming interno:</strong> reuniões da equipe de desenvolvimento para levantar hipóteses de solução para a biblioteca de exercícios e o acompanhamento de métricas, evidenciada na <a href="../reunioes/#6-reuniao-de-alinhamento-com-o-brainstorm">reunião de alinhamento com o brainstorm</a>.</li>
+<li><strong>Análise documental:</strong> exame dos artefatos reais utilizados pelo treinador Lucas em sua rotina atual, cuja síntese completa está documentada na <a href="../reunioes/#analise-documental">evidência de análise documental</a>:</li>
+<li><em>Fichas individuais no <strong>Samsung Notes</strong> (nota "Atletas"):</em> revelaram registros em texto livre com nome, idade (incluindo menores de 15 e 17 anos), altura, peso, salto vertical, histórico de lesões e posição/objetivo tático, além de campos deixados em branco quando ausentes. Dessas informações derivaram os campos obrigatórios e opcionais do perfil (<a href="../requisitos/#rf1101">RF1101</a>, <a href="../requisitos/#rf1107">RF1107</a>, <a href="../regras_negocio/#rn25">RN25</a>), a restrição de edição de dados clínicos e objetivos táticos ao treinador vinculado (<a href="../regras_negocio/#rn04">RN04</a>), o suporte futuro a testes físicos (<a href="../requisitos/#rf1216">RF1216</a>) e os requisitos de conformidade com a LGPD e proteção de menores (<a href="../requisitos/#rf4813">RF4813</a>, <a href="../requisitos/#rf4814">RF4814</a>, <a href="../requisitos_nao_funcionais/#rnf05">RNF05</a>, <a href="../regras_negocio/#rn15">RN15</a>–<a href="../regras_negocio/#rn16">RN16</a>).</li>
+<li><em>Planejamentos no <strong>Microsoft Word</strong>:</em> evidenciaram a montagem manual de sessões e sequências de exercícios por aluno em documentos separados, originando a biblioteca centralizada de exercícios (<a href="../requisitos/#rf2413">RF2413</a>–<a href="../requisitos/#rf2418">RF2418</a>) e a prescrição estruturada de planejamentos e treinos vinculados (<a href="../requisitos/#rf2301">RF2301</a>, <a href="../requisitos/#rf2307">RF2307</a>).</li>
+<li><em>Anotações em <strong>caderno físico de quadra</strong>:</em> demonstraram anotações pontuais de execução e correções técnicas realizadas durante os treinos presenciais, fundamentando o registro estruturado de dificuldade percebida (<a href="../requisitos/#rf1213">RF1213</a>), vídeo de execução (<a href="../requisitos/#rf3501">RF3501</a>), feedback avaliativo privado (<a href="../requisitos/#rf3604">RF3604</a>) e histórico cronológico (<a href="../requisitos/#rf4807">RF4807</a>, <a href="../requisitos/#rf2311">RF2311</a>).</li>
+</ul>
+<h4 id="analise-e-consenso">Análise e Consenso<a class="headerlink" href="#analise-e-consenso" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Matriz Valor × Esforço e análise de custo-benefício:</strong> avaliação do valor de negócio (<span class="arithmatex">\(\text{VB}\)</span>) em relação à Complexidade Técnica (<span class="arithmatex">\(\text{CT}\)</span>), distribuindo os 65 requisitos em quatro quadrantes (Q1 a Q4), conforme detalhado em <a href="../mvp/">mvp.md</a> e <a href="../backlog/">backlog.md</a>.</li>
+<li><strong>Priorização MoSCoW:</strong> mapeamento determinístico 1-para-1 a partir do Valor de Negócio (<em>Must have</em>, <em>Should have</em>, <em>Could have</em> e <em>Won't have</em>), apoiando a definição do escopo do Produto Mínimo Viável (MVP).</li>
+<li><strong>Negociação de escopo e conciliação de divergências:</strong> alinhamento entre a equipe e o treinador Lucas (ata de <a href="../atas/2026-10-08-lucas/">08/10/2026</a> e encontros posteriores), tratando explicitamente as diferenças entre o valor discutido inicialmente e o recorte consolidado em <a href="../mvp/#31-registro-de-decisao-sobre-testes-de-aptidao-fisica">mvp.md</a>:</li>
+<li><em>Adiamento do módulo de testes físicos:</em> embora a consulta de resultados pelo treinador (<a href="../requisitos/#rf4811">RF4811</a>) tenha recebido <span class="arithmatex">\(\text{VB}=5\)</span> na reunião de 08/10, em conversa posterior com o treinador Lucas os integrantes da equipe apontaram que o módulo não era tão prioritário para a proposta inicial da solução web e exigiria implementar fluxos duplos — um para o treinador registrar e acompanhar os resultados (<a href="../requisitos/#rf1216">RF1216</a>, <a href="../requisitos/#rf1217">RF1217</a>, <a href="../requisitos/#rf4811">RF4811</a>) e outro para o atleta acompanhar seus próprios testes físicos (<a href="../requisitos/#rf4803">RF4803</a>) —, o que dificultaria a entrega do MVP no prazo. Com o acordo do treinador, todo o módulo de testes físicos foi adiado para o backlog evolutivo pós-MVP, priorizando o ciclo central de prescrição, execução e feedback entre 09/nov e 08/dez/2026.</li>
+<li><em>Exceções e bloqueio preventivo no MVP:</em> inclusão excepcional de <a href="../requisitos/#rf3501">RF3501</a> (enviar vídeo, <span class="arithmatex">\(\text{CT} \ge 3{,}00\)</span>) por ser pré-requisito funcional para <a href="../requisitos/#rf3502">RF3502</a> e <a href="../requisitos/#rf3604">RF3604</a>, e adiamento de <a href="../requisitos/#rf4814">RF4814</a> (consentimento parental) compensado pelo bloqueio preventivo de menores de 18 anos no cadastro (<a href="../requisitos/#rf1101">RF1101</a>, <a href="../regras_negocio/#rn16">RN16</a>, <a href="../regras_negocio/#rn25">RN25</a>).</li>
+<li><em>Pendências sujeitas a confirmação formal com o cliente:</em> permanência da irreversibilidade da conclusão do treino pelo treinador (<a href="../requisitos/#rf1215">RF1215</a>), tratamento do treino como instância única sem repetição semanal automática no MVP (<a href="../requisitos/#rf2307">RF2307</a>) e restrição dos estados intermediários por exercício (<a href="../regras_negocio/#rn06">RN06</a>) frente ao estado consolidado por treino (<a href="../regras_negocio/#rn07">RN07</a>).</li>
+</ul>
+<h4 id="declaracao-de-requisitos">Declaração de Requisitos<a class="headerlink" href="#declaracao-de-requisitos" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Documento de Visão:</strong> registro dos Objetivos Específicos (OEs), das restrições de negócio, dos requisitos de alto nível e das características gerais do Space Jam.</li>
+<li><strong>Especificação de requisitos funcionais, não funcionais e regras de negócio:</strong> documentação estruturada dos 65 RFs no <a href="../requisitos/">catálogo de requisitos</a>, dos 17 RNFs em <a href="../requisitos_nao_funcionais/">requisitos_nao_funcionais.md</a> e das 26 Regras de Negócio em <a href="../regras_negocio/">regras_negocio.md</a>, incluindo requisitos voltados à privacidade, à LGPD e à proteção de dados de menores.</li>
+</ul>
+<h4 id="verificacao-e-validacao">Verificação e Validação<a class="headerlink" href="#verificacao-e-validacao" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Validação do escopo:</strong> apresentação do escopo de alto nível ao treinador Lucas para confirmar o alinhamento com as necessidades identificadas. <strong>Situação da participação dos atletas:</strong> até o momento, não houve sessão direta de elicitação ou validação com os atletas (em razão de o contato ser mediado pelo treinador e envolver atletas menores de idade na equipe local); as necessidades atribuídas ao perfil de aluno foram derivadas da perspectiva operacional do treinador e permanecem sinalizadas como pendentes de validação direta.</li>
+<li><strong>Verificação sistemática de requisitos, modelos e código:</strong> inspeção interna contínua para eliminar referências incorretas a regras, ambiguidades e critérios insuficientes, registrada na <a href="../reunioes/#revisao-por-pares">seção de revisão por pares</a> e nas conferências de <em>Definition of Ready</em> (DoR):</li>
+<li><em>Artefatos revisados:</em> catálogo de requisitos (<code>requisitos.md</code>), regras de negócio (<code>regras_negocio.md</code>), requisitos não funcionais (<code>requisitos_nao_funcionais.md</code>), critérios de aceitação (<code>criterios_aceitacao.md</code>), escopo e plano (<code>mvp.md</code> e <code>backlog.md</code>), <a href="https://docs.google.com/document/d/1_6J8LWkFLCoRqjBAPhsyps4IfjCPU20Rf6IHtn7pYzM/edit?tab=t.0#heading=h.scqgboim3nm1">Matriz Consolidada de Permissões e Acessos</a>, protótipos no Figma e os incrementos de frontend (<code>US01</code>–<code>US05</code>) e backend (<code>CP4</code> / <code>US20</code>–<code>US25</code>).</li>
+<li><em>Problemas identificados e corrigidos:</em> referências cruzadas incorretas a regras (ex.: citação de <code>RN02</code> em vez de <code>RN04</code> na edição de perfil), divergências de estados entre <code>RN06</code> e <code>RN07</code>, lacunas de dependências (<code>Depende de:</code>) e <code>CT a registrar</code> nas fichas, critérios de aceitação insuficientes para cenários de borda, permissões negadas (<code>HTTP 401/403</code>) e conflitos de estado (<code>HTTP 409</code>), mistura de escopo entre <code>RNF15</code> e <code>RNF16</code>, além de falhas pontuais de validação/UX detectadas na revisão do código (<code>US01</code>, <code>US02</code> e <code>CP4</code>).</li>
+<li><em>Acompanhamento das correções:</em> cada achado foi registrado na <a href="../reunioes/#revisao-por-pares">tabela de revisão por pares</a> com responsável e status (<em>Concluído</em>, <em>Pendente (Próximo Incremento)</em> ou <em>Catalogado</em>), verificado antes da codificação por meio de conferências de DoR, acompanhado na <strong><a href="https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0">Planilha de Acompanhamento de USs</a></strong> e consolidado via <em>Pull Requests</em> revisados na branch <code>docs</code> e nas branches de implementação, com rastreamento visual no <strong>quadro Kanban do <a href="https://miro.com/app/board/uXjVHrFoSVo=/">Miro</a></strong>.</li>
+</ul>
+<h4 id="organizacao-e-atualizacao">Organização e Atualização<a class="headerlink" href="#organizacao-e-atualizacao" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Organização do escopo e rastreabilidade:</strong> elaboração do recorte do MVP, da priorização MoSCoW, da matriz Valor × Esforço, da matriz de rastreabilidade, da <strong><a href="https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0">Planilha de Acompanhamento de Histórias de Usuário</a></strong> e do <strong>quadro Kanban no <a href="https://miro.com/app/board/uXjVHrFoSVo=/">Miro</a></strong>, utilizados em conjunto para organizar as iterações, os responsáveis, o fluxo de trabalho e as interações da equipe.</li>
+</ul>
+<hr />
+<h3 id="design-do-usuario">Design do Usuário<a class="headerlink" href="#design-do-usuario" title="Permanent link">&para;</a></h3>
+<h4 id="elicitacao-e-descoberta_1">Elicitação e Descoberta<a class="headerlink" href="#elicitacao-e-descoberta_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Análise de tarefas:</strong> mapeamento comparativo de como o treinador e os atletas executam suas atividades no <strong>cenário atual</strong> e no <strong>cenário futuro</strong> (aplicação Web), detalhando passos, decisões, dificuldades e exceções na <a href="../reunioes/#analise-de-tarefas">evidência de análise de tarefas</a>.</li>
+<li><em>Compreensão dos fluxos e decisões derivadas:</em><ol>
+<li><strong>Preparar o treino:</strong> identificou o retrabalho de reescrever exercícios no Word por atleta, motivando a criação de uma biblioteca compartilhada de exercícios reutilizáveis (<a href="../regras_negocio/#rn14">RN14</a>) com parâmetros individualizados por treino (<a href="../requisitos/#rf2307">RF2307</a>).</li>
+<li><strong>Orientar o atleta:</strong> evidenciou a falta de referência visual padronizada fora da quadra, resultando na obrigatoriedade de vídeo-base, descrição e erros comuns no cadastro de exercícios (<a href="../requisitos/#rf2413">RF2413</a>, <a href="../regras_negocio/#rn22">RN22</a>) e na visualização pelo aluno (<a href="../requisitos/#rf4809">RF4809</a>).</li>
+<li><strong>Registrar a execução:</strong> esclareceu que o atleta nem sempre dispõe de estrutura para gravar vídeos em todas as sessões, motivando a marcação simples de conclusão pelo aluno (<a href="../requisitos/#rf2312">RF2312</a>), o registro de dificuldade (<code>1–5</code>, <a href="../requisitos/#rf1213">RF1213</a>), o relato textual opcional (<a href="../requisitos/#rf3608">RF3608</a>) e o envio opcional de vídeo (<a href="../requisitos/#rf3501">RF3501</a>).</li>
+<li><strong>Fornecer feedback:</strong> demonstrou que vídeos e áudios se perdiam no WhatsApp sem vínculo com o exercício prescrito, originando o feedback avaliativo privado vinculado ao exercício/vídeo (<a href="../requisitos/#rf3604">RF3604</a>), o isolamento estrito entre contas (<a href="../regras_negocio/#rn03">RN03</a>) e a trava de imutabilidade do vídeo após a avaliação (<a href="../requisitos/#rf3502">RF3502</a>, <a href="../regras_negocio/#rn10">RN10</a>).</li>
+</ol>
+</li>
+<li><strong>Entrevistas e cocriação:</strong> conversas com o treinador para discutir fluxos operacionais, avaliar telas (baixa e alta fidelidade) e identificar exceções relevantes para a interface.</li>
+</ul>
+<h4 id="declaracao-e-representacao">Declaração e Representação<a class="headerlink" href="#declaracao-e-representacao" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Prototipação navegável no Figma:</strong> criação e evolução de telas de baixa e <a href="https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=168-1123&amp;t=A0Cp6Y2IzX1Yzgec-0">alta fidelidade com navegação interativa</a>, simulando ponta a ponta os fluxos de cadastro, acompanhamento do atleta, montagem de treinos, envio de vídeos e registro de feedback.</li>
+<li><strong>Modelagem complementar de requisitos:</strong></li>
+<li><em>Artefatos adotados:</em> <strong>fluxos de interação</strong> cobertos pelo <a href="../reunioes/#prototipo-alta-fidelidade-navegavel">protótipo navegável de alta fidelidade no Figma</a> (adotado em substituição a diagramas estáticos de interação, conforme a abordagem iterativa do RAD), <a href="https://docs.google.com/document/d/1_6J8LWkFLCoRqjBAPhsyps4IfjCPU20Rf6IHtn7pYzM/edit?tab=t.0#heading=h.scqgboim3nm1">Matriz Consolidada de Permissões e Acessos por Perfil (RBAC e Data Isolation)</a> e diagramas simples de contexto: Rich Pictures do <a href="../cenario_atual/#13-rich-picture">cenário atual</a> e do <a href="../solucao/#21-objetivo-geral-do-produto">cenário futuro</a>, <a href="../cenario_atual/#14-identificacao-da-oportunidade-ou-problema">diagrama de Ishikawa</a> e <a href="../cenario_atual/#16-mapa-de-stakeholders">mapa de stakeholders</a>. A <a href="../representacao_informal/">representação informal</a> complementa esses diagramas com cenários de uso e esboços das telas.</li>
+<li><em>Artefato em elaboração:</em> <strong>modelo conceitual de dados</strong> para formalizar as entidades e relacionamentos do banco de dados.</li>
+<li><strong>Histórias de usuário e critérios de aceitação:</strong> descrição do comportamento esperado por meio de 65 histórias de usuário (INVEST), acompanhadas de critérios de aceitação individuais no formato <em>Dado/Quando/Então</em> em <a href="../criterios_aceitacao/">criterios_aceitacao.md</a>.</li>
+<li><strong>Definition of Ready (DoR):</strong> definição de critérios de prontidão para que uma história de usuário tenha requisitos, modelos e critérios de aceitação suficientes antes de iniciar o desenvolvimento. O DoR atua como acordo de trabalho da equipe e guia a verificação prévia de cada história antes da codificação.</li>
+</ul>
+<h4 id="analise-e-consenso_1">Análise e Consenso<a class="headerlink" href="#analise-e-consenso_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Revisão das prioridades MoSCoW:</strong> ajuste das prioridades conforme o feedback sobre os protótipos, a usabilidade e as necessidades do negócio (incluindo a separação dos treinos por fundamento solicitada no protótipo de baixa fidelidade e os ajustes visuais apontados nas validações de alta fidelidade).</li>
+</ul>
+<h4 id="verificacao-e-validacao_1">Verificação e Validação<a class="headerlink" href="#verificacao-e-validacao_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Validação dos protótipos e fluxos:</strong> avaliação dos protótipos com o treinador Lucas (confirmando aderência à rotina de treino em <a href="../reunioes/#validacao-do-prototipo-inicial">reunioes.md#validacao-do-prototipo-inicial</a> e <a href="../reunioes/#prototipo-alta-fidelidade-navegavel">reunioes.md#prototipo-alta-fidelidade-navegavel</a>) e validação futura com os atletas (para verificar clareza e usabilidade da interface antes ou durante os ciclos incrementais).</li>
+</ul>
+<h4 id="organizacao-e-atualizacao_1">Organização e Atualização<a class="headerlink" href="#organizacao-e-atualizacao_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Atualização dos registros, da planilha e do quadro Kanban:</strong> manutenção dos vínculos entre requisitos, histórias, modelos e interfaces no <a href="../requisitos/">catálogo</a>, atualização do status das histórias na <strong><a href="https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0">Planilha de Acompanhamento</a></strong> e movimentação contínua dos cards no <strong>quadro Kanban do <a href="https://miro.com/app/board/uXjVHrFoSVo=/">Miro</a></strong>.</li>
+</ul>
+<hr />
+<h3 id="construcao">Construção<a class="headerlink" href="#construcao" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>Delimitação conceitual:</strong> Nesta fase do RAD, o desenvolvimento do código-fonte corresponde à atividade de <em>Construção de Software</em>, orientada pelos artefatos de requisitos. As atividades de Engenharia de Requisitos na Construção concentram-se em manter as representações e critérios atualizados, verificar a conformidade dos incrementos, validar entregas com o cliente e gerenciar mudanças no escopo.</p>
+</blockquote>
+<h4 id="declaracao-e-representacao_1">Declaração e Representação<a class="headerlink" href="#declaracao-e-representacao_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Refinamento contínuo de regras e critérios de aceitação durante a construção:</strong> atualização das fichas de requisitos, regras de negócio (como <code>RN24</code>–<code>RN26</code>), critérios de aceitação BDD e protótipos sempre que a implementação incremental evidencia lacunas de validação, contratos de API ou regras de permissão, garantindo que a especificação permaneça sincronizada com o comportamento construído.</li>
+</ul>
+<h4 id="verificacao-e-validacao_2">Verificação e Validação<a class="headerlink" href="#verificacao-e-validacao_2" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Verificação interna:</strong> revisão por pares por meio de <em>Pull Requests</em> (PRs), conferência dos critérios de aceitação e aplicação de testes unitários e de integração automatizados para módulos críticos (como autenticação, cadastro e biblioteca de exercícios) e testes funcionais manuais para as demais funcionalidades.</li>
+<li><strong>Validação incremental com o cliente:</strong> demonstração de funcionalidades prontas ao treinador Lucas (e aos atletas, conforme disponibilidade) para validar a aderência à rotina real de treino e retroalimentar o backlog.</li>
+</ul>
+<p>O <a href="../verificacao_validacao/">registro de verificação e validação</a> reúne os achados da revisão interna, as correções acompanhadas e o retorno do cliente por iteração. A <a href="../estrategia/#aplicacao-do-rad">aplicação do RAD no caso do vídeo opcional</a> relaciona essas evidências à execução do projeto.</p>
+<h4 id="organizacao-e-atualizacao_2">Organização e Atualização<a class="headerlink" href="#organizacao-e-atualizacao_2" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Gestão do fluxo no quadro Kanban (Miro) e Planilha de Acompanhamento:</strong> acompanhamento visual e tabular das tarefas, responsáveis, prioridades, dependências e estados de execução nas iterações por meio do <strong>quadro Kanban do <a href="https://miro.com/app/board/uXjVHrFoSVo=/">Miro</a></strong> e da <strong><a href="https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0">Planilha de Acompanhamento de USs</a></strong>, refletindo mudanças e replanejamentos no <a href="../backlog/">backlog</a>.</li>
+</ul>
+<hr />
+<h3 id="cutover">Cutover<a class="headerlink" href="#cutover" title="Permanent link">&para;</a></h3>
+<h4 id="verificacao-e-validacao_3">Verificação e Validação<a class="headerlink" href="#verificacao-e-validacao_3" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Homologação e testes de aceitação:</strong> execução de testes de aceitação e validação final do MVP com o treinador Lucas e os atletas (conforme disponibilidade) antes da disponibilização em produção.</li>
+</ul>
+<h4 id="declaracao-de-requisitos_1">Declaração de Requisitos<a class="headerlink" href="#declaracao-de-requisitos_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Documentação da entrega:</strong> elaboração ou atualização das notas de versão (<em>release notes</em>) e das orientações de uso correspondentes à versão entregue.</li>
+</ul>
+<h4 id="organizacao-e-atualizacao_3">Organização e Atualização<a class="headerlink" href="#organizacao-e-atualizacao_3" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Fechamento do ciclo e backlog evolutivo:</strong> atualização final do <strong>quadro Kanban no <a href="https://miro.com/app/board/uXjVHrFoSVo=/">Miro</a></strong>, da <strong><a href="https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0">Planilha de Acompanhamento</a></strong> e do <a href="../backlog/">backlog</a> para registrar os itens concluídos, homologados e as demandas evolutivas adiadas para versões futuras (como o módulo de testes físicos).</li>
+</ul>
+<hr />
+<h2 id="52-estrutura-do-processo-de-er-dimensao-temporal-e-atividades">5.2 Estrutura do Processo de ER: Dimensão Temporal e Atividades<a class="headerlink" href="#52-estrutura-do-processo-de-er-dimensao-temporal-e-atividades" title="Permanent link">&para;</a></h2>
+<p>O processo de Engenharia de Requisitos do Space Jam articula a <strong>dimensão temporal</strong>, representada pelas quatro fases do ciclo de vida RAD, e a <strong>dimensão funcional</strong>, formada pelas atividades de Engenharia de Requisitos. O <a href="../requisitos/">catálogo</a> centraliza a especificação textual, enquanto o <strong>quadro Kanban no <a href="https://miro.com/app/board/uXjVHrFoSVo=/">Miro</a></strong> e a <strong><a href="https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0">Planilha de Acompanhamento de Histórias de Usuário</a></strong> organizam o fluxo de trabalho, os responsáveis, as iterações e o acompanhamento das entregas.</p>
+<h3 id="cadeia-de-rastreabilidade">Cadeia de Rastreabilidade<a class="headerlink" href="#cadeia-de-rastreabilidade" title="Permanent link">&para;</a></h3>
+<p>A rastreabilidade do projeto conecta as necessidades identificadas no negócio aos artefatos de especificação, modelagem, acompanhamento e verificação:</p>
+<p><strong>Problema → Objetivo Específico (OE) → Característica do Produto (CP) → RF/RNF e Regra de Negócio (RN) → História de Usuário (US) → Modelos e Protótipos (Figma / Matriz de Permissões) → Planilha de Acompanhamento / Card no Kanban (Miro) → Código/PR → Teste → Feedback</strong></p>
+<p>Essa cadeia depende da manutenção explícita de links e identificadores entre os documentos do repositório, a planilha de acompanhamento e o quadro visual no Miro.</p>
+<h3 id="sintese-causal-tecnica-aplicada-resultado-obtido-efeito-nos-requisitos">Síntese Causal: Técnica Aplicada → Resultado Obtido → Efeito nos Requisitos<a class="headerlink" href="#sintese-causal-tecnica-aplicada-resultado-obtido-efeito-nos-requisitos" title="Permanent link">&para;</a></h3>
+<details class="sj-document-details">
+<summary>Consultar a rastreabilidade entre técnicas aplicadas, resultados e efeitos nos requisitos</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Técnica / Prática Aplicada</th>
+<th style="text-align: left;">Resultado Obtido</th>
+<th style="text-align: left;">Efeito Concreto nos Requisitos, Regras, Critérios e Protótipos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Análise documental</strong> (Samsung Notes, Word e caderno físico)</td>
+<td style="text-align: left;">Identificação de campos biométricos/clínicos reais, registros incompletos, presença de atletas menores (15 e 17 anos) e duplicação manual de treinos.</td>
+<td style="text-align: left;">Criação dos campos obrigatórios/opcionais de perfil (<code>RF1101</code>, <code>RF1107</code>, <code>RN25</code>), segregação de edição clínica (<code>RN04</code>), requisitos de LGPD/menores (<code>RF4813</code>, <code>RF4814</code>, <code>RN16</code>), biblioteca compartilhada (<code>RF2413</code>–<code>RF2418</code>, <code>RN14</code>) e histórico cronológico (<code>RF4807</code>, <code>RF2311</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Entrevistas semiestruturadas</strong> (atas de <a href="../atas/2026-09-26-lucas/">26/09</a> e <a href="../atas/2026-10-08-lucas/">08/10</a>)</td>
+<td style="text-align: left;">Definição de treinador único, autocadastro por convite, execução sem obrigatoriedade de vídeo e distinção entre relato do aluno e feedback do treinador.</td>
+<td style="text-align: left;">Descontinuação de <code>RF1106</code>; criação de <code>RF1101</code>/<code>RF1102</code> com convite (<code>RN01</code>–<code>RN03</code>); vídeo opcional em <code>RF3501</code>/<code>RF1215</code>; inclusão de relato do aluno (<code>RF3608</code>–<code>RF3610</code>, <code>RN17</code>–<code>RN21</code>); atualização das telas de execução e feedback no Figma.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Análise de tarefas</strong> (Cenário Atual vs. Cenário Futuro)</td>
+<td style="text-align: left;">Mapeamento de passos, decisões e gargalos nas atividades de preparar treino, orientar atleta, registrar execução e fornecer feedback.</td>
+<td style="text-align: left;">Estruturação de vídeos-base e erros comuns (<code>RF2413</code>, <code>RN22</code>), controle de status (<code>RF2312</code>, <code>RF1215</code>, <code>RN07</code>), dificuldade percebida (<code>RF1213</code>) e bloqueio de alteração de vídeo após avaliação (<code>RF3502</code>, <code>RN10</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Priorização e negociação de escopo</strong> (Matriz Valor × Esforço, MoSCoW e reavaliação com Lucas)</td>
+<td style="text-align: left;">Conciliação entre valor de negócio, complexidade técnica (<span class="arithmatex">\(\text{CT} &lt; 3{,}00\)</span>) e prazo de entrega (09/nov a 08/dez/2026), ponderando que testes físicos exigem fluxos duplos (treinador e atleta) não prioritários para a versão web inicial.</td>
+<td style="text-align: left;">Adiamento consensual com Lucas de todo o módulo de testes físicos (<code>RF1216</code>, <code>RF1217</code>, <code>RF4803</code>, <code>RF4811</code>) para o pós-MVP; inclusão excepcional de <code>RF3501</code> no MVP; corte de <code>RF4814</code> com bloqueio preventivo de menores (<code>RN16</code>/<code>RN25</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Prototipação navegável, diagramas simples e Matriz de Permissões</strong> (Rich Pictures, Ishikawa e mapa de stakeholders)</td>
+<td style="text-align: left;">Validação visual dos fluxos de atleta e treinador, do contexto do problema e das partes interessadas, e consolidação comunicável das regras de acesso, isolamento e estados críticos.</td>
+<td style="text-align: left;">Separação de treinos por fundamento no protótipo; regras explícitas de RBAC e Data Isolation (<code>RNF08</code>, <code>RNF09</code>, <code>RN03</code>) consolidadas na <a href="https://docs.google.com/document/d/1_6J8LWkFLCoRqjBAPhsyps4IfjCPU20Rf6IHtn7pYzM/edit?tab=t.0#heading=h.scqgboim3nm1">Matriz de Permissões</a> e aplicadas diretamente nas RNs e CAs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Verificação sistemática, conferência de DoR e revisão por pares</strong></td>
+<td style="text-align: left;">Detecção de referências incorretas a RNs, critérios BDD insuficientes, lacunas de dependências e desvios de validação na implementação.</td>
+<td style="text-align: left;">Correção de vínculos (<code>RN04</code>, <code>RN24</code>–<code>RN26</code>), padronização de retornos HTTP (<code>401/403/404/405/409</code>) nos CAs (<code>criterios_aceitacao.md</code>), sincronização de dependências nas fichas (<code>requisitos.md</code>) e registro de correções/pendências em <a href="../reunioes/#revisao-por-pares">reunioes.md</a>.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h3 id="mapeamento-das-atividades-de-er-as-fases-do-rad">Mapeamento das atividades de ER às fases do RAD<a class="headerlink" href="#mapeamento-das-atividades-de-er-as-fases-do-rad" title="Permanent link">&para;</a></h3>
+<details class="sj-document-details">
+<summary>Consultar o mapeamento completo das atividades de ER</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fase do RAD</th>
+<th style="text-align: left;">Momento do ciclo</th>
+<th style="text-align: left;">Atividade de ER</th>
+<th style="text-align: left;">Técnica ou prática</th>
+<th style="text-align: left;">Resultado / Evidência no Projeto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Planejamento de Requisitos</strong></td>
+<td style="text-align: left;">Início do projeto e descoberta</td>
+<td style="text-align: left;">Elicitação e Descoberta</td>
+<td style="text-align: left;">Entrevistas com o treinador, brainstorming e análise documental (Samsung Notes, Word e caderno)</td>
+<td style="text-align: left;">Rotina compreendida; atas de <a href="../atas/2026-09-17-lucas/">17/09</a>, <a href="../atas/2026-09-26-lucas/">26/09</a> e <a href="../atas/2026-10-08-lucas/">08/10</a> e <a href="../reunioes/#analise-documental">análise documental</a> registradas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Planejamento de Requisitos</strong></td>
+<td style="text-align: left;">Definição de escopo</td>
+<td style="text-align: left;">Análise e Consenso</td>
+<td style="text-align: left;">Matriz Valor × Esforço (Q1–Q4), priorização MoSCoW e negociação de escopo</td>
+<td style="text-align: left;">Recorte do MVP, justificativas de corte e prioridades definidos em <a href="../mvp/">mvp.md</a> e <a href="../backlog/">backlog.md</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Planejamento de Requisitos</strong></td>
+<td style="text-align: left;">Definição de escopo</td>
+<td style="text-align: left;">Declaração de Requisitos</td>
+<td style="text-align: left;">Documento de Visão e especificação de RFs, RNFs e RNs</td>
+<td style="text-align: left;">Objetivos, restrições, 65 RFs, 17 RNFs e 26 RNs documentados no <a href="../requisitos/">catálogo</a> e arquivos vinculados.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Planejamento de Requisitos</strong></td>
+<td style="text-align: left;">Qualidade e alinhamento</td>
+<td style="text-align: left;">Verificação e Validação</td>
+<td style="text-align: left;">Validação de escopo com o treinador, conferências de DoR e revisão por pares</td>
+<td style="text-align: left;">Escopo validado com Lucas; permissões consolidadas na <a href="https://docs.google.com/document/d/1_6J8LWkFLCoRqjBAPhsyps4IfjCPU20Rf6IHtn7pYzM/edit?tab=t.0#heading=h.scqgboim3nm1">Matriz de Permissões</a> e <a href="../reunioes/#revisao-por-pares">revisão por pares</a> registrada. Participação de atletas pendente.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Planejamento de Requisitos</strong></td>
+<td style="text-align: left;">Organização dos artefatos</td>
+<td style="text-align: left;">Organização e Atualização</td>
+<td style="text-align: left;">Matriz de rastreabilidade, backlog, Planilha de Acompanhamento e quadro Kanban no Miro</td>
+<td style="text-align: left;">Escopo e iterações organizados no <a href="https://miro.com/app/board/uXjVHrFoSVo=/">quadro Kanban do Miro</a> e na <a href="https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0">Planilha de Acompanhamento</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Design do Usuário</strong></td>
+<td style="text-align: left;">Refinamento operacional</td>
+<td style="text-align: left;">Elicitação e Descoberta</td>
+<td style="text-align: left;">Análise de tarefas (cenário atual e futuro) e cocriação de fluxos</td>
+<td style="text-align: left;">Passos, decisões, dificuldades e exceções documentados na <a href="../reunioes/#analise-de-tarefas">análise de tarefas</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Design do Usuário</strong></td>
+<td style="text-align: left;">Especificação e modelagem</td>
+<td style="text-align: left;">Declaração e Representação</td>
+<td style="text-align: left;"><a href="../reunioes/#prototipo-alta-fidelidade-navegavel">Protótipo navegável de alta fidelidade no Figma</a> (fluxos de interação), Rich Pictures do <a href="../cenario_atual/#13-rich-picture">cenário atual</a> e do <a href="../solucao/#21-objetivo-geral-do-produto">cenário futuro</a>, <a href="../cenario_atual/#14-identificacao-da-oportunidade-ou-problema">diagrama de Ishikawa</a> e <a href="../cenario_atual/#16-mapa-de-stakeholders">mapa de stakeholders</a>, <a href="https://docs.google.com/document/d/1_6J8LWkFLCoRqjBAPhsyps4IfjCPU20Rf6IHtn7pYzM/edit?tab=t.0#heading=h.scqgboim3nm1">Matriz de Permissões</a>, US (INVEST), critérios de aceitação e DoR</td>
+<td style="text-align: left;">Fluxos de interação navegáveis, diagramas de contexto e regras de permissão concluídos; modelo conceitual de dados em elaboração.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Design do Usuário</strong></td>
+<td style="text-align: left;">Refinamento de prioridades</td>
+<td style="text-align: left;">Análise e Consenso</td>
+<td style="text-align: left;">Revisão das prioridades MoSCoW após feedback de protótipo</td>
+<td style="text-align: left;">Ajustes de prioridade e organização por fundamento registrados nas validações de protótipo e na reunião de <a href="../atas/2026-10-08-lucas/">08/10/2026</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Design do Usuário</strong></td>
+<td style="text-align: left;">Avaliação da solução</td>
+<td style="text-align: left;">Verificação e Validação</td>
+<td style="text-align: left;">Validação dos protótipos e fluxos com o treinador (e futuramente com atletas)</td>
+<td style="text-align: left;">Retornos de Lucas registrados em <a href="../reunioes/#validacao-do-prototipo-inicial">reunioes.md</a> e <a href="../reunioes/#prototipo-alta-fidelidade-navegavel">reunioes.md</a>; validação de usabilidade com atletas pendente.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Design do Usuário</strong></td>
+<td style="text-align: left;">Organização dos artefatos</td>
+<td style="text-align: left;">Organização e Atualização</td>
+<td style="text-align: left;">Atualização do catálogo, da Planilha de Acompanhamento e do quadro Kanban no Miro</td>
+<td style="text-align: left;">Vínculos entre requisitos, histórias e telas mantidos nos artefatos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Construção</strong></td>
+<td style="text-align: left;">Ciclos de desenvolvimento</td>
+<td style="text-align: left;">Declaração e Representação</td>
+<td style="text-align: left;">Refinamento contínuo de critérios de aceitação e regras de negócio (<code>RN24</code>–<code>RN26</code>) durante a codificação</td>
+<td style="text-align: left;">Especificações e critérios BDD atualizados para refletir regras descobertas e orientar a implementação incremental.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Construção</strong></td>
+<td style="text-align: left;">Revisão técnica e testes</td>
+<td style="text-align: left;">Verificação e Validação</td>
+<td style="text-align: left;">Revisão de PRs, conferência de critérios de aceitação e testes automatizados/manuais</td>
+<td style="text-align: left;">Incrementos verificados em relação aos requisitos e critérios de aceitação, com achados registrados na <a href="../reunioes/#revisao-por-pares">revisão por pares</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Construção</strong></td>
+<td style="text-align: left;">Avaliação de incrementos</td>
+<td style="text-align: left;">Verificação e Validação</td>
+<td style="text-align: left;">Demonstração funcional ao treinador e coleta de feedback</td>
+<td style="text-align: left;">Ajustes e novos aprendizados incorporados ao backlog e ao Kanban.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Construção</strong></td>
+<td style="text-align: left;">Gestão do fluxo</td>
+<td style="text-align: left;">Organização e Atualização</td>
+<td style="text-align: left;">Quadro Kanban no Miro e Planilha de Acompanhamento de USs</td>
+<td style="text-align: left;">Acompanhamento visual e tabular do progresso, responsáveis e impedimentos no <a href="https://miro.com/app/board/uXjVHrFoSVo=/">Miro</a> e na <a href="https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0">Planilha</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cutover</strong></td>
+<td style="text-align: left;">Preparação para entrega</td>
+<td style="text-align: left;">Verificação e Validação</td>
+<td style="text-align: left;">Testes de aceitação e homologação com o cliente</td>
+<td style="text-align: left;">Evidências de aceitação registradas antes da entrega final.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cutover</strong></td>
+<td style="text-align: left;">Documentação final</td>
+<td style="text-align: left;">Declaração de Requisitos</td>
+<td style="text-align: left;">Notas de versão (<em>release notes</em>) e orientações de uso</td>
+<td style="text-align: left;">Documentação de apoio à operação da versão entregue.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cutover</strong></td>
+<td style="text-align: left;">Encerramento de ciclo</td>
+<td style="text-align: left;">Organização e Atualização</td>
+<td style="text-align: left;">Atualização final do quadro Kanban no Miro, da Planilha e do backlog</td>
+<td style="text-align: left;">Itens concluídos e demandas evolutivas pós-MVP consolidados.</td>
+</tr>
+</tbody>
+</table>
+</details>
+<hr />
+<details class="abstract">
+<summary>Histórico de revisão</summary>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Versão</th>
+<th style="text-align: left;">Descrição</th>
+<th style="text-align: left;">Autor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01/12/2026</td>
+<td>1.5</td>
+<td style="text-align: left;">Identificação dos registros de acompanhamento em uso (planilha de USs, frames de iteração no Miro e issues/PRs) e referência ao registro de mudanças do backlog; Rich Pictures, Ishikawa e mapa de stakeholders indicados como representação adotada no lugar da representação formal, retirada da documentação.</td>
+<td style="text-align: left;">Eduardo Oliveira</td>
+</tr>
+<tr>
+<td>30/11/2026</td>
+<td>1.4</td>
+<td style="text-align: left;">Explicitação da relação causal entre técnicas aplicadas, resultados obtidos e impactos nos requisitos (análise documental, atas de 26/09 e 08/10, análise de tarefas, conciliação de priorização/escopo e verificação sistemática); inclusão da Planilha de Acompanhamento de USs no fluxo de gestão; registro da descontinuação da representação formal matemática mantendo a Matriz Consolidada de Permissões.</td>
+<td style="text-align: left;">Guilherme Ferreira Mendes</td>
+</tr>
+<tr>
+<td>16/11/2026</td>
+<td>1.3</td>
+<td style="text-align: left;">Substituição do GitHub Projects pelo quadro Kanban no Miro; separação conceitual entre Construção do produto e atividades de Representação de ER; vinculação das evidências de análise documental, análise de tarefas, Matriz Consolidada de Permissões e protótipo navegável de alta fidelidade (em substituição aos diagramas estáticos de fluxo de interação); registro do status da revisão por pares e da participação dos atletas.</td>
+<td style="text-align: left;">Guilherme Ferreira Mendes</td>
+</tr>
+<tr>
+<td>12/10/2026</td>
+<td>1.2</td>
+<td style="text-align: left;">Atualização da seção 5 com a organização dos artefatos de requisitos no Miro e o acompanhamento do desenvolvimento no GitHub Projects, sem adoção formal do framework Kanban; padronização de "Cutover" e de CP (Característica do Produto); inclusão da Issue na cadeia de rastreabilidade; descrição da matriz Valor × Esforço conforme a Seção 10.</td>
+<td style="text-align: left;">Guilherme Ferreira Mendes</td>
+</tr>
+<tr>
+<td>06/10/2026</td>
+<td>1.1</td>
+<td style="text-align: left;">Ajuste conceitual do DoR, inclusão da dimensão temporal na tabela e explicitação da cadeia de rastreabilidade.</td>
+<td style="text-align: left;">Guilherme Ferreira Mendes</td>
+</tr>
+<tr>
+<td>17/09/2026</td>
+<td>1.0</td>
+<td style="text-align: left;">Reestruturação do tópico 5 alinhada às quatro fases do RAD.</td>
+<td style="text-align: left;">Guilherme Ferreira Mendes</td>
+</tr>
+<tr>
+<td>08/09/2026</td>
+<td>0.3</td>
+<td style="text-align: left;">Reorganização da seção 5.1 conforme as atividades de Engenharia de Requisitos.</td>
+<td style="text-align: left;">Guilherme Ferreira Mendes</td>
+</tr>
+<tr>
+<td>07/09/2026</td>
+<td>0.2</td>
+<td style="text-align: left;">Correção do histórico de versões.</td>
+<td style="text-align: left;">Guilherme Ferreira Mendes</td>
+</tr>
+<tr>
+<td>07/09/2026</td>
+<td>0.1</td>
+<td style="text-align: left;">Estruturação inicial do tópico 5 — Engenharia de Requisitos.</td>
+<td style="text-align: left;">Guilherme Ferreira Mendes</td>
+</tr>
+</tbody>
+</table>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar ao topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../estrategia/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Engenharia de Software">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Engenharia de Software
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../dor_dod/" class="md-footer__link md-footer__link--next" aria-label="Próximo: DoR e DoD">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                DoR e DoD
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Equipe Space Jam · Engenharia de Software · FCTE/UnB · 2026.2
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.highlight", "search.suggest", "content.action.edit", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/sj-navigation.js"></script>
+      
+        <script src="../javascripts/sj-tables.js"></script>
+      
+        <script src="../javascripts/sj-catalog.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
