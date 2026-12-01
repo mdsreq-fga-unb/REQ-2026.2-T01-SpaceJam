@@ -61,8 +61,8 @@ Em 30/11/2026, Júlia enviou seis formulários ao treinador Lucas pelo grupo do 
 
 | Objeto e versão de referência | Resposta em 30/11 | Fluxos avaliados e observações |
 | --- | --- | --- |
-| Protótipo da iteração 1 · [primeira versão apresentada, em vinho](https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=133-873) | 22h09 | Cadastro e acesso de aluno e treinador, saída da conta e cadastro, consulta e edição de exercícios. Lucas destacou a gestão das informações dos alunos e a biblioteca de exercícios. Sugeriu também uma biblioteca de treinos. |
-| Protótipo da iteração 2 · versão visual revisada | 22h15 | Conta e senha, histórico de lesões, planejamento e prescrição, carteira e perfil do aluno, erros e orientações, termos e privacidade. Lucas destacou a biblioteca de erros comuns e voltou a sugerir uma biblioteca de treinos. |
+| Protótipo da iteração 1 · [primeira versão apresentada, em vinho](https://www.figma.com/design/HJ5ukxYtbpQDmzD2OO7Jw3/Space-Jam?node-id=133-873) | 22h09 | Cadastro e acesso de aluno e treinador, saída da conta e cadastro, consulta e edição de exercícios. Lucas destacou a gestão das informações dos alunos e a biblioteca de exercícios. Também mencionou a biblioteca de treinos. |
+| Protótipo da iteração 2 · versão visual revisada | 22h15 | Conta e senha, histórico de lesões, planejamento e prescrição, carteira e perfil do aluno, erros e orientações, termos e privacidade. Lucas destacou a biblioteca de erros comuns e voltou a mencionar a biblioteca de treinos. |
 | Protótipo da iteração 3 · versão visual revisada | 22h20 | Edição e histórico de planejamentos, edição e status de treinos, conclusão ou devolução, vídeos, feedback do aluno, objetivos e consulta do próprio planejamento. Lucas destacou a revisão de vídeos. |
 | Protótipo da iteração 4 · versão visual revisada | 22h22 | Consulta, registro e edição de dificuldade, históricos, associação de erros e orientações, busca por exercício, substituição de vídeo, feedback e notificações, e exclusão de dados. Lucas destacou a edição da dificuldade. |
 | Incremento apresentado da iteração 1 | 22h11 | Acesso, cadastro e biblioteca de exercícios. Lucas não relatou dificuldades, não pediu correções e indicou que o projeto podia seguir. |
@@ -70,11 +70,13 @@ Em 30/11/2026, Júlia enviou seis formulários ao treinador Lucas pelo grupo do 
 
 O recorte dos protótipos segue a orientação do envio. O grupo indicou o primeiro desenho em vinho para a iteração 1 e os protótipos com visual revisado para as demais. Os [quadros por iteração](https://www.figma.com/design/XbBxhRxrz7L9hsyGYis5JS/Space-Jam--c%C3%B3pia---c%C3%B3pia-?node-id=4236-3503) servem de referência para localizar as telas. Os formulários de implementação 1 e 2 registram a avaliação dos incrementos apresentados em reunião, sem identificar o commit ou a instância de cada demonstração.
 
-**Encaminhamento.** Os aceites dos protótipos e dos incrementos 1 e 2 não geraram pedidos de correção. A biblioteca de treinos fica registrada como sugestão para discutir em evolução futura, em linha com a proposta de reaproveitar treinos inteiros na [demonstração de 29/11](atas/2026-11-29-demonstracao-incremento.md). Os registros foram sintetizados a partir das respostas individuais e da confirmação no grupo.
+**Encaminhamento.** Os aceites dos protótipos e dos incrementos 1 e 2 não geraram pedidos de correção. Na [demonstração de 29/11](atas/2026-11-29-demonstracao-incremento.md), Lucas fez uma pergunta específica sobre os treinos: se seria possível atribuir a outro atleta um treino inteiro do histórico. Em 30/11, às 22h56, Lucas concordou em testar o site e a equipe compartilhou o endereço da versão publicada no grupo do projeto.
 
 ### Adiamento dos testes físicos {#adiamento-testes-fisicos}
 
 Em 30/11/2026, entre 19h50 e 19h52, na conversa do grupo da equipe no WhatsApp, a equipe confirmou que o módulo de testes físicos ficou fora do MVP atual. A discussão registrou que o módulo foi concebido pela perspectiva do treinador e que, até aquela data, não houve validação com alunos. O registro documenta uma decisão de escopo e o limite da validação realizada. [Decisão no documento do MVP](mvp.md#requisitos-fora-do-mvp) · [Consulta dos resultados pelo treinador (US62)](requisitos.md#us62)
+
+Às 22h55, no grupo com o cliente, Lucas respondeu que estava de acordo com manter os testes físicos em quadra e continuar anotando os resultados no Samsung Notes enquanto o módulo na aplicação web fica adiado.
 
 ## Tentativa de medir a reprodução no ambiente de entrega {#reproducao-video-hospedada}
 
