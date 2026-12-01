@@ -89,19 +89,20 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Categoria:** Usabilidade
 
-**MVP:** Evolutivos
+**MVP:** Obrigatório
 
-**Descrição:** A interface web deve garantir acessibilidade visual focada em daltonismo e baixa visão, aplicando paleta de cores com contraste mínimo de 4.5:1 (conforme WCAG 2.1 AA - Critério 1.4.3) e independência de cor como único meio de transmitir informação.
+**Descrição:** A interface web deve garantir acessibilidade visual focada em daltonismo e baixa visão, aplicando paleta de cores com contraste mínimo de 4,5:1 (conforme WCAG 2.1 AA - Critério 1.4.3) e independência de cor como único meio de transmitir informação.
 
 **Origem e perfis:**
 
 - Global
 - Todos os utilizadores (Atleta e Treinador)
 
-**Decisão:**
+**Decisão de escopo:**
 
-
-- A acessibilidade está fora do MVP. O requisito foi classificado como evolutivo, após validação com o treinador titular (Lucas), que informou não atender atualmente atletas com demandas específicas de acessibilidade assistiva. A priorização concentra o esforço do MVP nas funcionalidades centrais de treino e acompanhamento, mantendo a conformidade WCAG planejada para evolução futura conforme a base de usuários crescer, essa necessidade pode surgir. [Registro de Comprovacao](https://drive.google.com/file/d/1LWxClNWmC8qAXfHdUrpBi9BGzdvGj5v1/view?usp=sharing)
+- O MVP contempla um patamar mínimo obrigatório de acessibilidade, conforme registrado na seção 4.1 de `mvp.md`.
+- São obrigatórios o contraste mínimo de `4,5:1` nos componentes principais, a independência de cor como único meio de comunicação e os recursos básicos de semântica e navegação por teclado nos fluxos críticos.
+- A adequação integral à WCAG 2.1 AA e os testes assistivos com usuários permanecem no escopo evolutivo pós-MVP.
 
 **Verificação e validação:**
 
@@ -110,10 +111,17 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Checklist estruturado:**
 
-- [ ] Todos os textos e componentes interativos atendem ao contraste mínimo de 4.5:1 conforme WCAG 2.1 AA (Critério 1.4.3)
+- [ ] Os textos e componentes principais dos fluxos críticos atendem ao contraste mínimo de 4,5:1 conforme WCAG 2.1 AA (Critério 1.4.3)
 - [ ] Mensagens de erro, validações de formulário e status de execução utilizam ícones ou textos descritivos além da diferenciação por cor
 - [ ] Gráficos, indicadores de progresso e feedbacks visuais permanecem distinguíveis em simulação de daltonismo (protanopia, deuteranopia e tritanopia)
-- [ ] A decisão de escopo (inclusão no MVP ou manutenção no pós-MVP) foi formalmente revisada e confirmada pela equipe
+
+**Registro de evidências da verificação:**
+
+- **Método:** auditoria automatizada com Lighthouse Accessibility ou axe DevTools, complementada por inspeção visual das telas principais e testes de navegação por teclado nos fluxos críticos.
+- **Ambiente:** ambiente de homologação do MVP, utilizando os navegadores homologados e as principais telas dos perfis de visitante, aluno e professor.
+- **Resultado esperado:** contraste mínimo de 4,5:1 nos textos e componentes principais dos fluxos críticos, ausência de estados importantes comunicados exclusivamente por cor e navegação por teclado funcional nesses fluxos.
+- **Evidências:** relatórios do Lighthouse ou axe DevTools, registros das medições de contraste e capturas de tela dos testes de navegação por teclado.
+- **Status:** pendente de validação em ambiente de homologação, até a execução dos testes.
 
 ## RNF05 · Proteção de Dados Pessoais e Direitos do Titular (LGPD) {#rnf05}
 
@@ -181,7 +189,7 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Categoria:** Usabilidade
 
-**MVP:** Evolutivos
+**MVP:** Associados a RFs do MVP
 
 **Descrição:** A aplicação web deve exibir um indicador visual de progresso dinâmico (com porcentagem de 1% a 99%) durante a submissão do vídeo, informando o estado em tempo real até ao término (100%).
 
@@ -201,6 +209,14 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 - [ ] O percentual é atualizado dinamicamente de 1% a 99% acompanhando os bytes transferidos (eventos de progresso da requisição)
 - [ ] Ao concluir o envio e persistência, o indicador atinge 100% e exibe confirmação clara de sucesso para o usuário (atleta)
 - [ ] Em caso de queda de conexão ou falha durante o upload, o progresso é interrompido e uma mensagem de erro clara é exibida
+
+**Registro de evidências da verificação:**
+
+- **Método:** análise documental/local das regras e critérios de aceite de progresso de upload (US42 CA02 / RF3501) e preparação de testes de simulação de rede (throttling 3G/4G) com transição para 100% em ≤ 1,0 s.
+- **Ambiente:** ambiente local de documentação e revisão do PR #154 (docs/aplicacao_dor_dod.md e docs/analise_upload_desempenho.md); execução prática de simulação de rede em ambiente de homologação ainda não realizada.
+- **Resultado esperado:** progresso dinâmico de 1% a 99% durante a transferência e conclusão em 100% em ≤ 1,0 s (com bloqueio/mensagem de erro em falha). No contexto local do PR #154, as divergências de classificação e aceite foram mapeadas sem execução de teste de upload em homologação.
+- **Evidências:** registros em docs/aplicacao_dor_dod.md e docs/analise_upload_desempenho.md (PR #154); relatórios de teste funcional e throttling pendentes.
+- **Status:** registro local vinculado ao PR #154; validação prática em ambiente de homologação pendente.
 
 ## RNF08 · Controle de Acesso Baseado em Funções (RBAC) {#rnf08}
 
@@ -270,9 +286,9 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Categoria:** Desempenho
 
-**MVP:** Evolutivos
+**MVP:** Associados a RFs do MVP
 
-**Descrição:** As telas de consulta de histórico, perfil e gráficos de evolução do atleta devem carregar completamente em até 5 segundos sob simulação de limitação de rede (throttling em perfil Fast 4G no DevTools dos navegadores homologados) e sob carga nominal de até 50 requisições simultâneas ao servidor.
+**Descrição:** As telas de consulta do histórico de planejamentos e dos feedbacks recebidos pelo atleta, contempladas no MVP, devem carregar completamente em até 5 segundos, sob simulação de limitação de rede (perfil Fast 4G no DevTools dos navegadores homologados) e carga nominal de até 50 requisições simultâneas ao servidor.
 
 **Origem e perfis:**
 
@@ -281,15 +297,23 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Verificação e validação:**
 
-- **Verificação (Métrica):** Testes de desempenho combinando simulação de rede em perfil `Fast 4G` no DevTools dos navegadores homologados (RNF03) e teste de carga com `50` requisições simultâneas (ex.: k6/Locust), comprovando tempo total de carregamento completo (`Load` / renderização dos dados e gráficos) `≤ 5,0 s` no percentil 95 (`p95`) e `0%` de erros HTTP `5xx`.
-- **Validação (Justificativa):** Assegura que consultas frequentes de histórico, perfil e evolução física permaneçam responsivas mesmo em conexões móveis e durante picos simultâneos de uso em horários de treino.
+- **Verificação (Métrica):** Testes de desempenho combinando simulação de rede em perfil `Fast 4G` no DevTools dos navegadores homologados (RNF03) e teste de carga com `50` requisições simultâneas (ex.: k6/Locust), comprovando tempo total de carregamento completo das consultas de histórico de planejamentos e feedbacks `≤ 5,0 s` no percentil 95 (`p95`) e `0%` de erros HTTP `5xx`.
+- **Validação (Justificativa):** Assegura que as consultas de histórico de planejamentos e feedbacks recebidos permaneçam responsivas em conexões móveis e durante períodos de uso simultâneo.
 
 **Checklist estruturado:**
 
-- [ ] As telas de histórico, perfil e gráficos de evolução carregam completamente em até 5 segundos sob perfil Fast 4G nos navegadores homologados (RNF03)
-- [ ] A API mantém tempo de resposta dentro do orçamento e sem falhas HTTP 5xx sob carga nominal de 50 requisições simultâneas
-- [ ] Consultas de histórico e métricas de evolução utilizam paginação ou agregação otimizada para evitar gargalos de payload e banco de dados
-- [ ] Os parâmetros e resultados dos testes de desempenho (Fast 4G e 50 req/s) estão documentados e reproduzíveis
+- [ ] A consulta do histórico de planejamentos carrega completamente em até 5 segundos sob perfil Fast 4G nos navegadores homologados (RNF03)
+- [ ] A consulta dos feedbacks recebidos carrega completamente em até 5 segundos sob perfil Fast 4G nos navegadores homologados (RNF03)
+- [ ] A API mantém tempo de resposta dentro do limite estabelecido e sem falhas HTTP 5xx sob carga de 50 requisições simultâneas
+- [ ] Os parâmetros e resultados dos testes de desempenho (Fast 4G e 50 requisições simultâneas) estão documentados e reproduzíveis
+
+**Registro de evidências da verificação:**
+
+- **Método:** conferência local das condições de carregamento (≤ 5 s, Fast 4G e até 50 requisições simultâneas) e análise das divergências de versão/critérios no PR #154 (docs/aplicacao_dor_dod.md e docs/analise_upload_desempenho.md), combinada à execução planejada de throttling Fast 4G e teste de carga (k6 ou Locust) com medição de p95 e HTTP 5xx.
+- **Ambiente:** ambiente local de documentação e análise do PR #154 (docs/aplicacao_dor_dod.md e docs/analise_upload_desempenho.md), sem execução de teste de carga em ambiente de homologação até o momento.
+- **Resultado esperado:** carregamento completo em até 5 s no p95 e 0 erros HTTP 5xx; no recorte local do PR #154, foi registrada a conciliação de escopo/condições sem medição de carga em homologação.
+- **Evidências:** registros locais em docs/aplicacao_dor_dod.md e docs/analise_upload_desempenho.md (PR #154); relatórios de carga (k6/Locust) e logs HTTP pendentes.
+- **Status:** registro local vinculado ao PR #154; validação de desempenho em ambiente de homologação pendente.
 
 ## RNF11 · Integridade e Consistência na Catalogação de Exercícios {#rnf11}
 
@@ -353,6 +377,7 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 ## RNF13 · Limites de Duração e Tamanho no Envio de Vídeos {#rnf13}
 
+
 **Categoria:** Suportabilidade / Usabilidade
 
 **MVP:** Associado a RFs do MVP
@@ -389,9 +414,9 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Categoria:** Usabilidade
 
-**MVP:** Evolutivos
+**MVP:** Associados a RFs do MVP
 
-**Descrição:** O sistema deve aplicar máscaras de entrada em tempo real, destacar campos obrigatórios e validar formatos antes do envio do formulário, prevenindo erros de digitação.
+**Descrição:** No **MVP (patamar mínimo obrigatório)**, o sistema deve destacar campos obrigatórios, validar formatos e faixas de valores exigidos pelos fluxos do MVP (incluindo limites numéricos/inteiros e bloqueio de submissão inválida nos critérios de aceitação que referenciam este requisito) e impedir o envio de dados inválidos com indicação do erro. Recursos avançados de assistência proativa e máscaras complementares ficam como **escopo evolutivo**.
 
 **Origem e perfis:**
 
@@ -408,6 +433,14 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 - [ ] Todos os campos obrigatórios possuem destaque visual explícito antes mesmo da tentativa de envio
 - [ ] A validação client-side bloqueia o envio do formulário e exibe mensagens específicas junto ao campo quando há dados ausentes ou em formato inválido
 - [ ] Ao corrigir o campo inválido, o alerta de erro é removido imediatamente sem perda dos demais dados já preenchidos
+
+**Registro de evidências da verificação:**
+
+- **Método:** inspeção e testes funcionais nos formulários e endpoints dos RFs associados do MVP (cadastro, perfil, planejamentos, treinos/exercícios, feedbacks e upload) verificando bloqueio de dados ausentes, inválidos ou fora da faixa permitida.
+- **Ambiente:** ambiente local de desenvolvimento e homologação do MVP nos navegadores homologados.
+- **Resultado esperado:** 100% dos campos obrigatórios e regras de validação/faixa exigidas pelos CAs do MVP bloqueiam submissões inválidas com feedback claro; melhorias evolutivas adicionais registradas separadamente.
+- **Evidências:** cenários executados nos critérios de aceitação vinculados e registros de testes locais/homologação.
+- **Status:** reclassificado para Associados a RFs do MVP; evidências de execução em homologação pendentes.
 
 ## RNF15 · Feedback e Prevenção de Erros no Pré-Envio de Mídia {#rnf15}
 
@@ -495,5 +528,12 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 - [ ] Dados estruturados (usuários, treinos, feedbacks e catálogo) permanecem íntegros no PostgreSQL após reinicialização ou redeploy dos contêineres
 - [ ] Vídeos-base cadastrados pelo treinador na biblioteca (RN14) e vídeos enviados pelos atletas permanecem recuperáveis após reinicializações
 - [ ] A aplicação de migrações de banco de dados preserva os registros existentes sem perda de dados
-- [ ] A exclusão de exercícios da biblioteca ou de planejamentos de treino preserva intactos o histórico e os registros de treinos já realizados pelos atletas, impedindo apenas sua utilização em novas prescrições (RN13)
+- [ ] Operações de exclusão mantêm a integridade referencial do histórico conforme a RN13
 
+**Registro de evidências da verificação:**
+
+- **Método:** execução de ciclo controlado de reinicialização e redeploy dos serviços; conferência da integridade dos registros no PostgreSQL; verificação da recuperação dos vídeos no Supabase Storage; e execução de operações de exclusão para verificar a integridade referencial.
+- **Ambiente:** ambiente de homologação do MVP, com PostgreSQL e Supabase Storage configurados conforme a arquitetura da aplicação.
+- **Resultado esperado:** 100% dos registros estruturados preservados, 100% dos vídeos de teste recuperáveis após reinicialização e redeploy e nenhuma referência quebrada após operações de exclusão.
+- **Evidências:** registros de execução dos testes, consultas de conferência no PostgreSQL, comprovação da recuperação dos vídeos no Supabase Storage e resultados dos testes de exclusão.
+- **Status:** pendente de validação em ambiente de homologação, até a execução dos testes.
