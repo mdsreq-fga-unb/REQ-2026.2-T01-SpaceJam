@@ -39,12 +39,18 @@ class CatalogContextTests(unittest.TestCase):
             self.assertEqual(result.count('href="../criterios_aceitacao/#ca-us09-us10"'),2)
             self.assertNotIn('id="ca-us09-us10-01"',result)
 
-    def test_missing_criterion_fails_instead_of_silently_dropping_content(self):
-        self.assertIsNotNone(self.api,'Consulta contextual ainda não implementada')
-        with tempfile.TemporaryDirectory(dir=HOOK.parent.parent/'tests') as directory:
-            root=Path(directory);(root/'criterios_aceitacao.md').write_text('',encoding='utf-8')
-            with self.assertRaises(ValueError):
-                self.api.render_catalog('<a href="../criterios_aceitacao/#ca-missing">Critério</a>',root)
+    def test_missing_criterion_warns_and_displays_a_note(self):
+        with tempfile.TemporaryDirectory(dir=HOOK.parent.parent / 'tests') as directory:
+            root = Path(directory)
+            (root / 'criterios_aceitacao.md').write_text('', encoding='utf-8')
+            with self.assertLogs(self.api.log, level='WARNING') as messages:
+                result = self.api.render_catalog(
+                    '<a href="../criterios_aceitacao/#ca-missing">US de teste</a>', root
+                )
+
+        self.assertIn('ca-missing', messages.output[0])
+        self.assertIn('Critérios de aceitação de US de teste a definir.', result)
+        self.assertNotIn('href="../criterios_aceitacao/#ca-missing"', result)
 
     def test_structured_rnf_card_renders_labelled_blocks(self):
         self.assertIsNotNone(self.api,'Consulta contextual ainda não implementada')

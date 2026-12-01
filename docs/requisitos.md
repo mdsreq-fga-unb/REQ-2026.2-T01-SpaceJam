@@ -2,9 +2,9 @@
 
 # Catálogo de requisitos
 
-<div class="sj-catalog-intro"><p class="sj-catalog-kicker">REQUISITOS E ESCOPO</p><p class="sj-catalog-lead">Um registro por requisito. Uma consulta ao escopo.</p><p>O catálogo reúne os 65 requisitos funcionais, suas histórias de usuário, critérios e condições vinculadas. Escolha uma característica e abra a ficha do requisito para consultar a seleção do <a href="../mvp/">Mínimo Produto Viável</a> e a distribuição no <a href="../plano_execucao/">Plano de execução</a>.</p><div class="sj-catalog-links"><a href="../requisitos_nao_funcionais/">RNFs</a><a href="../regras_negocio/">Regras</a><a href="../criterios_aceitacao/">Critérios por história</a><a href="#identificacao-dos-requisitos">Histórico de identificadores</a></div></div>
+<div class="sj-catalog-intro"><p class="sj-catalog-kicker">REQUISITOS E ESCOPO</p><p class="sj-catalog-lead">Um registro por requisito. Uma consulta ao escopo.</p><p>O catálogo reúne os 65 requisitos funcionais, suas histórias de usuário, critérios e condições vinculadas. Escolha uma característica e abra a ficha do requisito para consultar a seleção do <a href="../mvp/">Mínimo Produto Viável</a> e a distribuição no <a href="../backlog/#103-plano-de-execucao-por-iteracao-sincronizado-com-o-miro">Plano de execução</a>.</p><div class="sj-catalog-links"><a href="../requisitos_nao_funcionais/">RNFs</a><a href="../regras_negocio/">Regras</a><a href="../criterios_aceitacao/">Critérios por história</a><a href="#identificacao-dos-requisitos">Histórico de identificadores</a></div></div>
 
-<p class="sj-catalog-status"><strong>Escopo em revisão.</strong> O MVP reflete o recorte documentado. Confirmação e implementação precisam de evidências por item.</p>
+<p class="sj-catalog-status"><strong>Status das fichas.</strong> <em>Validada</em>: requisito do MVP implementado e validado. <em>Fora do escopo</em>: requisito posterior, não previsto nesta versão do produto.</p>
 
 <nav id="guia-do-catalogo" class="sj-cp-index" aria-label="Consultar por característica">
 <p class="sj-cp-index-title">Escolha uma característica</p>
@@ -28,16 +28,16 @@
 <p class="sj-catalog-group-lead">Centralizar informações de perfil, objetivos, histórico de lesões e resultados de testes de cada atleta. <a href="../solucao/#23-caracteristicas-do-produto">Consultar origem na solução</a>.</p>
 
 <details class="sj-requirement" id="rf1101">
-<summary><span class="sj-requirement-id">RF1101</span><span class="sj-requirement-name">Cadastrar aluno</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1101</span><span class="sj-requirement-name">Cadastrar aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno se cadastre informando o código do treinador e os dados: nome, sobrenome, apelido, e-mail, data de nascimento, altura, peso, envergadura, frequência semanal de atividade física, objetivos e senha.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno se cadastre informando o código do treinador e os dados: nome, sobrenome, apelido, e-mail, data de nascimento, altura, peso, envergadura, frequência semanal de atividade física, objetivos e senha. A senha é definida pelo próprio usuário no cadastro, sem credencial temporária nem troca obrigatória no primeiro acesso.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us01" class="sj-story"><strong>US01</strong> Como aluno, quero cadastrar um perfil validando o código do meu treinador, para ter acesso aos meus treinos e ingressar na carteira dele.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP1</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn02">RN02</a> · <a href="../regras_negocio/#rn15">RN15</a> · <a href="../regras_negocio/#rn16">RN16</a> · <a href="../regras_negocio/#rn24">RN24</a> · <a href="../regras_negocio/#rn25">RN25</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn02">RN02</a> · <a href="../regras_negocio/#rn15">RN15</a> · <a href="../regras_negocio/#rn16">RN16</a> · <a href="../regras_negocio/#rn24">RN24</a> · <a href="../regras_negocio/#rn25">RN25</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us01">US01</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,33</p></div>
 <div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1102">RF1102</a> (código do treinador)</p></div>
@@ -45,23 +45,23 @@
 </div></details>
 
 <details class="sj-requirement" id="rf1102">
-<summary><span class="sj-requirement-id">RF1102</span><span class="sj-requirement-name">Cadastrar treinador</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1102</span><span class="sj-requirement-name">Cadastrar treinador</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador se cadastre no sistema com informações: nome, sobrenome, apelido, telefone, senha e email, mediante o código de ativação definido na implantação. Ao concluir o cadastro, o sistema gera o código do treinador, exibido no perfil dele, que os alunos usam para se cadastrar.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador se cadastre no sistema com informações: nome, sobrenome, apelido, telefone, senha e email, mediante o código de ativação definido na implantação. A senha é definida pelo próprio usuário no cadastro, sem credencial temporária nem troca obrigatória no primeiro acesso. Ao concluir o cadastro, o sistema gera o código do treinador, exibido no perfil dele, que os alunos usam para se cadastrar.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us02" class="sj-story"><strong>US02</strong> Como treinador, quero cadastrar minha conta de treinador na plataforma, para poder gerenciar meus alunos, prescrever treinos e avaliar os desempenhos dos alunos.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP1</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn01">RN01</a> · <a href="../regras_negocio/#rn02">RN02</a> · <a href="../regras_negocio/#rn15">RN15</a> · <a href="../regras_negocio/#rn24">RN24</a> · <a href="../regras_negocio/#rn25">RN25</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn01">RN01</a> · <a href="../regras_negocio/#rn02">RN02</a> · <a href="../regras_negocio/#rn15">RN15</a> · <a href="../regras_negocio/#rn24">RN24</a> · <a href="../regras_negocio/#rn25">RN25</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us02">US02</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,33</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf1103">
-<summary><span class="sj-requirement-id">RF1103</span><span class="sj-requirement-name">Deslogar aluno</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1103</span><span class="sj-requirement-name">Deslogar aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o usuário possa deslogar do seu perfil.</p></div>
@@ -70,14 +70,13 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP1</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a><br>Regra específica a confirmar.</p></div>
-<div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us03">US03</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a><br>Não se aplica regra de negócio específica.</p></div><div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us03">US03</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 1,17</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf1104">
-<summary><span class="sj-requirement-id">RF1104</span><span class="sj-requirement-name">Logar aluno</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1104</span><span class="sj-requirement-name">Logar aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que os alunos cadastrados se autentiquem por apelido e senha, identificando o perfil associado à conta autenticada.</p></div>
@@ -86,15 +85,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP1</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn15">RN15</a> · <a href="../regras_negocio/#rn24">RN24</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a><br><a href="../regras_negocio/#rn15">RN15</a> · <a href="../regras_negocio/#rn24">RN24</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us04">US04</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 1,67</p></div>
-<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1101">RF1101</a></p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1101">RF1101</a> · <a href="../requisitos/#rf4812">RF4812</a> (versão dos termos)</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf1105">
-<summary><span class="sj-requirement-id">RF1105</span><span class="sj-requirement-name">Logar treinador</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1105</span><span class="sj-requirement-name">Logar treinador</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador cadastrado se autentique por email e senha, identificando o perfil associado à conta autenticada.</p></div>
@@ -103,15 +102,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP1</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a><br><a href="../regras_negocio/#rn01">RN01</a> · <a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn15">RN15</a> · <a href="../regras_negocio/#rn24">RN24</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a><br><a href="../regras_negocio/#rn15">RN15</a> · <a href="../regras_negocio/#rn24">RN24</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us05">US05</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 1,67</p></div>
-<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1102">RF1102</a></p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1102">RF1102</a> · <a href="../requisitos/#rf4812">RF4812</a> (versão dos termos)</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf1106">
-<summary><span class="sj-requirement-id">RF1106</span><span class="sj-requirement-name">Excluir perfil do aluno</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1106</span><span class="sj-requirement-name">Excluir perfil do aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que apenas o treinador exclua perfis de alunos que não estão mais em acompanhamento. Com isso, os dados e registros do aluno são excluídos da aplicação.</p></div>
@@ -120,14 +119,14 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP1</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn05">RN05</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn05">RN05</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us06">US06</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,00</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf1107">
-<summary><span class="sj-requirement-id">RF1107</span><span class="sj-requirement-name">Editar informações do perfil do aluno</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1107</span><span class="sj-requirement-name">Editar informações do perfil do aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno edite seus dados pessoais por exemplo nome, sobrenome, apelido, contato, altura, peso, envergadura, foto de perfil e objetivos do aluno.</p></div>
@@ -136,15 +135,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP1</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn04">RN04</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn04">RN04</a> · <a href="../regras_negocio/#rn24">RN24</a> · <a href="../regras_negocio/#rn25">RN25</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us07">US07</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,25</p></div>
-<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1106">RF1106</a></p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1101">RF1101</a> · <a href="../requisitos/#rf4802">RF4802</a> · <a href="../requisitos/#rf4812">RF4812</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf1108">
-<summary><span class="sj-requirement-id">RF1108</span><span class="sj-requirement-name">Trocar senha</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1108</span><span class="sj-requirement-name">Trocar senha</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o usuário mude sua senha de autenticação.</p></div>
@@ -153,14 +152,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP1</a><br>Usuário</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn12">RN12</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn24">RN24</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us08">US08</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 1,83</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1104">RF1104</a> · <a href="../requisitos/#rf1105">RF1105</a> · <a href="../requisitos/#rf4812">RF4812</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf1109">
-<summary><span class="sj-requirement-id">RF1109</span><span class="sj-requirement-name">Editar informações do perfil do treinador</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Could Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1109</span><span class="sj-requirement-name">Editar informações do perfil do treinador</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Could Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite suas informações no perfil.</p></div>
@@ -169,41 +169,42 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP1</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn04">RN04</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn04">RN04</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us09">US09</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,10</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf1110">
-<summary><span class="sj-requirement-id">RF1110</span><span class="sj-requirement-name">Recuperar senha</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1110</span><span class="sj-requirement-name">Recuperar senha</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o usuário que esqueceu a senha solicite a redefinição por e-mail, por meio de link ou código temporário com prazo de validade, seguindo os critérios de senha do <a href="../requisitos/#rf1108">RF1108</a>.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o usuário que esqueceu a senha solicite a redefinição por e-mail, por meio de link temporário com prazo de validade, seguindo a política de senha da <a href="../regras_negocio/#rn24">RN24</a>.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us10" class="sj-story"><strong>US10</strong> Como usuário do sistema, quero recuperar minha senha caso eu esqueça, para continuar autenticando meu perfil e utilizando os recursos do sistema.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP1</a><br>Usuário</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn12">RN12</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn12">RN12</a> · <a href="../regras_negocio/#rn24">RN24</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us10">US10</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 4,02</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf1111">
-<summary><span class="sj-requirement-id">RF1111</span><span class="sj-requirement-name">Registrar histórico de lesões</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1111</span><span class="sj-requirement-name">Registrar histórico de lesões</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador registre o histórico de lesões do aluno.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
-<p id="us11" class="sj-story"><strong>US11</strong> Como treinador, quero editar o histórico de lesões, objetivos e dados de aptidão física no perfil dos meus alunos, para manter a avaliação clínica deles atualizada e segura.</p>
+<p id="us11" class="sj-story"><strong>US11</strong> Como treinador, quero registrar o histórico de lesões no perfil dos meus alunos, para manter a avaliação clínica deles atualizada e segura.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP1</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn04">RN04</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn04">RN04</a> · <a href="../regras_negocio/#rn28">RN28</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us11">US11</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,57</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1101">RF1101</a> · <a href="../requisitos/#rf4810">RF4810</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
@@ -216,7 +217,7 @@
 <p class="sj-catalog-group-lead">Reunir informações históricas de testes e treinos para apoiar a consulta da evolução individual dos alunos. <a href="../solucao/#23-caracteristicas-do-produto">Consultar origem na solução</a>.</p>
 
 <details class="sj-requirement" id="rf1212">
-<summary><span class="sj-requirement-id">RF1212</span><span class="sj-requirement-name">Consultar dificuldade</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1212</span><span class="sj-requirement-name">Consultar dificuldade</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte a qualquer momento as dificuldades dos respectivos treinos orientados.</p></div>
@@ -225,62 +226,66 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP2</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn08">RN08</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn08">RN08</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us12">US12</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,25</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1213">RF1213</a> · <a href="../requisitos/#rf2307">RF2307</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf1213">
-<summary><span class="sj-requirement-id">RF1213</span><span class="sj-requirement-name">Registrar dificuldade</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1213</span><span class="sj-requirement-name">Registrar dificuldade</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno registre o nível de dificuldade em uma escala de 1 a 5 que sentiu ao realizar o exercício.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno registre, em escala inteira de 1 a 5, o nível de dificuldade que sentiu ao realizar o exercício, enquanto o exercício e o treino não estiverem &quot;Concluído&quot;. Em nova tentativa após &quot;Corrigir/Refazer&quot;, o registro pode ser feito novamente.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us13" class="sj-story"><strong>US13</strong> Como aluno, quero registrar a dificuldade que senti na execução do exercício, para o treinador entender em quais momentos e cargas tive mais dificuldade.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP2</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn08">RN08</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn08">RN08</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us13">US13</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,50</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1215">RF1215</a> · <a href="../requisitos/#rf2307">RF2307</a> · <a href="../requisitos/#rf4809">RF4809</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf1214">
-<summary><span class="sj-requirement-id">RF1214</span><span class="sj-requirement-name">Editar dificuldade</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1214</span><span class="sj-requirement-name">Editar dificuldade</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno modifique o nível de dificuldade da escala de 1 a 5 que sentiu ao realizar o exercício, até o momento em que o treino passado não estiver como concluído para o aluno.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno modifique o nível de dificuldade (escala inteira de 1 a 5) que registrou para o exercício, enquanto o exercício e o treino não estiverem &quot;Concluído&quot;. Após a conclusão, o registro fica somente para leitura.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
-<p id="us14" class="sj-story"><strong>US14</strong> Como aluno, quero modificar a dificuldade que registrei enquanto o treino estiver vigente, para ser assertivo e corrigir avaliações precipitadas.</p>
+<p id="us14" class="sj-story"><strong>US14</strong> Como aluno, quero modificar a dificuldade que registrei enquanto o exercício e o treino não estiverem concluídos, para ser assertivo e corrigir avaliações precipitadas.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP2</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a> · <a href="../regras_negocio/#rn08">RN08</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a> · <a href="../regras_negocio/#rn08">RN08</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us14">US14</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,75</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1213">RF1213</a> · <a href="../requisitos/#rf1215">RF1215</a> · <a href="../requisitos/#rf2307">RF2307</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf1215">
-<summary><span class="sj-requirement-id">RF1215</span><span class="sj-requirement-name">Registrar conclusão de treino</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1215</span><span class="sj-requirement-name">Registrar conclusão de treino</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador registre a conclusão do treino de acordo com a análise presencial do treinador ou vídeo enviado pelo aluno, quando houver.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador, com base na análise presencial ou no vídeo enviado pelo aluno (quando houver), valide cada exercício marcado como &quot;Feito&quot; (&quot;Concluído&quot;) ou o devolva como &quot;Corrigir/Refazer&quot; com feedback, e registre a conclusão formal do treino (&quot;Concluído&quot;). Ao devolver um exercício, o treino retorna para &quot;Em andamento&quot; e o histórico das tentativas é preservado. Essas ações são exclusivas do treinador.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
-<p id="us15" class="sj-story"><strong>US15</strong> Como treinador, quero registrar conclusão dos treinos dos meus alunos para &quot;Concluído&quot;, para auditar e validar o progresso deles após analisar a execução.</p>
+<p id="us15" class="sj-story"><strong>US15</strong> Como treinador, quero validar ou devolver os exercícios dos meus alunos e registrar a conclusão dos treinos como &quot;Concluído&quot;, para auditar e validar o progresso deles após analisar a execução.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP2</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn06">RN06</a> · <a href="../regras_negocio/#rn07">RN07</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a> · <a href="../regras_negocio/#rn08">RN08</a> · <a href="../regras_negocio/#rn20">RN20</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us15">US15</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,17</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2306">RF2306</a> · <a href="../requisitos/#rf2307">RF2307</a> · <a href="../requisitos/#rf4812">RF4812</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf1216">
-<summary><span class="sj-requirement-id">RF1216</span><span class="sj-requirement-name">Registrar teste de aptidão física</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1216</span><span class="sj-requirement-name">Registrar teste de aptidão física</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador registre o teste de aptidão física do aluno para acompanhamento.</p></div>
@@ -289,14 +294,14 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP2</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn04">RN04</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn04">RN04</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us16">US16</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,67</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf1217">
-<summary><span class="sj-requirement-id">RF1217</span><span class="sj-requirement-name">Editar teste de aptidão física</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF1217</span><span class="sj-requirement-name">Editar teste de aptidão física</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite testes de aptidão física dos alunos.</p></div>
@@ -305,7 +310,7 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE1 - CP2</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn04">RN04</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn04">RN04</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us17">US17</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,08</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
@@ -320,7 +325,7 @@
 <p class="sj-catalog-group-lead">Apoiar o registro, a organização e a consulta do planejamento e dos treinos realizados pelos alunos. <a href="../solucao/#23-caracteristicas-do-produto">Consultar origem na solução</a>.</p>
 
 <details class="sj-requirement" id="rf2301">
-<summary><span class="sj-requirement-id">RF2301</span><span class="sj-requirement-name">Cadastrar planejamento de treino</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2301</span><span class="sj-requirement-name">Cadastrar planejamento de treino</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador registre o planejamento de treino de cada aluno.</p></div>
@@ -329,30 +334,32 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE 2 - CP3</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn06">RN06</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn06">RN06</a> · <a href="../regras_negocio/#rn27">RN27</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us18">US18</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,67</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1101">RF1101</a> · <a href="../requisitos/#rf4701">RF4701</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2302">
-<summary><span class="sj-requirement-id">RF2302</span><span class="sj-requirement-name">Editar planejamento de treino</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2302</span><span class="sj-requirement-name">Editar planejamento de treino</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite o planejamento de treino de cada aluno.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite o nome do planejamento vigente de cada aluno e remova treinos ainda não executados. Planejamentos que já foram para o histórico não podem ser editados.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
-<p id="us19" class="sj-story"><strong>US19</strong> Como treinador, quero modificar o planejamento de treino já cadastrado, para corrigir possíveis erros ou realizar ajustes de volume de exercícios.</p>
+<p id="us19" class="sj-story"><strong>US19</strong> Como treinador, quero editar o nome do planejamento vigente e remover treinos que ainda não foram executados, para corrigir erros e ajustar o volume de treinos do aluno.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE 2 - CP3</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn06">RN06</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn13">RN13</a> · <a href="../regras_negocio/#rn27">RN27</a> · <a href="../regras_negocio/#rn30">RN30</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us19">US19</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,75</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2301">RF2301</a> · <a href="../requisitos/#rf2307">RF2307</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2303">
-<summary><span class="sj-requirement-id">RF2303</span><span class="sj-requirement-name">Associar planejamento de treino a objetivo do aluno</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Could Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2303</span><span class="sj-requirement-name">Associar planejamento de treino a objetivo do aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Could Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador associe cada treino planejado aos respectivos objetivos do aluno.</p></div>
@@ -361,14 +368,14 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE 2 - CP3</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn04">RN04</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn04">RN04</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us20">US20</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,42</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2304">
-<summary><span class="sj-requirement-id">RF2304</span><span class="sj-requirement-name">Consultar histórico de planejamentos</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2304</span><span class="sj-requirement-name">Consultar histórico de planejamentos</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte o histórico dos planejamentos de treinos passados para cada aluno.</p></div>
@@ -377,14 +384,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE 2 - CP3</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn13">RN13</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a> · <a href="../regras_negocio/#rn13">RN13</a> · <a href="../regras_negocio/#rn27">RN27</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us21">US21</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 1,83</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2301">RF2301</a> · <a href="../requisitos/#rf2310">RF2310</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2305">
-<summary><span class="sj-requirement-id">RF2305</span><span class="sj-requirement-name">Comparar treinamentos</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Should Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2305</span><span class="sj-requirement-name">Comparar treinamentos</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador visualize um relatório comparativo entre os treinos planejados e os realizados por cada aluno, para que seja analisado os resultados do treinamento do aluno.</p></div>
@@ -393,30 +401,31 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE 2 - CP3</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us22">US22</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 3,08</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2306">
-<summary><span class="sj-requirement-id">RF2306</span><span class="sj-requirement-name">Consultar status de treino</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2306</span><span class="sj-requirement-name">Consultar status de treino</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador identifique o estado de cada treino planejado, como em andamento ou concluído.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador identifique o estado de cada treino planejado (&quot;Em andamento&quot;, &quot;Feito&quot; ou &quot;Concluído&quot;) e o estado de cada exercício (&quot;A fazer&quot;, &quot;Feito&quot;, &quot;Concluído&quot; ou &quot;Corrigir/Refazer&quot;).</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us23" class="sj-story"><strong>US23</strong> Como treinador, quero consultar o andamento e status do treino, para aprimorar o acompanhamento da execução diária de cada aluno.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE 2 - CP3</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us23">US23</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,50</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2307">RF2307</a> · <a href="../requisitos/#rf4812">RF4812</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2307">
-<summary><span class="sj-requirement-id">RF2307</span><span class="sj-requirement-name">Criar treino com exercícios</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2307</span><span class="sj-requirement-name">Criar treino com exercícios</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador crie um treino dentro de um planejamento, selecionando exercícios da biblioteca e definindo a organização da execução (como séries, repetições ou duração).</p></div>
@@ -425,14 +434,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE2 - CP3</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn06">RN06</a> · <a href="../regras_negocio/#rn14">RN14</a> · <a href="../regras_negocio/#rn23">RN23</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn06">RN06</a> · <a href="../regras_negocio/#rn07">RN07</a> · <a href="../regras_negocio/#rn14">RN14</a> · <a href="../regras_negocio/#rn23">RN23</a> · <a href="../regras_negocio/#rn27">RN27</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us24">US24</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 3,00</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2301">RF2301</a> · <a href="../requisitos/#rf2413">RF2413</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2308">
-<summary><span class="sj-requirement-id">RF2308</span><span class="sj-requirement-name">Editar treino</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2308</span><span class="sj-requirement-name">Editar treino</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador altere os exercícios e as informações de um treino já criado.</p></div>
@@ -441,14 +451,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE2 - CP3</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn06">RN06</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn06">RN06</a> · <a href="../regras_negocio/#rn07">RN07</a> · <a href="../regras_negocio/#rn13">RN13</a> · <a href="../regras_negocio/#rn23">RN23</a> · <a href="../regras_negocio/#rn27">RN27</a> · <a href="../regras_negocio/#rn29">RN29</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us25">US25</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,73</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2307">RF2307</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2309">
-<summary><span class="sj-requirement-id">RF2309</span><span class="sj-requirement-name">Excluir planejamento</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2309</span><span class="sj-requirement-name">Excluir planejamento</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador exclua um planejamento de treinamento de um aluno, mantendo o registro dos treinos já realizados.</p></div>
@@ -457,14 +468,14 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE2 - CP3</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn13">RN13</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn13">RN13</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us26">US26</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 1,73</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2310">
-<summary><span class="sj-requirement-id">RF2310</span><span class="sj-requirement-name">Consultar planejamento de aluno acompanhado</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2310</span><span class="sj-requirement-name">Consultar planejamento de aluno acompanhado</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte o planejamento de treinos vigente de cada aluno sob seu acompanhamento.</p></div>
@@ -473,14 +484,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE2 - CP3</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a> · <a href="../regras_negocio/#rn27">RN27</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us27">US27</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 1,67</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2301">RF2301</a> · <a href="../requisitos/#rf4701">RF4701</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2311">
-<summary><span class="sj-requirement-id">RF2311</span><span class="sj-requirement-name">Consultar histórico de treinos de aluno acompanhado</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2311</span><span class="sj-requirement-name">Consultar histórico de treinos de aluno acompanhado</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte o histórico de treinos realizados pelos alunos sob seu acompanhamento.</p></div>
@@ -489,25 +501,27 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE2 - CP3</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn13">RN13</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a> · <a href="../regras_negocio/#rn08">RN08</a> · <a href="../regras_negocio/#rn13">RN13</a> · <a href="../regras_negocio/#rn21">RN21</a> · <a href="../regras_negocio/#rn23">RN23</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us28">US28</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 3,55</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2307">RF2307</a> · <a href="../requisitos/#rf4810">RF4810</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2312">
-<summary><span class="sj-requirement-id">RF2312</span><span class="sj-requirement-name">Registrar status do treino</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2312</span><span class="sj-requirement-name">Registrar status do treino</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno registre o status do treino indicando como &quot;Feito&quot;. Enquanto não estiver &quot;Feito&quot;, constará como &quot;Em andamento&quot;. A conclusão formal (&quot;Concluído&quot;) é registrada pelo treinador.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno registre como &quot;Feito&quot; cada exercício que executou (sem exigir vídeo) e, quando todos estiverem &quot;Feito&quot; ou &quot;Concluído&quot;, o treino. Enquanto isso não ocorrer, o treino consta como &quot;Em andamento&quot;. A validação (&quot;Concluído&quot;) e a devolução (&quot;Corrigir/Refazer&quot;) são registradas exclusivamente pelo treinador.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us29" class="sj-story"><strong>US29</strong> Como aluno, quero marcar um treino como feito, para que o treinador acompanhe meu progresso e valide a conclusão.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE2 - CP3</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p>RNF a confirmar.<br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn06">RN06</a> · <a href="../regras_negocio/#rn07">RN07</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us29">US29</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,18</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2307">RF2307</a> · <a href="../requisitos/#rf4809">RF4809</a> · <a href="../requisitos/#rf4812">RF4812</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
@@ -520,23 +534,23 @@
 <p class="sj-catalog-group-lead">Organizar exercícios por objetivos e fundamentos, incluindo orientações, erros comuns e materiais demonstrativos. <a href="../solucao/#23-caracteristicas-do-produto">Consultar origem na solução</a>.</p>
 
 <details class="sj-requirement" id="rf2413">
-<summary><span class="sj-requirement-id">RF2413</span><span class="sj-requirement-name">Cadastrar exercício</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2413</span><span class="sj-requirement-name">Cadastrar exercício</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador cadastre um exercício na biblioteca de exercícios informando o nome, objetivo do exercício, fundamento (obrigatórios) e orientações para sua execução (opcional).</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador cadastre um exercício na biblioteca informando nome, objetivo e fundamento (obrigatórios), orientações para execução (opcionais) e, se desejar, uma URL válida de vídeo-base associada ao exercício.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us30" class="sj-story"><strong>US30</strong> Como treinador, quero cadastrar um exercício na biblioteca, para usá-los para montar os treinos.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE 2 - CP4</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf12">RNF12</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn14">RN14</a> · <a href="../regras_negocio/#rn22">RN22</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn14">RN14</a> · <a href="../regras_negocio/#rn22">RN22</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us30">US30</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 1,75</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2414">
-<summary><span class="sj-requirement-id">RF2414</span><span class="sj-requirement-name">Filtrar exercícios por fundamento</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Could Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2414</span><span class="sj-requirement-name">Filtrar exercícios por fundamento</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Could Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador filtre os exercícios da biblioteca de acordo com o fundamento esportivo associado.</p></div>
@@ -545,14 +559,14 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE 2 - CP4</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf12">RNF12</a><br><a href="../regras_negocio/#rn14">RN14</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn14">RN14</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us31">US31</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 1,92</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2415">
-<summary><span class="sj-requirement-id">RF2415</span><span class="sj-requirement-name">Associar exercício ao objetivo do treino</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2415</span><span class="sj-requirement-name">Associar exercício ao objetivo do treino</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador associe um exercício a um ou mais objetivos de treinamento.</p></div>
@@ -561,14 +575,14 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE 2 - CP4</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf12">RNF12</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn14">RN14</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf11">RNF11</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn14">RN14</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us32">US32</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 3,08</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2416">
-<summary><span class="sj-requirement-id">RF2416</span><span class="sj-requirement-name">Associar erros e orientações</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2416</span><span class="sj-requirement-name">Associar erros e orientações</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador associe erros comuns e respectivas orientações corretivas aos exercícios cadastrados.</p></div>
@@ -577,14 +591,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE 2 - CP4</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn14">RN14</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn14">RN14</a> · <a href="../regras_negocio/#rn23">RN23</a> · <a href="../regras_negocio/#rn31">RN31</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us33">US33</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 3,00</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2419">RF2419</a> · <a href="../requisitos/#rf2420">RF2420</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2417">
-<summary><span class="sj-requirement-id">RF2417</span><span class="sj-requirement-name">Linkar thumbnail de vídeo base</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Could Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2417</span><span class="sj-requirement-name">Linkar thumbnail de vídeo base</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Could Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador faça o upload de uma imagem em miniatura (<em>thumbnail</em>) personalizada para o vídeo base do exercício ou, caso não seja enviada, deve gerar e exibir uma miniatura automaticamente a partir de um <em>frame</em> do arquivo de vídeo cadastrado.</p></div>
@@ -600,23 +615,24 @@
 </div></details>
 
 <details class="sj-requirement" id="rf2418">
-<summary><span class="sj-requirement-id">RF2418</span><span class="sj-requirement-name">Cadastrar informações complementares do vídeo base</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2418</span><span class="sj-requirement-name">Cadastrar informações complementares do vídeo base</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve disponibilizar campos de texto para que o treinador cadastre um título e uma descrição breve associados a cada vídeo base da biblioteca, permitindo que alunos e treinadores visualizem essas informações durante a consulta.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve disponibilizar campos opcionais e independentes para que o treinador cadastre um título e uma descrição breve associados ao vídeo-base de um exercício. Essas informações podem ser preenchidas, alteradas ou deixadas vazias independentemente da existência de uma URL de vídeo-base. Os dados cadastrados devem ser exibidos ao treinador durante a consulta do exercício e ao aluno quando o exercício estiver prescrito em seu treino.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
-<p id="us35" class="sj-story"><strong>US35</strong> Como treinador, quero cadastrar título e/ou descrições detalhadas nos vídeos base do exercício, para que o aluno entenda completamente a forma e a execução correta.</p>
+<p id="us35" class="sj-story"><strong>US35</strong> Como treinador, quero cadastrar um título e/ou uma descrição para o vídeo-base de um exercício, para fornecer informações complementares sobre sua execução.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE2 - CP4</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn14">RN14</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn14">RN14</a> · <a href="../regras_negocio/#rn22">RN22</a> · <a href="../regras_negocio/#rn23">RN23</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us35">US35</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,00</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2413">RF2413</a> · <a href="../requisitos/#rf2421">RF2421</a> · <a href="../requisitos/#rf2307">RF2307</a> (exibição ao aluno)</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2419">
-<summary><span class="sj-requirement-id">RF2419</span><span class="sj-requirement-name">Documentar erros e orientações</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2419</span><span class="sj-requirement-name">Documentar erros e orientações</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador documente os erros comuns dos exercícios e orientações sobre eles.</p></div>
@@ -625,14 +641,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE2 - CP4</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn14">RN14</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn14">RN14</a> · <a href="../regras_negocio/#rn22">RN22</a> · <a href="../regras_negocio/#rn23">RN23</a> · <a href="../regras_negocio/#rn31">RN31</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us36">US36</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,73</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2413">RF2413</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2420">
-<summary><span class="sj-requirement-id">RF2420</span><span class="sj-requirement-name">Editar erros e orientações</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2420</span><span class="sj-requirement-name">Editar erros e orientações</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite os erros comuns dos exercícios e orientações sobre eles.</p></div>
@@ -641,23 +658,24 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE2 - CP4</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn14">RN14</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn14">RN14</a> · <a href="../regras_negocio/#rn22">RN22</a> · <a href="../regras_negocio/#rn23">RN23</a> · <a href="../regras_negocio/#rn31">RN31</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us37">US37</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,00</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2413">RF2413</a> · <a href="../requisitos/#rf2419">RF2419</a> · <a href="../requisitos/#rf2307">RF2307</a> (treinos já prescritos)</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2421">
-<summary><span class="sj-requirement-id">RF2421</span><span class="sj-requirement-name">Consultar exercício da biblioteca</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2421</span><span class="sj-requirement-name">Consultar exercício da biblioteca</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte os detalhes de um exercício da biblioteca: nome, objetivo do exercício, fundamento, orientações, erros comuns e vídeo base, se possuir.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte os detalhes de um exercício da biblioteca: nome, objetivo, fundamento, orientações, erros comuns e, quando disponíveis, URL, título e descrição do vídeo-base.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us38" class="sj-story"><strong>US38</strong> Como treinador, quero consultar os detalhes de um exercício da biblioteca, para revisar suas especificações técnicas e orientações.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE2 - CP4</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf12">RNF12</a><br><a href="../regras_negocio/#rn14">RN14</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn14">RN14</a> · <a href="../regras_negocio/#rn22">RN22</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us38">US38</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,52</p></div>
 <div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2413">RF2413</a></p></div>
@@ -665,24 +683,24 @@
 </div></details>
 
 <details class="sj-requirement" id="rf2422">
-<summary><span class="sj-requirement-id">RF2422</span><span class="sj-requirement-name">Editar exercício</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2422</span><span class="sj-requirement-name">Editar exercício</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
-<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite as informações de um exercício cadastrado na biblioteca. Treinos já prescritos mantêm a versão do exercício vigente no momento da prescrição.</p></div>
+<div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite as informações de um exercício cadastrado na biblioteca, incluindo a URL do vídeo-base, possibilitando substituí-la ou removê-la. Treinos já prescritos mantêm a versão do exercício vigente no momento da prescrição.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
 <p id="us39" class="sj-story"><strong>US39</strong> Como treinador, quero editar as informações de um exercício cadastrado na biblioteca, para corrigir eventuais erros ou atualizar seus dados.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE2 - CP4</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn14">RN14</a> · <a href="../regras_negocio/#rn22">RN22</a> · <a href="../regras_negocio/#rn23">RN23</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn14">RN14</a> · <a href="../regras_negocio/#rn22">RN22</a> · <a href="../regras_negocio/#rn23">RN23</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us39">US39</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,37</p></div>
-<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2413">RF2413</a></p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2413">RF2413</a> · <a href="../requisitos/#rf2307">RF2307</a> (treinos já prescritos)</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2423">
-<summary><span class="sj-requirement-id">RF2423</span><span class="sj-requirement-name">Excluir exercício</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2423</span><span class="sj-requirement-name">Excluir exercício</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador exclua um exercício da biblioteca, preservando a integridade dos treinos e planejamentos que já o utilizaram.</p></div>
@@ -691,14 +709,14 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE2 - CP4</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p>RNF a confirmar.<br><a href="../regras_negocio/#rn13">RN13</a> · <a href="../regras_negocio/#rn14">RN14</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf11">RNF11</a> · <a href="../requisitos_nao_funcionais/#rnf17">RNF17</a><br><a href="../regras_negocio/#rn13">RN13</a> · <a href="../regras_negocio/#rn14">RN14</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us40">US40</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,13</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf2424">
-<summary><span class="sj-requirement-id">RF2424</span><span class="sj-requirement-name">Pesquisar exercício por nome</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF2424</span><span class="sj-requirement-name">Pesquisar exercício por nome</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador pesquise exercícios da biblioteca pelo nome.</p></div>
@@ -707,9 +725,10 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE2 - CP4</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf12">RNF12</a><br><a href="../regras_negocio/#rn14">RN14</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn14">RN14</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us41">US41</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 3,27</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2413">RF2413</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
@@ -722,7 +741,7 @@
 <p class="sj-catalog-group-lead">Permitir que o aluno envie, de forma opcional, um vídeo relacionado à execução de um exercício. <a href="../solucao/#23-caracteristicas-do-produto">Consultar origem na solução</a>.</p>
 
 <details class="sj-requirement" id="rf3501">
-<summary><span class="sj-requirement-id">RF3501</span><span class="sj-requirement-name">Enviar vídeo de execução</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF3501</span><span class="sj-requirement-name">Enviar vídeo de execução</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno adicione um vídeo do dispositivo e o envie vinculado a um exercício específico do seu treino.</p></div>
@@ -731,14 +750,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE3 - CP5</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf06">RNF06</a> · <a href="../requisitos_nao_funcionais/#rnf07">RNF07</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf13">RNF13</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a> · <a href="../requisitos_nao_funcionais/#rnf16">RNF16</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn06">RN06</a> · <a href="../regras_negocio/#rn09">RN09</a> · <a href="../regras_negocio/#rn16">RN16</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf06">RNF06</a> · <a href="../requisitos_nao_funcionais/#rnf07">RNF07</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf12">RNF12</a> · <a href="../requisitos_nao_funcionais/#rnf13">RNF13</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a> · <a href="../regras_negocio/#rn09">RN09</a> · <a href="../regras_negocio/#rn10">RN10</a> · <a href="../regras_negocio/#rn16">RN16</a> · <a href="../regras_negocio/#rn32">RN32</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us42">US42</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 3,75</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2307">RF2307</a> · <a href="../requisitos/#rf4809">RF4809</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf3502">
-<summary><span class="sj-requirement-id">RF3502</span><span class="sj-requirement-name">Substituir vídeo enviado</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF3502</span><span class="sj-requirement-name">Substituir vídeo enviado</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno substitua o vídeo vinculado a um exercício, desde que o treinador ainda não tenha registrado feedback sobre ele.</p></div>
@@ -747,7 +767,7 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE3 - CP5</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf06">RNF06</a> · <a href="../requisitos_nao_funcionais/#rnf07">RNF07</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf13">RNF13</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a> · <a href="../requisitos_nao_funcionais/#rnf16">RNF16</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn09">RN09</a> · <a href="../regras_negocio/#rn10">RN10</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf06">RNF06</a> · <a href="../requisitos_nao_funcionais/#rnf07">RNF07</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf12">RNF12</a> · <a href="../requisitos_nao_funcionais/#rnf13">RNF13</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn09">RN09</a> · <a href="../regras_negocio/#rn10">RN10</a> · <a href="../regras_negocio/#rn32">RN32</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us43">US43</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 3,75</p></div>
 <div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3501">RF3501</a></p></div>
@@ -755,7 +775,7 @@
 </div></details>
 
 <details class="sj-requirement" id="rf3503">
-<summary><span class="sj-requirement-id">RF3503</span><span class="sj-requirement-name">Excluir vídeo enviado</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF3503</span><span class="sj-requirement-name">Excluir vídeo enviado</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno exclua um vídeo já enviado, desde que o treinador ainda não tenha registrado feedback sobre ele.</p></div>
@@ -764,7 +784,7 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE3 - CP5</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf13">RNF13</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn10">RN10</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf12">RNF12</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn10">RN10</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us44">US44</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,42</p></div>
 <div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3501">RF3501</a></p></div>
@@ -780,7 +800,7 @@
 <p class="sj-catalog-group-lead">Permitir que o treinador e o aluno registrem feedbacks privados vinculados ao vídeo e ao exercício do treino. <a href="../solucao/#23-caracteristicas-do-produto">Consultar origem na solução</a>.</p>
 
 <details class="sj-requirement" id="rf3604">
-<summary><span class="sj-requirement-id">RF3604</span><span class="sj-requirement-name">Registrar feedback</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF3604</span><span class="sj-requirement-name">Registrar feedback</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador registre um feedback textual vinculado ao vídeo e ao exercício enviado por um aluno sob seu acompanhamento.</p></div>
@@ -789,14 +809,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE3 - CP6</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn10">RN10</a> · <a href="../regras_negocio/#rn11">RN11</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a> · <a href="../regras_negocio/#rn10">RN10</a> · <a href="../regras_negocio/#rn11">RN11</a> · <a href="../regras_negocio/#rn32">RN32</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us45">US45</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,67</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3501">RF3501</a> · <a href="../requisitos/#rf4805">RF4805</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf3605">
-<summary><span class="sj-requirement-id">RF3605</span><span class="sj-requirement-name">Editar feedback</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF3605</span><span class="sj-requirement-name">Editar feedback</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador edite um feedback que ele mesmo registrou anteriormente.</p></div>
@@ -805,15 +826,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE3 - CP6</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn11">RN11</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn11">RN11</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us46">US46</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,67</p></div>
-<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3604">RF3604</a></p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3604">RF3604</a> · <a href="../requisitos/#rf3607">RF3607</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf3606">
-<summary><span class="sj-requirement-id">RF3606</span><span class="sj-requirement-name">Excluir feedback</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF3606</span><span class="sj-requirement-name">Excluir feedback</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador exclua um feedback que ele mesmo registrou anteriormente.</p></div>
@@ -822,7 +843,7 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE3 - CP6</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn11">RN11</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn11">RN11</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us47">US47</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,17</p></div>
 <div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3604">RF3604</a></p></div>
@@ -830,7 +851,7 @@
 </div></details>
 
 <details class="sj-requirement" id="rf3607">
-<summary><span class="sj-requirement-id">RF3607</span><span class="sj-requirement-name">Notificar aluno sobre feedback</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF3607</span><span class="sj-requirement-name">Notificar aluno sobre feedback</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve notificar o aluno quando um feedback for registrado ou editado pelo treinador para um vídeo enviado por ele.</p></div>
@@ -839,15 +860,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE3 - CP6</a><br>Sistema</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us48">US48</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 3,00</p></div>
-<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3604">RF3604</a></p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3604">RF3604</a> · <a href="../requisitos/#rf3605">RF3605</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf3608">
-<summary><span class="sj-requirement-id">RF3608</span><span class="sj-requirement-name">Registrar feedback do aluno</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF3608</span><span class="sj-requirement-name">Registrar feedback do aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno autenticado registre um feedback em texto livre ligado a um exercício do seu treino, para relatar ao treinador percepções, dúvidas ou desconfortos sentidos na execução. Só o próprio aluno e o treinador podem ver esse feedback.</p></div>
@@ -856,32 +877,32 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE3 - CP6</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn17">RN17</a> · <a href="../regras_negocio/#rn18">RN18</a> · <a href="../regras_negocio/#rn19">RN19</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn17">RN17</a> · <a href="../regras_negocio/#rn18">RN18</a> · <a href="../regras_negocio/#rn19">RN19</a> · <a href="../regras_negocio/#rn20">RN20</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us49">US49</a></p></div>
-<div><p class="sj-record-label">Recorte</p><p>CT a registrar</p></div>
-<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2307">RF2307</a></p></div>
+<div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,37</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2307">RF2307</a> · <a href="../requisitos/#rf4809">RF4809</a> · <a href="../requisitos/#rf1215">RF1215</a> · <a href="../requisitos/#rf4812">RF4812</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf3609">
-<summary><span class="sj-requirement-id">RF3609</span><span class="sj-requirement-name">Editar feedback do aluno</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF3609</span><span class="sj-requirement-name">Editar feedback do aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno autenticado edite um feedback que ele mesmo registrou, enquanto o treino ligado a esse feedback não estiver com o estado &quot;Concluído&quot;.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
-<p id="us50" class="sj-story"><strong>US50</strong> Como aluno, quero editar o feedback que registrei num exercício enquanto o treino não estiver concluído, para corrigir ou completar o que relatei ao treinador.</p>
+<p id="us50" class="sj-story"><strong>US50</strong> Como aluno, quero editar o feedback que registrei num exercício enquanto o exercício e o treino não estiverem concluídos, para corrigir ou completar o que relatei ao treinador.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE3 - CP6</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf15">RNF15</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn19">RN19</a> · <a href="../regras_negocio/#rn20">RN20</a> · <a href="../regras_negocio/#rn21">RN21</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf14">RNF14</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn19">RN19</a> · <a href="../regras_negocio/#rn20">RN20</a> · <a href="../regras_negocio/#rn21">RN21</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us50">US50</a></p></div>
-<div><p class="sj-record-label">Recorte</p><p>CT a registrar</p></div>
-<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3608">RF3608</a></p></div>
+<div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,00</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3608">RF3608</a> · <a href="../requisitos/#rf1215">RF1215</a> · <a href="../requisitos/#rf4812">RF4812</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf3610">
-<summary><span class="sj-requirement-id">RF3610</span><span class="sj-requirement-name">Consultar feedback do aluno</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF3610</span><span class="sj-requirement-name">Consultar feedback do aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador autenticado consulte, somente para leitura, os feedbacks que os alunos da sua carteira escreveram, ligados aos respectivos exercícios e treinos.</p></div>
@@ -890,10 +911,10 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE3 - CP6</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn18">RN18</a> · <a href="../regras_negocio/#rn20">RN20</a> · <a href="../regras_negocio/#rn21">RN21</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn18">RN18</a> · <a href="../regras_negocio/#rn20">RN20</a> · <a href="../regras_negocio/#rn21">RN21</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us51">US51</a></p></div>
-<div><p class="sj-record-label">Recorte</p><p>CT a registrar</p></div>
-<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3608">RF3608</a></p></div>
+<div><p class="sj-record-label">Recorte</p><p>CT registrado: 1,60</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3608">RF3608</a> · <a href="../requisitos/#rf3609">RF3609</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
@@ -906,7 +927,7 @@
 <p class="sj-catalog-group-lead">Diferenciar os acessos e permissões entre treinador e aluno. <a href="../solucao/#23-caracteristicas-do-produto">Consultar origem na solução</a>.</p>
 
 <details class="sj-requirement" id="rf4701">
-<summary><span class="sj-requirement-id">RF4701</span><span class="sj-requirement-name">Consultar alunos acompanhados</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF4701</span><span class="sj-requirement-name">Consultar alunos acompanhados</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte a lista dos alunos em acompanhamento.</p></div>
@@ -915,7 +936,7 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE4 - CP7</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn02">RN02</a> · <a href="../regras_negocio/#rn03">RN03</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us52">US52</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,42</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
@@ -930,7 +951,7 @@
 <p class="sj-catalog-group-lead">Restringir o acesso aos dados, vídeos e feedbacks individuais de cada aluno. <a href="../solucao/#23-caracteristicas-do-produto">Consultar origem na solução</a>.</p>
 
 <details class="sj-requirement" id="rf4802">
-<summary><span class="sj-requirement-id">RF4802</span><span class="sj-requirement-name">Consultar próprios dados cadastrais</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF4802</span><span class="sj-requirement-name">Consultar próprios dados cadastrais</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno autenticado consulte seus próprios dados cadastrais, sem acessar os dados cadastrais de outro aluno.</p></div>
@@ -939,14 +960,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE4 - CP8</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn25">RN25</a> · <a href="../regras_negocio/#rn26">RN26</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us53">US53</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 1,83</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1101">RF1101</a> · <a href="../requisitos/#rf1104">RF1104</a> · <a href="../requisitos/#rf4812">RF4812</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf4803">
-<summary><span class="sj-requirement-id">RF4803</span><span class="sj-requirement-name">Consultar próprios testes de aptidão física</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF4803</span><span class="sj-requirement-name">Consultar próprios testes de aptidão física</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno autenticado consulte os testes de aptidão física associados à sua conta, sem acessar os testes de outros alunos.</p></div>
@@ -955,14 +977,14 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE4 - CP8</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us54">US54</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 1,75</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf4804">
-<summary><span class="sj-requirement-id">RF4804</span><span class="sj-requirement-name">Consultar próprios vídeos enviados</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF4804</span><span class="sj-requirement-name">Consultar próprios vídeos enviados</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno consulte os vídeos de execução que enviou, vinculados aos respectivos exercícios, sem acessar vídeos enviados por outros alunos.</p></div>
@@ -971,14 +993,14 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE4 - CP8</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a> · <a href="../requisitos_nao_funcionais/#rnf13">RNF13</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf12">RNF12</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us55">US55</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,67</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf4805">
-<summary><span class="sj-requirement-id">RF4805</span><span class="sj-requirement-name">Consultar vídeos de alunos</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF4805</span><span class="sj-requirement-name">Consultar vídeos de alunos</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte os vídeos de execução enviados pelos alunos, no contexto dos respectivos exercícios.</p></div>
@@ -987,14 +1009,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE4 - CP8</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a> · <a href="../requisitos_nao_funcionais/#rnf13">RNF13</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf06">RNF06</a> · <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf12">RNF12</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn32">RN32</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us56">US56</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,75</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3501">RF3501</a> · <a href="../requisitos/#rf4804">RF4804</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf4806">
-<summary><span class="sj-requirement-id">RF4806</span><span class="sj-requirement-name">Consultar feedback recebido</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF4806</span><span class="sj-requirement-name">Consultar feedback recebido</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno consulte os feedbacks individuais registrados pelo treinador para seus vídeos e exercícios, mantendo a associação ao conteúdo avaliado e sem acessar feedbacks destinados a outros alunos.</p></div>
@@ -1003,14 +1026,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE4 - CP8</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn11">RN11</a> · <a href="../regras_negocio/#rn32">RN32</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us57">US57</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,67</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf3501">RF3501</a> · <a href="../requisitos/#rf4804">RF4804</a> · <a href="../requisitos/#rf3604">RF3604</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf4807">
-<summary><span class="sj-requirement-id">RF4807</span><span class="sj-requirement-name">Consultar próprio histórico de treinos</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF4807</span><span class="sj-requirement-name">Consultar próprio histórico de treinos</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno consulte seu histórico de treinos, sem acessar o histórico de outros alunos.</p></div>
@@ -1019,14 +1043,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE4 - CP8</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn13">RN13</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn07">RN07</a> · <a href="../regras_negocio/#rn08">RN08</a> · <a href="../regras_negocio/#rn13">RN13</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us58">US58</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,58</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2307">RF2307</a> · <a href="../requisitos/#rf1213">RF1213</a> · <a href="../requisitos/#rf3604">RF3604</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf4808">
-<summary><span class="sj-requirement-id">RF4808</span><span class="sj-requirement-name">Consultar próprios objetivos do aluno</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF4808</span><span class="sj-requirement-name">Consultar próprios objetivos do aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno consulte os objetivos registrados para ele, sem acessar os objetivos de outros alunos.</p></div>
@@ -1035,30 +1060,32 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE4 - CP8</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn04">RN04</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn04">RN04</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us59">US59</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,42</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1101">RF1101</a> · <a href="../requisitos/#rf1107">RF1107</a> · <a href="../requisitos/#rf4802">RF4802</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf4809">
-<summary><span class="sj-requirement-id">RF4809</span><span class="sj-requirement-name">Consultar próprio planejamento de treinos</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF4809</span><span class="sj-requirement-name">Consultar próprio planejamento de treinos</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Should Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno consulte os treinos planejados para ele, sem acessar o planejamento de outros alunos.</p></div>
 <div class="sj-record-full"><p class="sj-record-label">Descrição da história de usuário</p>
-<p id="us60" class="sj-story"><strong>US60</strong> Como aluno, quero consultar exclusivamente o meu próprio planejamento de treino diário/semanal, para entender a organização e a sequência dos exercícios prescritos.</p>
+<p id="us60" class="sj-story"><strong>US60</strong> Como aluno, quero consultar exclusivamente o meu planejamento de treinos vigente, para entender a organização e a sequência dos exercícios prescritos.</p>
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE4 - CP8</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn06">RN06</a> · <a href="../regras_negocio/#rn07">RN07</a> · <a href="../regras_negocio/#rn14">RN14</a> · <a href="../regras_negocio/#rn15">RN15</a> · <a href="../regras_negocio/#rn23">RN23</a> · <a href="../regras_negocio/#rn27">RN27</a> · <a href="../regras_negocio/#rn31">RN31</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us60">US60</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,33</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf2301">RF2301</a> · <a href="../requisitos/#rf2307">RF2307</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf4810">
-<summary><span class="sj-requirement-id">RF4810</span><span class="sj-requirement-name">Consultar perfil de aluno acompanhado</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF4810</span><span class="sj-requirement-name">Consultar perfil de aluno acompanhado</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte as informações de perfil de um aluno em acompanhamento.</p></div>
@@ -1067,14 +1094,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE4 - CP8</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a> · <a href="../regras_negocio/#rn04">RN04</a> · <a href="../regras_negocio/#rn25">RN25</a> · <a href="../regras_negocio/#rn26">RN26</a> · <a href="../regras_negocio/#rn28">RN28</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us61">US61</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,42</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1101">RF1101</a> · <a href="../requisitos/#rf4701">RF4701</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf4811">
-<summary><span class="sj-requirement-id">RF4811</span><span class="sj-requirement-name">Consultar resultados de testes físicos de aluno</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Could Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF4811</span><span class="sj-requirement-name">Consultar resultados de testes físicos de aluno</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Could Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o treinador consulte os resultados de testes de aptidão física dos alunos sob seu acompanhamento.</p></div>
@@ -1083,14 +1111,14 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE4 - CP8</a><br>Treinador</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a> · <a href="../requisitos_nao_funcionais/#rnf11">RNF11</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf10">RNF10</a><br><a href="../regras_negocio/#rn03">RN03</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us62">US62</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,25</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf4812">
-<summary><span class="sj-requirement-id">RF4812</span><span class="sj-requirement-name">Aceitar termos de uso e política de privacidade</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF4812</span><span class="sj-requirement-name">Aceitar termos de uso e política de privacidade</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve exigir que o usuário aceite os termos de uso e a política de privacidade no cadastro ou no primeiro acesso, registrando a data e a versão aceitas.</p></div>
@@ -1099,14 +1127,14 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE4 - CP8</a><br>Usuário</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf17">RNF17</a><br><a href="../regras_negocio/#rn15">RN15</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf16">RNF16</a><br><a href="../regras_negocio/#rn05">RN05</a> · <a href="../regras_negocio/#rn15">RN15</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us63">US63</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 2,42</p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf4813">
-<summary><span class="sj-requirement-id">RF4813</span><span class="sj-requirement-name">Solicitar exclusão dos próprios dados</span><span class="sj-requirement-tags"><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF4813</span><span class="sj-requirement-name">Solicitar exclusão dos próprios dados</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-validada">Validada</span><span class="sj-tag sj-tag-mvp">MVP</span><span class="sj-tag">Must Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir que o aluno solicite a exclusão de sua conta e de seus dados pessoais, vídeos e feedbacks, conforme os direitos do titular previstos na LGPD (art. 18).</p></div>
@@ -1115,14 +1143,15 @@
 </div>
 
 <div><p class="sj-record-label">Origem e perfis</p><p><a href="../solucao/#22-objetivos-especificos-oe-do-produto">OE4 - CP8</a><br>Aluno</p></div>
-<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a><br><a href="../regras_negocio/#rn05">RN05</a> · <a href="../regras_negocio/#rn21">RN21</a></p></div>
+<div><p class="sj-record-label">Condições relacionadas</p><p><a href="../requisitos_nao_funcionais/#rnf05">RNF05</a> · <a href="../requisitos_nao_funcionais/#rnf08">RNF08</a> · <a href="../requisitos_nao_funcionais/#rnf09">RNF09</a> · <a href="../requisitos_nao_funcionais/#rnf12">RNF12</a><br><a href="../regras_negocio/#rn05">RN05</a> · <a href="../regras_negocio/#rn15">RN15</a> · <a href="../regras_negocio/#rn16">RN16</a> · <a href="../regras_negocio/#rn21">RN21</a></p></div>
 <div class="sj-record-full"><p class="sj-record-label">Critérios de aceitação</p><p><a href="../criterios_aceitacao/#ca-us64">US64</a></p></div>
 <div><p class="sj-record-label">Recorte</p><p>CT registrado: 3,37</p></div>
+<div><p class="sj-record-label">Dependências</p><p>Depende de: <a href="../requisitos/#rf1101">RF1101</a> · <a href="../requisitos/#rf1104">RF1104</a> · <a href="../requisitos/#rf4812">RF4812</a></p></div>
 <div class="sj-record-full sj-record-return"><a href="#guia-do-catalogo">Voltar ao índice de características ↑</a></div>
 </div></details>
 
 <details class="sj-requirement" id="rf4814">
-<summary><span class="sj-requirement-id">RF4814</span><span class="sj-requirement-name">Registrar consentimento de responsável por aluno menor</span><span class="sj-requirement-tags"><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
+<summary><span class="sj-requirement-id">RF4814</span><span class="sj-requirement-name">Registrar consentimento de responsável por aluno menor</span><span class="sj-requirement-tags"><span class="sj-tag-status sj-tag-fora">Fora do escopo</span><span class="sj-tag">Posterior</span><span class="sj-tag">Won&#x27;t Have</span></span></summary>
 
 <div class="sj-requirement-body">
 <div class="sj-record-full"><p class="sj-record-label">Descrição do requisito</p><p>O sistema deve permitir registrar o consentimento do responsável legal quando o aluno for menor de 18 anos, conforme o art. 14 da LGPD. Aplicável se houver alunos menores de idade.</p></div>
