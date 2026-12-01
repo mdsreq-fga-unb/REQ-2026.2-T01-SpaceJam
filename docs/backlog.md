@@ -8,7 +8,7 @@ Este documento organiza a **sequência de execução por iteração, dependênci
 
 ---
 
-## 10.1 Visão Geral de Prontidão e Resolução de Conflitos
+## 10.1 Artefatos de Acompanhamento e Visão Geral de Prontidão
 
 Os **65 requisitos funcionais** do catálogo ([US01](criterios_aceitacao.md#ca-us01) a [US65](criterios_aceitacao.md#ca-us65)) e a tarefa estrutural de ambiente estão distribuídos em **5 iterações de entrega do MVP** (**09/nov a 08/dez/2026**) mais o **backlog posterior** de evolução, com a equipe organizada em duplas de implementação e revisão entre **Backend** (**Guilherme** e **Thiago**) e **Frontend** (**Anderson**, **Júlia**, **Luiz** e **Paulo**):
 
@@ -25,12 +25,12 @@ Os **65 requisitos funcionais** do catálogo ([US01](criterios_aceitacao.md#ca-u
 
 Os conflitos apontados entre versões anteriores da documentação e a lista final do MVP foram conciliados tendo o [Catálogo de requisitos](requisitos.md) como fonte única de verdade:
 
-* **`RF3608`, `RF3609` e `RF3610` (Feedback do aluno — [US49](criterios_aceitacao.md#ca-us49) a [US51](criterios_aceitacao.md#ca-us51)):** Incorporados ao catálogo (`OE3 - CP6`) como *Must Have* ($\text{VB} = 5$) no **Quadrante Q1** ($\text{CT} = 2{,}37$, $2{,}00$ e $1{,}60$, respectivamente) e alocados nas **Iterações 4 e 5** do MVP, permitindo que o atleta registre e edite relatos textuais sobre os exercícios enquanto o treino não estiver concluído ([RN17](regras_negocio.md#rn17)–[RN21](regras_negocio.md#rn21)) e que o treinador os consulte em modo somente leitura.
+* **`RF3608`, `RF3609` e `RF3610` (Feedback do aluno — [US49](criterios_aceitacao.md#ca-us49) a [US51](criterios_aceitacao.md#ca-us51)):** Incorporados ao catálogo (`OE3 - CP6`) como *Must Have* ($\text{VB} = 5$) no **Quadrante Q1** ($\text{CT} = 2{,}37$, $2{,}00$ e $1{,}60$, respectivamente) e alocados nas **Iterações 4 e 5** (`C11` e `C12`) do MVP, elevando o recorte consolidado de 46 para **49 RFs**. Permitem que o atleta registre e edite relatos textuais sobre os exercícios enquanto o treino não estiver concluído ([RN17](regras_negocio.md#rn17)–[RN21](regras_negocio.md#rn21)) e que o treinador os consulte em modo somente leitura.
 * **`RF01106` (Criar senha aleatória):** Descontinuado na renumeração do catálogo. O fluxo vigente adotou autocadastro com senha definida pelo usuário ([RF1101](requisitos.md#rf1101) e [RF1102](requisitos.md#rf1102), conforme [RN24](regras_negocio.md#rn24) e [RN25](regras_negocio.md#rn25)), complementado por troca e recuperação de senha ([RF1108](requisitos.md#rf1108) e [RF1110](requisitos.md#rf1110)). *(No catálogo atual, [RF1106](requisitos.md#rf1106) refere-se a "Excluir perfil do aluno", classificado como Won't Have / Posterior).*
 * **`RF4803` e `RF4811` (Consulta de testes físicos):** Conciliados como **Posterior (Fora do MVP)** — *Won't Have* (Q3) e *Could Have* (Q3), respectivamente — em coerência com o adiamento do cadastro e edição de testes físicos ([RF1216](requisitos.md#rf1216) e [RF1217](requisitos.md#rf1217)).
 * **`RF2423` (Excluir exercício):** Mantido fora do MVP (**Posterior — Q3 / Won't Have**), exigindo regras futuras de integridade histórica ([RN13](regras_negocio.md#rn13)).
-* **`RF3501` (Enviar vídeo de execução):** Embora classificado como *Should Have* com CT 3,75, integra o [Recorte do MVP](requisitos.md#indice-mvp) na **Iteração 4**, viabilizando a substituição de mídia ([RF3502](requisitos.md#rf3502)) e o fluxo de feedback ([RF3604](requisitos.md#rf3604)) na Iteração 5.
-* **Padronização de código no Miro (`RF3501` / `US42` e numeração `US01`–`US65`):** No quadro de iterações do Miro, o post-it azul de *Enviar vídeo de execução* (Iteração 4) exibe o rótulo histórico `US31`; na rastreabilidade vigente do catálogo, esse item corresponde a [RF3501](requisitos.md#rf3501) ([US42](criterios_aceitacao.md#ca-us42)), e as histórias subsequentes de CP7 e CP8 foram renumeradas de [US52](criterios_aceitacao.md#ca-us52) a [US65](criterios_aceitacao.md#ca-us65) após a inclusão de `US49`–`US51`.
+* **`RF3501` (Enviar vídeo de execução):** Embora classificado como *Should Have* com CT 3,75, integra o [Recorte do MVP](requisitos.md#indice-mvp) na **Iteração 4** (`Ciclo C11`), viabilizando a substituição de mídia ([RF3502](requisitos.md#rf3502)) e o fluxo de feedback ([RF3604](requisitos.md#rf3604)) na Iteração 5 (`Ciclo C12`).
+* **Padronização de código no Miro (`RF3501` / `US42` e numeração `US01`–`US65`):** No quadro de iterações do Miro, o post-it azul de *Enviar vídeo de execução* (Iteração 4) exibe o rótulo histórico `US31`; na rastreabilidade vigente do catálogo e na planilha de acompanhamento, esse item corresponde a [RF3501](requisitos.md#rf3501) ([US42](criterios_aceitacao.md#ca-us42)), e as histórias subsequentes de CP7 e CP8 foram renumeradas de [US52](criterios_aceitacao.md#ca-us52) a [US65](criterios_aceitacao.md#ca-us65) após a inclusão de `US49`–`US51`.
 
 ---
 
@@ -38,15 +38,15 @@ Os conflitos apontados entre versões anteriores da documentação e a lista fin
 
 A distribuição dos itens entre as iterações obedece a três cadeias de dependência estrutural:
 
-1. **Treinador Único, Vínculo e Isolamento (Iterações 1 e 2):**
+1. **Treinador Único, Vínculo e Isolamento (Iterações 1 e 2 · Ciclos C8 e C9):**
    * O setup da arquitetura ([RNF02](requisitos_nao_funcionais.md#rnf02)) e o cadastro do treinador único mediante código de ativação definido na implantação ([RF1102](requisitos.md#rf1102), [RN01](regras_negocio.md#rn01), [RN24](regras_negocio.md#rn24), [RN25](regras_negocio.md#rn25)) antecedem o login ([RF1105](requisitos.md#rf1105)) e a geração automática do código de vínculo do treinador para cadastro de alunos maiores de 18 anos ([RF1101](requisitos.md#rf1101), [RN02](regras_negocio.md#rn02), [RN16](regras_negocio.md#rn16)).
    * A consulta da carteira de alunos ([RF4701](requisitos.md#rf4701)), a visualização/edição de perfis ([RF4802](requisitos.md#rf4802), [RF4810](requisitos.md#rf4810), [RF1107](requisitos.md#rf1107), [RF1111](requisitos.md#rf1111)) e o aceite auditável de termos ([RF4812](requisitos.md#rf4812), [RN15](regras_negocio.md#rn15), [RNF16](requisitos_nao_funcionais.md#rnf16)) na Iteração 2 dependem das contas ativas e das camadas de RBAC ([RNF08](requisitos_nao_funcionais.md#rnf08)) e isolamento multi-inquilino ([RN03](regras_negocio.md#rn03), [RNF09](requisitos_nao_funcionais.md#rnf09)).
-2. **Biblioteca, Planejamento e Execução (Iterações 1 a 4):**
+2. **Biblioteca, Planejamento e Execução (Iterações 1 a 4 · Ciclos C8 a C11):**
    * O cadastro, consulta e edição básica de exercícios na biblioteca ([RF2413](requisitos.md#rf2413), [RF2421](requisitos.md#rf2421), [RF2422](requisitos.md#rf2422), [RN22](regras_negocio.md#rn22), [RNF11](requisitos_nao_funcionais.md#rnf11)) ocorrem na Iteração 1 e são complementados na Iteração 2 pelos metadados de vídeo-base, erros comuns, orientações e pesquisa ([RF2418](requisitos.md#rf2418), [RF2419](requisitos.md#rf2419), [RF2420](requisitos.md#rf2420), [RF2416](requisitos.md#rf2416), [RF2424](requisitos.md#rf2424)).
    * A estruturação de planejamentos e treinos com preservação da versão prescrita ([RF2301](requisitos.md#rf2301), [RF2302](requisitos.md#rf2302), [RF2307](requisitos.md#rf2307), [RN06](regras_negocio.md#rn06), [RN23](regras_negocio.md#rn23)) e o acompanhamento de status ([RF2306](requisitos.md#rf2306), [RF2312](requisitos.md#rf2312), [RF1215](requisitos.md#rf1215), [RN07](regras_negocio.md#rn07)) na Iteração 3 dependem da biblioteca ativa e da carteira vinculada, destravando o registro e consulta de dificuldade ([RF1213](requisitos.md#rf1213), [RF1214](requisitos.md#rf1214), [RF1212](requisitos.md#rf1212), [RN08](regras_negocio.md#rn08)) na Iteração 4.
-3. **Armazenamento de Mídia e Feedback Bidirecional Assíncrono (Iterações 4 e 5):**
+3. **Armazenamento de Mídia e Feedback Bidirecional Assíncrono (Iterações 4 e 5 · Ciclos C11 e C12):**
    * O envio de vídeo de execução ([RF3501](requisitos.md#rf3501)) e o registro/edição de feedback textual pelo aluno ([RF3608](requisitos.md#rf3608), [RF3609](requisitos.md#rf3609)) entram na Iteração 4 condicionados aos treinos prescritos ([RF2307](requisitos.md#rf2307), [RF4809](requisitos.md#rf4809)), ao armazenamento isolado e validações de mídia ([RN09](regras_negocio.md#rn09), [RNF06](requisitos_nao_funcionais.md#rnf06), [RNF12](requisitos_nao_funcionais.md#rnf12), [RNF13](requisitos_nao_funcionais.md#rnf13), [RNF15](requisitos_nao_funcionais.md#rnf15)) e às regras de unicidade, limite e vigência do relato do atleta ([RN17](regras_negocio.md#rn17)–[RN21](regras_negocio.md#rn21)).
-   * A visualização de vídeos ([RF4804](requisitos.md#rf4804), [RF4805](requisitos.md#rf4805)), a substituição pré-avaliação ([RF3502](requisitos.md#rf3502), [RN10](regras_negocio.md#rn10)), o ciclo completo de feedback do treinador ([RF3604](requisitos.md#rf3604), [RF3605](requisitos.md#rf3605), [RF4806](requisitos.md#rf4806), [RF3607](requisitos.md#rf3607), [RN11](regras_negocio.md#rn11)), a consulta somente leitura do feedback do aluno ([RF3610](requisitos.md#rf3610), [RN20](regras_negocio.md#rn20), [RN21](regras_negocio.md#rn21)) e a exclusão de dados LGPD ([RF4813](requisitos.md#rf4813), [RN05](regras_negocio.md#rn05), [RNF05](requisitos_nao_funcionais.md#rnf05)) fecham o MVP na Iteração 5.
+   * A visualização de vídeos ([RF4804](requisitos.md#rf4804), [RF4805](requisitos.md#rf4805)), a substituição pré-avaliação ([RF3502](requisitos.md#rf3502), [RN10](regras_negocio.md#rn10)), o ciclo completo de feedback do treinador ([RF3604](requisitos.md#rf3604), [RF3605](requisitos.md#rf3605), [RF4806](requisitos.md#rf4806), [RF3607](requisitos.md#rf3607), [RN11](regras_negocio.md#rn11)), a consulta somente leitura do feedback do aluno ([RF3610](requisitos.md#rf3610), [RN20](regras_negocio.md#rn20), [RN21](regras_negocio.md#rn21)) e a exclusão de dados LGPD ([RF4813](requisitos.md#rf4813), [RN05](regras_negocio.md#rn05), [RNF05](requisitos_nao_funcionais.md#rnf05)) fecham o MVP na Iteração 5 (`Ciclo C12`), junto com a homologação assistida e a implantação até **08/dez/2026**.
 
 ---
 
@@ -151,24 +151,24 @@ O acompanhamento operacional distingue explicitamente os **6 estados do fluxo da
 
 *16 RFs situados nos quadrantes **Q3** e **Q4** (classificados como Could Have, Won't Have ou Should Have com CT ≥ 3,00).*
 
-| Item (Ficha) | Quadrante / Classificação | Motivo do Adiamento / Dependência | Estado |
+| Item (Ficha · US) | Quadrante / Classificação | Motivo do Adiamento / Dependência | Estado |
 | :--- | :---: | :--- | :---: |
-| [RF2305 · Comparar treinamentos](requisitos.md#rf2305) | Q2/Posterior · Should Have (CT 3,08) | Excede o corte de complexidade ($\text{CT} < 3{,}00$) do MVP; depende de [RF2311](requisitos.md#rf2311). | `Adiado` |
-| [RF1109 · Editar info do perfil do treinador](requisitos.md#rf1109) | Q3 · Could Have (CT 2,10) | Complementar; depende de [RF1105](requisitos.md#rf1105). | `Adiado` |
-| [RF2303 · Associar planejamento a objetivo](requisitos.md#rf2303) | Q3 · Could Have (CT 2,42) | Complementar; depende de [RF2301](requisitos.md#rf2301). | `Adiado` |
-| [RF2414 · Filtrar exercícios por fundamento](requisitos.md#rf2414) | Q3 · Could Have (CT 1,92) | Complementar à pesquisa por nome ([RF2424](requisitos.md#rf2424)). | `Adiado` |
-| [RF4811 · Consultar resultados de testes de aluno](requisitos.md#rf4811) | Q3 · Could Have (CT 2,25) | Depende do módulo de testes físicos ([RF1216](requisitos.md#rf1216)). | `Adiado` |
-| [RF2417 · Linkar thumbnail de vídeo base](requisitos.md#rf2417) | Q4 · Could Have (CT 3,33) | Processamento de mídia adicional; depende de [RF2413](requisitos.md#rf2413). | `Adiado` |
-| [RF1106 · Excluir perfil do aluno](requisitos.md#rf1106) | Q3 · Won't Have (CT 2,00) | Gestão avançada de carteira ([RN05](regras_negocio.md#rn05)). | `Adiado` |
-| [RF1216 · Registrar teste de aptidão física](requisitos.md#rf1216) | Q3 · Won't Have (CT 2,67) | Módulo de avaliação física fora do incremento inicial. | `Adiado` |
-| [RF1217 · Editar teste de aptidão física](requisitos.md#rf1217) | Q3 · Won't Have (CT 2,08) | Depende de [RF1216](requisitos.md#rf1216). | `Adiado` |
-| [RF2309 · Excluir planejamento](requisitos.md#rf2309) | Q3 · Won't Have (CT 1,73) | Exige regras de integridade histórica ([RN13](regras_negocio.md#rn13)). | `Adiado` |
-| [RF2415 · Associar exercício ao objetivo](requisitos.md#rf2415) | Q4 · Won't Have (CT 3,08) | Taxonomia avançada da biblioteca. | `Adiado` |
-| [RF2423 · Excluir exercício](requisitos.md#rf2423) | Q3 · Won't Have (CT 2,13) | Exige regras de integridade histórica ([RN13](regras_negocio.md#rn13)). | `Adiado` |
-| [RF3503 · Excluir vídeo enviado](requisitos.md#rf3503) | Q3 · Won't Have (CT 2,42) | Substituição ([RF3502](requisitos.md#rf3502)) atende o MVP. | `Adiado` |
-| [RF3606 · Excluir feedback](requisitos.md#rf3606) | Q3 · Won't Have (CT 2,17) | Edição ([RF3605](requisitos.md#rf3605)) atende o MVP. | `Adiado` |
-| [RF4803 · Consultar próprios testes físicos](requisitos.md#rf4803) | Q3 · Won't Have (CT 1,75) | Depende de [RF1216](requisitos.md#rf1216). | `Adiado` |
-| [RF4814 · Consentimento de responsável (menor)](requisitos.md#rf4814) | Q4 · Won't Have (CT 4,08) | Operação inicial restrita a maiores de 18 anos (bloqueio preventivo de menores no cadastro [RF1101](requisitos.md#rf1101)/[RN25](regras_negocio.md#rn25) em atendimento à [RN16](regras_negocio.md#rn16); ver [mvp.md §2.3](mvp.md#23-regra-de-corte-e-excecoes-justificadas)). | `Adiado` |
+| [RF2305 · Comparar treinamentos](requisitos.md#rf2305) ([US22](criterios_aceitacao.md#ca-us22)) | Q2/Posterior · Should Have (CT 3,08) | Excede o corte de complexidade ($\text{CT} < 3{,}00$) do MVP; depende de [RF2311](requisitos.md#rf2311). | `Adiado` |
+| [RF1109 · Editar info do perfil do treinador](requisitos.md#rf1109) ([US09](criterios_aceitacao.md#ca-us09)) | Q3 · Could Have (CT 2,10) | Complementar; depende de [RF1105](requisitos.md#rf1105). | `Adiado` |
+| [RF2303 · Associar planejamento a objetivo](requisitos.md#rf2303) ([US20](criterios_aceitacao.md#ca-us20)) | Q3 · Could Have (CT 2,42) | Complementar; depende de [RF2301](requisitos.md#rf2301). | `Adiado` |
+| [RF2414 · Filtrar exercícios por fundamento](requisitos.md#rf2414) ([US31](criterios_aceitacao.md#ca-us31)) | Q3 · Could Have (CT 1,92) | Complementar à pesquisa por nome ([RF2424](requisitos.md#rf2424)). | `Adiado` |
+| [RF4811 · Consultar resultados de testes de aluno](requisitos.md#rf4811) ([US62](criterios_aceitacao.md#ca-us62)) | Q3 · Could Have (CT 2,25) | Depende do módulo de testes físicos ([RF1216](requisitos.md#rf1216)). | `Adiado` |
+| [RF2417 · Linkar thumbnail de vídeo base](requisitos.md#rf2417) ([US34](criterios_aceitacao.md#ca-us34)) | Q4 · Could Have (CT 3,33) | Processamento de mídia adicional; depende de [RF2413](requisitos.md#rf2413). | `Adiado` |
+| [RF1106 · Excluir perfil do aluno](requisitos.md#rf1106) ([US06](criterios_aceitacao.md#ca-us06)) | Q3 · Won't Have (CT 2,00) | Gestão avançada de carteira ([RN05](regras_negocio.md#rn05)). | `Adiado` |
+| [RF1216 · Registrar teste de aptidão física](requisitos.md#rf1216) ([US16](criterios_aceitacao.md#ca-us16)) | Q3 · Won't Have (CT 2,67) | Módulo de avaliação física fora do incremento inicial. | `Adiado` |
+| [RF1217 · Editar teste de aptidão física](requisitos.md#rf1217) ([US17](criterios_aceitacao.md#ca-us17)) | Q3 · Won't Have (CT 2,08) | Depende de [RF1216](requisitos.md#rf1216). | `Adiado` |
+| [RF2309 · Excluir planejamento](requisitos.md#rf2309) ([US26](criterios_aceitacao.md#ca-us26)) | Q3 · Won't Have (CT 1,73) | Exige regras de integridade histórica ([RN13](regras_negocio.md#rn13)). | `Adiado` |
+| [RF2415 · Associar exercício ao objetivo](requisitos.md#rf2415) ([US32](criterios_aceitacao.md#ca-us32)) | Q4 · Won't Have (CT 3,08) | Taxonomia avançada da biblioteca. | `Adiado` |
+| [RF2423 · Excluir exercício](requisitos.md#rf2423) ([US40](criterios_aceitacao.md#ca-us40)) | Q3 · Won't Have (CT 2,13) | Exige regras de integridade histórica ([RN13](regras_negocio.md#rn13)). | `Adiado` |
+| [RF3503 · Excluir vídeo enviado](requisitos.md#rf3503) ([US44](criterios_aceitacao.md#ca-us44)) | Q3 · Won't Have (CT 2,42) | Substituição ([RF3502](requisitos.md#rf3502)) atende o MVP. | `Adiado` |
+| [RF3606 · Excluir feedback](requisitos.md#rf3606) ([US47](criterios_aceitacao.md#ca-us47)) | Q3 · Won't Have (CT 2,17) | Edição ([RF3605](requisitos.md#rf3605)) atende o MVP. | `Adiado` |
+| [RF4803 · Consultar próprios testes físicos](requisitos.md#rf4803) ([US54](criterios_aceitacao.md#ca-us54)) | Q3 · Won't Have (CT 1,75) | Depende de [RF1216](requisitos.md#rf1216). | `Adiado` |
+| [RF4814 · Consentimento de responsável (menor)](requisitos.md#rf4814) ([US65](criterios_aceitacao.md#ca-us65)) | Q4 · Won't Have (CT 4,08) | Operação inicial restrita a maiores de 18 anos (bloqueio preventivo de menores no cadastro [RF1101](requisitos.md#rf1101)/[RN25](regras_negocio.md#rn25) em atendimento à [RN16](regras_negocio.md#rn16); ver [mvp.md §2.3](mvp.md#23-regra-de-corte-e-excecoes-justificadas)). | `Adiado` |
 
 ---
 
@@ -180,7 +180,7 @@ O acompanhamento operacional distingue explicitamente os **6 estados do fluxo da
 
 A seleção de escopo combina **MoSCoW** e **Complexidade Técnica (CT, escala 1 a 5)** sobre os **65 RFs** do catálogo:
 
-* **Incluídos no MVP (49 RFs — Iterações 1 a 5):** Todos os requisitos **Must Have** (incluindo [RF3608](requisitos.md#rf3608) com CT 2,37, [RF3609](requisitos.md#rf3609) com CT 2,00 e [RF3610](requisitos.md#rf3610) com CT 1,60) e os requisitos **Should Have com $\text{CT} < 3{,}00$**, além da exceção funcional de [RF3501](requisitos.md#rf3501).
+* **Incluídos no MVP (49 RFs — Iterações 1 a 5 / Ciclos C8 a C12):** Todos os requisitos **Must Have** (incluindo [RF3608](requisitos.md#rf3608) com CT 2,37, [RF3609](requisitos.md#rf3609) com CT 2,00 e [RF3610](requisitos.md#rf3610) com CT 1,60) e os requisitos **Should Have com $\text{CT} < 3{,}00$**, além da exceção funcional de [RF3501](requisitos.md#rf3501).
 * **Fora do MVP (16 RFs — `Posterior`):** Requisitos **Should Have com $\text{CT} \ge 3{,}00$**, **Could Have** e **Won't Have** (incluindo [RF4814](requisitos.md#rf4814), com justificativa de exclusão e salvaguarda da [RN16](regras_negocio.md#rn16) registradas em [mvp.md §2.3](mvp.md#23-regra-de-corte-e-excecoes-justificadas)).
 * **Requisitos Não Funcionais:** Os **17 RNFs** (`RNF01` a `RNF17`) seguem a classificação em *Obrigatório* (11), *Associado a RFs do MVP* (2) e *Evolutivos* (4), mantida diretamente em [requisitos_nao_funcionais.md](requisitos_nao_funcionais.md).
 
