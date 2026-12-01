@@ -316,6 +316,21 @@ Entretanto, essa manifestação não constitui, isoladamente, uma validação fo
 
 A equipe reconhece que a reação positiva não demonstra aprovação integral do protótipo. Para caracterizar a conclusão de uma rodada de validação, serão necessários registros que identifiquem os fluxos avaliados, as observações do treinador, as decisões resultantes e os ajustes aplicados.
 
+#### Rastreabilidade e escopo da apresentação inicial
+*  **Artefato apresentado:** Foi demonstrada a primeira versão de baixa fidelidade referente ao seguinte fluxo, tanto do atleta quanto do treinador, presente no [início da seção 7](#7-apresentacao-do-prototipo-inicial).
+*  **Acesso ao sistema (Login e Cadastro):** Tela centralizada com campos de autenticação e ações para entrar ou iniciar cadastro.
+2. **Gestão de atletas ("Meus alunos"):** Visão geral em cartões individuais contendo identificação do aluno e ação de acesso ao perfil.
+3. **Ficha do atleta ("Informações"):** Visualização interna do aluno selecionado com navegação lateral entre *Informações* e *Treino*, apresentando campos estruturados de dados do atleta.
+4. **Acompanhamento de exercícios ("Treino"):** Tela de prescrição e acompanhamento com seleção de *Treino atual*, indicador de *Status* e cards por exercício contendo área para *Vídeo base*, *Descrição* editável, *Vídeo aluno* e campo complementar de observação/retorno.
+*   Onde foi feito um vídeo explicativo de 2 min 36 s encaminhado via WhatsApp ao treinador Lucas Cordeiro.
+* **Escopo mostrado na gravação:** Principais funções do sistema (com ressalva registrada na própria mensagem de envio de que a tela/seção de perfil e edição de campos não foi gravada no vídeo) onde ela foi voltada para o escopo do login e cadastro.
+* **Participante e retorno:** Treinador Lucas Cordeiro (cliente/intermediário operacional), com reação positiva (👍) e sugestão posterior de organizar/separar treinos e exercícios por fundamentos (registrada também na ata de [15/10/2026](atas/2026-10-15-lucas.md)).
+* **Critérios de aceitação e validação formal:** Não verificados formalmente nesta interação; os fluxos do perfil Atleta (consultar planejamento, compreender orientações, registrar execução e dificuldade, enviar vídeo e consultar feedback) permanecem sem validação direta com os usuários finais (atletas), uma vez que a percepção avaliada até aqui está sob a ótica do treinador.
+* - **Impacto na confiança das decisões:** Como os fluxos do atleta foram desenhados e avaliados sob a perspectiva do treinador (com mediação de Lucas Cordeiro, ressalvas sobre dados/vídeos e consentimento de menores, e sem registro de retorno direto dos atletas), a confiança nas decisões sobre clareza, usabilidade e fricção desses fluxos para o aluno é **parcial/qualificada**. Esses pontos permanecem como **Premissas ainda não testadas com os usuários** até que seja possível realizar e registrar uma validação direta com representantes dos atletas.
+  - *Comprovação da decisão e mediação:* [Solução](solucao.md), [Cenário Atual](cenario_atual.md), [Engenharia de Requisitos](engenharia_requisitos.md), [Reuniões](reunioes.md) e [Lições Aprendidas](licoes-aprendidas.md).
+  - *Comprovação de cuidados/pendências com dados e menores:* [Ata 14/09/2026](atas/2026-09-14-equipe.md), [Ata 17/09/2026](atas/2026-09-17-lucas.md), [Ata 08/10/2026](atas/2026-10-08-lucas.md), [Regras de Negócio](regras_negocio.md) e [DoR/DoD](aplicacao_dor_dod.md).
+  - *Ausência de registro de retorno com atletas:* [Ata 15/10/2026](atas/2026-10-15-lucas.md).
+
 
 
 ### 8. Rastreabilidade dos Ciclos de Prototipação, Avaliação e Refinamento
