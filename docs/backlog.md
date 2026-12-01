@@ -10,16 +10,16 @@ Este documento organiza a **sequência de execução por iteração, dependênci
 
 ## 10.1 Artefatos de Acompanhamento e Visão Geral de Prontidão
 
-Os **65 requisitos funcionais** do catálogo ([US01](criterios_aceitacao.md#ca-us01) a [US65](criterios_aceitacao.md#ca-us65)) e a tarefa estrutural de ambiente estão distribuídos em **4 iterações de entrega do MVP** (**09/nov a 08/dez/2026**) mais o **backlog posterior** de evolução, com a equipe organizada em **três duplas mistas** — **Guilherme (Back) e Luiz (Front)**, **Thiago (Back) e Júlia (Front)**, e **Paulo (Back) e Anderson (Front)**:
+Os **65 requisitos funcionais** do catálogo ([US01](criterios_aceitacao.md#ca-us01) a [US65](criterios_aceitacao.md#ca-us65)) e a tarefa estrutural de ambiente estão distribuídos em **4 iterações de entrega do MVP** (**09/nov a 08/dez/2026**) mais o **backlog posterior** de evolução, com a equipe organizada em **três duplas mistas** — **Guilherme e Luiz**, **Júlia e Thiago**, e **Paulo e Anderson** — nas quais **Guilherme, Thiago e Paulo** atuaram como responsáveis pelo **Backend** e **Luiz, Júlia e Anderson** pelo **Frontend**:
 
 | Situação no Backlog | Quantidade | Enquadramento |
 | :--- | :---: | :--- |
-| **Concluído e validado (`Concluído`)** | **48 RFs + `SETUP-01`** | Itens das **Iterações 1 a 4** do MVP já implementados, revisados internamente e validados com o cliente **Lucas Cordeiro** (8 RFs + `SETUP-01` da Iteração 1 registrados no Miro e 40 RFs das Iterações 2 a 4 registrados na Planilha de Acompanhamento, incluindo a homologação concluída da Iteração 4). |
-| **Em validação (`Em validação`)** | **0 RFs** | Todos os itens funcionais entregues nas 4 iterações já passaram pela etapa de validação com o cliente **Lucas Cordeiro**. |
-| **Em refinamento (`Em refinamento`)** | **1 RF** | [RF4812 · Aceitar termos de uso e privacidade](requisitos.md#rf4812) ([US63](criterios_aceitacao.md#ca-us63)), pendente apenas de fechamento final da revisão textual dos Termos v1.0 e declaração de consentimento de menores ([RN16](regras_negocio.md#rn16) / [RN25](regras_negocio.md#rn25)) antes do encerramento em **08/dez**. |
+| **Concluído e validado (`Concluído`)** | **20 RFs + `SETUP-01`** | Itens das **Iterações 1 e 2** completamente implementados, revisados internamente e validados com o cliente **Lucas Cordeiro** (8 RFs + `SETUP-01` da Iteração 1 e 12 RFs da Iteração 2). |
+| **Em validação (`Em validação`)** | **28 RFs** | Itens das **Iterações 3 e 4** (14 RFs em cada iteração) implementados pela equipe e atualmente aguardando validação final do cliente **Lucas Cordeiro** na <a href="https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0" target="_blank" rel="noopener">Planilha de Acompanhamento de USs</a>. |
+| **Em refinamento (`Em refinamento`)** | **1 RF** | [RF4812 · Aceitar termos de uso e privacidade](requisitos.md#rf4812) ([US63](criterios_aceitacao.md#ca-us63)), pendente de fechamento final da definição para menores de idade ([RN16](regras_negocio.md#rn16) / [RN25](regras_negocio.md#rn25)). |
 | **Adiado (`Posterior`)** | **16 RFs** | Itens de **Q3** (*Could Have* / *Won't Have* com baixo esforço), **Q4** (*Could Have* / *Won't Have* com alto esforço) e [RF2305](requisitos.md#rf2305) (*Should Have* com $\text{CT} \ge 3{,}00$), fora do recorte atual do MVP. |
 
-> **Nota sobre o escopo do MVP (`49 RFs`) e a evolução em relação ao cronograma inicial:** A previsão inicial do [Cronograma RAD](cronograma.md) estimava 46 RFs no MVP; após a incorporação de [RF3608](requisitos.md#rf3608), [RF3609](requisitos.md#rf3609) e [RF3610](requisitos.md#rf3610) (*Must Have* de feedback do aluno), o recorte consolidado do MVP totaliza **49 RFs** (**40 de Q1** + **9 de Q2**), reorganizados em **4 iterações** com encerramento em **08/12/2026**. Como o MVP encontra-se na reta final de fechamento documental, não há itens em `A fazer`, `Em andamento` ou `Bloqueado` no recorte ativo — os 6 estados do fluxo operacional permanecem vigentes para o encerramento de `RF4812` e para as ondas evolutivas.
+> **Nota sobre o escopo do MVP (`49 RFs`) e a evolução em relação ao cronograma inicial:** A previsão inicial do [Cronograma RAD](cronograma.md) estimava 46 RFs no MVP; após a incorporação de [RF3608](requisitos.md#rf3608), [RF3609](requisitos.md#rf3609) e [RF3610](requisitos.md#rf3610) (*Must Have* de feedback do aluno), o recorte consolidado do MVP totaliza **49 RFs** (**40 de Q1** + **9 de Q2**), reorganizados em **4 iterações** com encerramento em **08/12/2026**. Como a construção das 4 iterações já foi concluída, não há itens em `A fazer`, `Em andamento` ou `Bloqueado` no recorte ativo — os 6 estados do fluxo operacional permanecem vigentes para o encerramento da validação das Iterações 3 e 4, o refinamento de `RF4812` e as ondas evolutivas.
 
 ### Conciliação de Conflitos entre Catálogo, Miro e MVP
 
@@ -59,11 +59,11 @@ O acompanhamento operacional distingue explicitamente os **6 estados do fluxo da
 
 ![Quadro de acompanhamento da Iteração 1 no Miro](imagens/quadro-kanban-miro.png)
 
-* **Planilha Consolidada (Iterações 1 a 4):** A <a href="https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0" target="_blank" rel="noopener">Planilha de Acompanhamento de USs</a> centraliza o controle das **4 iterações** até o fechamento do MVP em **08/dez/2026**, registrando **48 itens `Concluído` (+ `SETUP-01`)** após a validação da Iteração 4 com o cliente e **1 item `Em refinamento`**.
+* **Planilha Consolidada (Iterações 1 a 4):** A <a href="https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0" target="_blank" rel="noopener">Planilha de Acompanhamento de USs</a> centraliza o controle das **4 iterações** até o fechamento do MVP em **08/dez/2026**, registrando **20 RFs + `SETUP-01` `Concluído`** (Iterações 1 e 2 validadas), **28 RFs `Em validação`** (Iterações 3 e 4 aguardando aceite do cliente **Lucas Cordeiro**) e **1 RF `Em refinamento`** (`RF4812`).
 
 ### Iteração 1 — Ciclo C8: Fundação Técnica, Acesso Básico e Núcleo da Biblioteca (09/nov a 15/nov)
 
-*8 RFs (todos Q1) + 1 tarefa técnica de infraestrutura — Disponibilização da base de acesso e biblioteca inicial.*
+*8 RFs (todos Q1) + 1 tarefa técnica de infraestrutura — Disponibilização da base de acesso e biblioteca inicial (validada com o cliente).*
 
 | Ordem | Item (Ficha) | Quadrante / MoSCoW | Dependências | Dupla Responsável (Front + Back) | Estado |
 | :---: | :--- | :---: | :--- | :--- | :---: |
@@ -79,7 +79,7 @@ O acompanhamento operacional distingue explicitamente os **6 estados do fluxo da
 
 ### Iteração 2 — Ciclo C9: Gestão de Perfis, Carteira, Credenciais e Metadados da Biblioteca (16/nov a 22/nov)
 
-*13 RFs (10 Q1 + 3 Q2) — Consolidação da carteira de atletas, segurança de credenciais e metadados técnicos.*
+*13 RFs (10 Q1 + 3 Q2) — 12 RFs validados (`Concluído`) e 1 RF (`RF4812`) `Em refinamento`.*
 
 | Ordem | Item (Ficha) | Quadrante / MoSCoW | Dependências | Dupla Responsável (Front + Back) | Estado |
 | :---: | :--- | :---: | :--- | :--- | :---: |
@@ -99,45 +99,45 @@ O acompanhamento operacional distingue explicitamente os **6 estados do fluxo da
 
 ### Iteração 3 — Ciclo C10: Planejamento, Prescrição, Execução e Feedback Textual do Atleta (23/nov a 29/nov)
 
-*14 RFs (13 Q1 + 1 Q2) — Disponibilização, ajustes e execução do treino prescrito para o atleta.*
+*14 RFs (13 Q1 + 1 Q2) — Implementados e aguardando validação final do cliente Lucas Cordeiro (`Em validação`).*
 
 | Ordem | Item (Ficha) | Quadrante / MoSCoW | Dependências | Dupla Responsável (Front + Back) | Estado |
 | :---: | :--- | :---: | :--- | :--- | :---: |
-| **3.01** | [RF2301 · Cadastrar planejamento de treino](requisitos.md#rf2301) | Q1 · Must Have | [RF4701](requisitos.md#rf4701) ([RN03](regras_negocio.md#rn03), [RN06](regras_negocio.md#rn06)) | Guilherme e Luiz | `Concluído` |
-| **3.02** | [RF2307 · Criar treino com exercícios](requisitos.md#rf2307) | Q2 · Must Have | [RF2301](requisitos.md#rf2301), [RF2413](requisitos.md#rf2413) ([RN06](regras_negocio.md#rn06), [RN23](regras_negocio.md#rn23)) | Júlia e Thiago | `Concluído` |
-| **3.03** | [RF2302 · Editar planejamento de treino](requisitos.md#rf2302) | Q1 · Must Have | [RF2301](requisitos.md#rf2301) ([RN06](regras_negocio.md#rn06)) | Paulo e Anderson | `Concluído` |
-| **3.04** | [RF2310 · Consultar planejamento de aluno acompanhado](requisitos.md#rf2310) | Q1 · Must Have | [RF2307](requisitos.md#rf2307) ([RN03](regras_negocio.md#rn03)) | Guilherme e Luiz | `Concluído` |
-| **3.05** | [RF2306 · Consultar status de treino](requisitos.md#rf2306) | Q1 · Must Have | [RF2307](requisitos.md#rf2307) ([RN07](regras_negocio.md#rn07)) | Júlia e Thiago | `Concluído` |
-| **3.06** | [RF2312 · Registrar status do treino](requisitos.md#rf2312) | Q1 · Must Have | [RF4809](requisitos.md#rf4809) ([RN06](regras_negocio.md#rn06), [RN07](regras_negocio.md#rn07)) | Paulo e Anderson | `Concluído` |
-| **3.07** | [RF1215 · Registrar conclusão de treino](requisitos.md#rf1215) | Q1 · Should Have | [RF2306](requisitos.md#rf2306) ([RN06](regras_negocio.md#rn06), [RN07](regras_negocio.md#rn07)) | Guilherme e Luiz | `Concluído` |
-| **3.08** | [RF4808 · Consultar próprios objetivos do aluno](requisitos.md#rf4808) | Q1 · Should Have | [RF4802](requisitos.md#rf4802) ([RN03](regras_negocio.md#rn03), [RN04](regras_negocio.md#rn04)) | Júlia e Thiago | `Concluído` |
-| **3.09** | [RF4809 · Consultar próprio planejamento de treinos](requisitos.md#rf4809) | Q1 · Should Have | [RF2307](requisitos.md#rf2307) ([RN03](regras_negocio.md#rn03)) | Paulo e Anderson | `Concluído` |
-| **3.10** | [RF2304 · Consultar histórico de planejamentos](requisitos.md#rf2304) | Q1 · Should Have | [RF2301](requisitos.md#rf2301) ([RN03](regras_negocio.md#rn03), [RN13](regras_negocio.md#rn13)) | Guilherme e Luiz | `Concluído` |
-| **3.11** | [RF2308 · Editar treino](requisitos.md#rf2308) | Q1 · Must Have | [RF2307](requisitos.md#rf2307) ([RN06](regras_negocio.md#rn06)) | Júlia e Thiago | `Concluído` |
-| **3.12** | [RF4807 · Consultar próprio histórico de treinos](requisitos.md#rf4807) | Q1 · Should Have | [RF2312](requisitos.md#rf2312) ([RN03](regras_negocio.md#rn03)) | Paulo e Anderson | `Concluído` |
-| **3.13** | [RF3608 · Registrar feedback do aluno](requisitos.md#rf3608) | Q1 · Must Have *(CT 2,37)* | [RF2307](requisitos.md#rf2307), [RF4809](requisitos.md#rf4809) ([RN03](regras_negocio.md#rn03), [RN17](regras_negocio.md#rn17), [RN18](regras_negocio.md#rn18), [RN19](regras_negocio.md#rn19)) | Guilherme e Luiz | `Concluído` |
-| **3.14** | [RF3609 · Editar feedback do aluno](requisitos.md#rf3609) | Q1 · Must Have *(CT 2,00)* | [RF3608](requisitos.md#rf3608), [RF1215](requisitos.md#rf1215) ([RN19](regras_negocio.md#rn19), [RN20](regras_negocio.md#rn20), [RN21](regras_negocio.md#rn21)) | Júlia e Thiago | `Concluído` |
+| **3.01** | [RF2301 · Cadastrar planejamento de treino](requisitos.md#rf2301) | Q1 · Must Have | [RF4701](requisitos.md#rf4701) ([RN03](regras_negocio.md#rn03), [RN06](regras_negocio.md#rn06)) | Guilherme e Luiz | `Em validação` |
+| **3.02** | [RF2307 · Criar treino com exercícios](requisitos.md#rf2307) | Q2 · Must Have | [RF2301](requisitos.md#rf2301), [RF2413](requisitos.md#rf2413) ([RN06](regras_negocio.md#rn06), [RN23](regras_negocio.md#rn23)) | Júlia e Thiago | `Em validação` |
+| **3.03** | [RF2302 · Editar planejamento de treino](requisitos.md#rf2302) | Q1 · Must Have | [RF2301](requisitos.md#rf2301) ([RN06](regras_negocio.md#rn06)) | Paulo e Anderson | `Em validação` |
+| **3.04** | [RF2310 · Consultar planejamento de aluno acompanhado](requisitos.md#rf2310) | Q1 · Must Have | [RF2307](requisitos.md#rf2307) ([RN03](regras_negocio.md#rn03)) | Guilherme e Luiz | `Em validação` |
+| **3.05** | [RF2306 · Consultar status de treino](requisitos.md#rf2306) | Q1 · Must Have | [RF2307](requisitos.md#rf2307) ([RN07](regras_negocio.md#rn07)) | Júlia e Thiago | `Em validação` |
+| **3.06** | [RF2312 · Registrar status do treino](requisitos.md#rf2312) | Q1 · Must Have | [RF4809](requisitos.md#rf4809) ([RN06](regras_negocio.md#rn06), [RN07](regras_negocio.md#rn07)) | Paulo e Anderson | `Em validação` |
+| **3.07** | [RF1215 · Registrar conclusão de treino](requisitos.md#rf1215) | Q1 · Should Have | [RF2306](requisitos.md#rf2306) ([RN06](regras_negocio.md#rn06), [RN07](regras_negocio.md#rn07)) | Guilherme e Luiz | `Em validação` |
+| **3.08** | [RF4808 · Consultar próprios objetivos do aluno](requisitos.md#rf4808) | Q1 · Should Have | [RF4802](requisitos.md#rf4802) ([RN03](regras_negocio.md#rn03), [RN04](regras_negocio.md#rn04)) | Júlia e Thiago | `Em validação` |
+| **3.09** | [RF4809 · Consultar próprio planejamento de treinos](requisitos.md#rf4809) | Q1 · Should Have | [RF2307](requisitos.md#rf2307) ([RN03](regras_negocio.md#rn03)) | Paulo e Anderson | `Em validação` |
+| **3.10** | [RF2304 · Consultar histórico de planejamentos](requisitos.md#rf2304) | Q1 · Should Have | [RF2301](requisitos.md#rf2301) ([RN03](regras_negocio.md#rn03), [RN13](regras_negocio.md#rn13)) | Guilherme e Luiz | `Em validação` |
+| **3.11** | [RF2308 · Editar treino](requisitos.md#rf2308) | Q1 · Must Have | [RF2307](requisitos.md#rf2307) ([RN06](regras_negocio.md#rn06)) | Júlia e Thiago | `Em validação` |
+| **3.12** | [RF4807 · Consultar próprio histórico de treinos](requisitos.md#rf4807) | Q1 · Should Have | [RF2312](requisitos.md#rf2312) ([RN03](regras_negocio.md#rn03)) | Paulo e Anderson | `Em validação` |
+| **3.13** | [RF3608 · Registrar feedback do aluno](requisitos.md#rf3608) | Q1 · Must Have *(CT 2,37)* | [RF2307](requisitos.md#rf2307), [RF4809](requisitos.md#rf4809) ([RN03](regras_negocio.md#rn03), [RN17](regras_negocio.md#rn17), [RN18](regras_negocio.md#rn18), [RN19](regras_negocio.md#rn19)) | Guilherme e Luiz | `Em validação` |
+| **3.14** | [RF3609 · Editar feedback do aluno](requisitos.md#rf3609) | Q1 · Must Have *(CT 2,00)* | [RF3608](requisitos.md#rf3608), [RF1215](requisitos.md#rf1215) ([RN19](regras_negocio.md#rn19), [RN20](regras_negocio.md#rn20), [RN21](regras_negocio.md#rn21)) | Júlia e Thiago | `Em validação` |
 
 ### Iteração 4 — Ciclo C11: Dificuldade, Vídeos, Feedback Assíncrono, LGPD e Homologação Final (30/nov a 08/dez)
 
-*14 RFs (9 Q1 + 5 Q2) — Fechamento do ciclo de mídia/feedback, LGPD e homologação assistida validada com o cliente.*
+*14 RFs (9 Q1 + 5 Q2) — Implementados e aguardando validação final do cliente Lucas Cordeiro (`Em validação`).*
 
 | Ordem | Item (Ficha) | Quadrante / MoSCoW | Dependências | Dupla Responsável (Front + Back) | Estado |
 | :---: | :--- | :---: | :--- | :--- | :---: |
-| **4.01** | [RF1213 · Registrar dificuldade](requisitos.md#rf1213) | Q1 · Must Have | [RF4809](requisitos.md#rf4809) ([RN08](regras_negocio.md#rn08)) | Paulo e Anderson | `Concluído` |
-| **4.02** | [RF1214 · Editar dificuldade](requisitos.md#rf1214) | Q1 · Must Have | [RF1213](requisitos.md#rf1213) ([RN08](regras_negocio.md#rn08)) | Guilherme e Luiz | `Concluído` |
-| **4.03** | [RF1212 · Consultar dificuldade](requisitos.md#rf1212) | Q1 · Should Have | [RF1213](requisitos.md#rf1213) ([RN03](regras_negocio.md#rn03)) | Júlia e Thiago | `Concluído` |
-| **4.04** | [RF3501 · Enviar vídeo de execução](requisitos.md#rf3501) | Q2 · Should Have (MVP) | [RF4809](requisitos.md#rf4809), storage mídia ([RN09](regras_negocio.md#rn09), [RNF06](requisitos_nao_funcionais.md#rnf06), [RNF12](requisitos_nao_funcionais.md#rnf12), [RNF13](requisitos_nao_funcionais.md#rnf13), [RNF15](requisitos_nao_funcionais.md#rnf15)) | Paulo e Anderson | `Concluído` |
-| **4.05** | [RF4805 · Consultar vídeos de alunos](requisitos.md#rf4805) | Q1 · Must Have | [RF3501](requisitos.md#rf3501) ([RN03](regras_negocio.md#rn03), [RNF09](requisitos_nao_funcionais.md#rnf09)) | Guilherme e Luiz | `Concluído` |
-| **4.06** | [RF3604 · Registrar feedback](requisitos.md#rf3604) | Q1 · Must Have | [RF4805](requisitos.md#rf4805) ([RN10](regras_negocio.md#rn10), [RN11](regras_negocio.md#rn11)) | Júlia e Thiago | `Concluído` |
-| **4.07** | [RF3605 · Editar feedback](requisitos.md#rf3605) | Q1 · Must Have | [RF3604](requisitos.md#rf3604) ([RN11](regras_negocio.md#rn11)) | Paulo e Anderson | `Concluído` |
-| **4.08** | [RF4806 · Consultar feedback recebido](requisitos.md#rf4806) | Q1 · Must Have | [RF3604](requisitos.md#rf3604) ([RN03](regras_negocio.md#rn03), [RNF09](requisitos_nao_funcionais.md#rnf09)) | Guilherme e Luiz | `Concluído` |
-| **4.09** | [RF3502 · Substituir vídeo enviado](requisitos.md#rf3502) | Q2 · Must Have | [RF3501](requisitos.md#rf3501), trava pós-feedback ([RN10](regras_negocio.md#rn10), [RNF15](requisitos_nao_funcionais.md#rnf15)) | Júlia e Thiago | `Concluído` |
-| **4.10** | [RF4804 · Consultar próprios vídeos enviados](requisitos.md#rf4804) | Q1 · Should Have | [RF3501](requisitos.md#rf3501) ([RN03](regras_negocio.md#rn03), [RNF09](requisitos_nao_funcionais.md#rnf09)) | Paulo e Anderson | `Concluído` |
-| **4.11** | [RF3607 · Notificar aluno sobre feedback](requisitos.md#rf3607) | Q2 · Must Have | [RF3604](requisitos.md#rf3604), [RF3605](requisitos.md#rf3605) ([RN03](regras_negocio.md#rn03)) | Guilherme e Luiz | `Concluído` |
-| **4.12** | [RF2311 · Consultar histórico de treinos de aluno](requisitos.md#rf2311) | Q2 · Must Have | [RF1215](requisitos.md#rf1215) ([RN03](regras_negocio.md#rn03), [RN13](regras_negocio.md#rn13)) | Júlia e Thiago | `Concluído` |
-| **4.13** | [RF4813 · Solicitar exclusão dos próprios dados](requisitos.md#rf4813) | Q2 · Must Have | [RF1104](requisitos.md#rf1104), [RF3501](requisitos.md#rf3501), [RF3604](requisitos.md#rf3604), [RF3608](requisitos.md#rf3608) ([RN05](regras_negocio.md#rn05), [RN21](regras_negocio.md#rn21), [RNF05](requisitos_nao_funcionais.md#rnf05)) | Paulo e Anderson | `Concluído` |
-| **4.14** | [RF3610 · Consultar feedback do aluno](requisitos.md#rf3610) | Q1 · Must Have *(CT 1,60)* | [RF3608](requisitos.md#rf3608), [RF4701](requisitos.md#rf4701) ([RN03](regras_negocio.md#rn03), [RN18](regras_negocio.md#rn18), [RN20](regras_negocio.md#rn20), [RN21](regras_negocio.md#rn21)) | Guilherme e Luiz | `Concluído` |
+| **4.01** | [RF1213 · Registrar dificuldade](requisitos.md#rf1213) | Q1 · Must Have | [RF4809](requisitos.md#rf4809) ([RN08](regras_negocio.md#rn08)) | Paulo e Anderson | `Em validação` |
+| **4.02** | [RF1214 · Editar dificuldade](requisitos.md#rf1214) | Q1 · Must Have | [RF1213](requisitos.md#rf1213) ([RN08](regras_negocio.md#rn08)) | Guilherme e Luiz | `Em validação` |
+| **4.03** | [RF1212 · Consultar dificuldade](requisitos.md#rf1212) | Q1 · Should Have | [RF1213](requisitos.md#rf1213) ([RN03](regras_negocio.md#rn03)) | Júlia e Thiago | `Em validação` |
+| **4.04** | [RF3501 · Enviar vídeo de execução](requisitos.md#rf3501) | Q2 · Should Have (MVP) | [RF4809](requisitos.md#rf4809), storage mídia ([RN09](regras_negocio.md#rn09), [RNF06](requisitos_nao_funcionais.md#rnf06), [RNF12](requisitos_nao_funcionais.md#rnf12), [RNF13](requisitos_nao_funcionais.md#rnf13), [RNF15](requisitos_nao_funcionais.md#rnf15)) | Paulo e Anderson | `Em validação` |
+| **4.05** | [RF4805 · Consultar vídeos de alunos](requisitos.md#rf4805) | Q1 · Must Have | [RF3501](requisitos.md#rf3501) ([RN03](regras_negocio.md#rn03), [RNF09](requisitos_nao_funcionais.md#rnf09)) | Guilherme e Luiz | `Em validação` |
+| **4.06** | [RF3604 · Registrar feedback](requisitos.md#rf3604) | Q1 · Must Have | [RF4805](requisitos.md#rf4805) ([RN10](regras_negocio.md#rn10), [RN11](regras_negocio.md#rn11)) | Júlia e Thiago | `Em validação` |
+| **4.07** | [RF3605 · Editar feedback](requisitos.md#rf3605) | Q1 · Must Have | [RF3604](requisitos.md#rf3604) ([RN11](regras_negocio.md#rn11)) | Paulo e Anderson | `Em validação` |
+| **4.08** | [RF4806 · Consultar feedback recebido](requisitos.md#rf4806) | Q1 · Must Have | [RF3604](requisitos.md#rf3604) ([RN03](regras_negocio.md#rn03), [RNF09](requisitos_nao_funcionais.md#rnf09)) | Guilherme e Luiz | `Em validação` |
+| **4.09** | [RF3502 · Substituir vídeo enviado](requisitos.md#rf3502) | Q2 · Must Have | [RF3501](requisitos.md#rf3501), trava pós-feedback ([RN10](regras_negocio.md#rn10), [RNF15](requisitos_nao_funcionais.md#rnf15)) | Júlia e Thiago | `Em validação` |
+| **4.10** | [RF4804 · Consultar próprios vídeos enviados](requisitos.md#rf4804) | Q1 · Should Have | [RF3501](requisitos.md#rf3501) ([RN03](regras_negocio.md#rn03), [RNF09](requisitos_nao_funcionais.md#rnf09)) | Paulo e Anderson | `Em validação` |
+| **4.11** | [RF3607 · Notificar aluno sobre feedback](requisitos.md#rf3607) | Q2 · Must Have | [RF3604](requisitos.md#rf3604), [RF3605](requisitos.md#rf3605) ([RN03](regras_negocio.md#rn03)) | Guilherme e Luiz | `Em validação` |
+| **4.12** | [RF2311 · Consultar histórico de treinos de aluno](requisitos.md#rf2311) | Q2 · Must Have | [RF1215](requisitos.md#rf1215) ([RN03](regras_negocio.md#rn03), [RN13](regras_negocio.md#rn13)) | Júlia e Thiago | `Em validação` |
+| **4.13** | [RF4813 · Solicitar exclusão dos próprios dados](requisitos.md#rf4813) | Q2 · Must Have | [RF1104](requisitos.md#rf1104), [RF3501](requisitos.md#rf3501), [RF3604](requisitos.md#rf3604), [RF3608](requisitos.md#rf3608) ([RN05](regras_negocio.md#rn05), [RN21](regras_negocio.md#rn21), [RNF05](requisitos_nao_funcionais.md#rnf05)) | Paulo e Anderson | `Em validação` |
+| **4.14** | [RF3610 · Consultar feedback do aluno](requisitos.md#rf3610) | Q1 · Must Have *(CT 1,60)* | [RF3608](requisitos.md#rf3608), [RF4701](requisitos.md#rf4701) ([RN03](regras_negocio.md#rn03), [RN18](regras_negocio.md#rn18), [RN20](regras_negocio.md#rn20), [RN21](regras_negocio.md#rn21)) | Guilherme e Luiz | `Em validação` |
 
 ### Backlog Posterior — Evolução Futura (Fora do MVP / Adiados)
 
@@ -190,7 +190,8 @@ A seleção de escopo combina **MoSCoW** e **Complexidade Técnica (CT, escala 1
 
 | Data | Versão | Descrição | Autor |
 | :---: | :---: | :--- | :--- |
-| 30/11/2026 | 1.4 | Consolidação do plano em 4 iterações (ciclos C8 a C11, 09/nov a 08/dez/2026); atualização da organização da equipe em 3 duplas mistas (Guilherme, Thiago e Paulo no Backend; Luiz, Júlia e Anderson no Frontend); registro da validação da Iteração 4 com o cliente Lucas Cordeiro (48 RFs `Concluído` + `SETUP-01` e 1 RF `Em refinamento` em `RF4812`); alinhamento do fluxo de menores de idade com consentimento do responsável (RN16/RN25). | Equipe Space Jam |
+| 01/12/2026 | 1.5 | Ajuste dos estados para refletir que apenas os itens das Iterações 1 e 2 estão completamente validados (`Concluído`: 20 RFs + `SETUP-01`), mantendo os 28 RFs das Iterações 3 e 4 em `Em validação` e 1 RF (`RF4812`) `Em refinamento` conforme a Planilha de Acompanhamento de USs. | Equipe Space Jam |
+| 30/11/2026 | 1.4 | Consolidação do plano em 4 iterações (ciclos C8 a C11, 09/nov a 08/dez/2026); atualização da organização da equipe em 3 duplas mistas (Guilherme, Thiago e Paulo no Backend; Luiz, Júlia e Anderson no Frontend); alinhamento do fluxo de menores de idade com consentimento do responsável (RN16/RN25). | Equipe Space Jam |
 | 30/11/2026 | 1.3 | Sincronização completa das iterações com o `cronograma.md` (09/nov a 08/dez/2026), consolidação dos estados reais de execução/validação com a Planilha de Acompanhamento, registro da imagem atualizada da Iteração 1 no Miro e explicitação do cliente Lucas Cordeiro e dos critérios de saída de `Em validação`. | Equipe Space Jam |
 | 30/11/2026 | 1.2 | Incorporação da planilha de acompanhamento de USs, atualização da imagem do quadro da Iteração 1 no Miro, formalização do validador (Lucas Cordeiro) e dos critérios de saída de `Em validação` (Issue #117). | Equipe Space Jam |
 | 16/11/2026 | 1.1 | Atualização da contagem para 65 RFs (49 no MVP: 40 Q1 + 9 Q2; e 16 no Posterior); inclusão de RF3608 (CT 2,37), RF3609 (CT 2,00) e RF3610 (CT 1,60) com dependências, responsáveis e estados; alinhamento do fluxo de treinador único com código de ativação (RN01), das regras RN17–RN25 e da numeração vigente dos 17 RNFs (RNF01–RNF17). | Equipe Space Jam |
