@@ -42,11 +42,24 @@ Após a comparação entre os processos **RAD** e **XP**, optou-se pelo **Rapid 
 
 - **Cronograma apertado:** o RAD aparece como uma opção para projetos com cronograma curto, o que favorece sua consideração diante do tempo limitado disponível para o desenvolvimento acadêmico.
 
-- **Testes:** os testes serão considerados parte do desenvolvimento e planejados de acordo com os requisitos e riscos do sistema. A equipe poderá utilizar práticas como testes automatizados e integração contínua quando forem relevantes para a qualidade do produto.
+- **Testes:** os testes serão considerados parte do desenvolvimento e planejados de acordo com os requisitos e riscos do sistema. A equipe utilizar práticas como testes automatizados e integração contínua quando forem relevantes para a qualidade do produto.
 
 - **Abordagem híbrida:** a abordagem híbrida permite combinar a flexibilidade e a adaptação do RAD com práticas mais estruturadas de documentação, testes, revisão e acompanhamento quando necessárias, adequando o processo às restrições do projeto.
 
 **OBS:** O XP não foi escolhido como processo principal porque a estratégia do projeto prioriza a prototipação e a validação com o cliente, em vez da adoção formal do conjunto de práticas de engenharia característico do XP. Isso não impede que a equipe utilize práticas isoladas do XP, como testes automatizados e integração contínua, durante o desenvolvimento.
+
+## 4.4 Como aplicamos o RAD no Space Jam {#aplicacao-do-rad}
+
+**Caso: registrar a execução sem obrigar o envio de vídeo.** O vídeo pode ajudar o treinador a avaliar a técnica. Nas conversas sobre o fluxo de treino, a equipe precisou definir se ele seria uma condição para o aluno registrar a execução ou relatar uma dificuldade.
+
+| Fase | O que a equipe fez e qual foi o resultado |
+| --- | --- |
+| **Planejamento de Requisitos** | Em 26/09, Lucas explicou que o aluno precisava registrar a execução e relatar dificuldades mesmo sem gravar um vídeo. A equipe definiu o envio como opcional e separou o relato do aluno do feedback do treinador. [Ata de 26/09](atas/2026-09-26-lucas.md) |
+| **Design do Usuário** | A equipe apresentou os fluxos de atleta e treinador no protótipo de baixa fidelidade. A [MUD-01](backlog.md#mud-01-caminho) reúne o protótipo, a decisão e seus efeitos nos requisitos e critérios. O retorno que fundamenta a decisão sobre o vídeo está registrado na reunião de 26/09. [Registro da apresentação do protótipo](reunioes.md#validacao-do-prototipo-inicial) |
+| **Construção** | A equipe integrou a marcação de execução e o relato textual do aluno. A verificação interna cobriu a marcação como **Feito**, o envio de um relato válido e sua consulta pelo treinador vinculado. [US29 e US49 no PR #132](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pull/132) · [Reteste](atas/2026-11-29-demonstracao-incremento.md#reteste-feedback) |
+| **Cutover** | Em 29/11, a equipe demonstrou o fluxo de treino e o registro do relato para Lucas. O envio de vídeo ainda estava em revisão durante a reunião. Em 30/11, os formulários registraram o aceite dos quatro protótipos e das duas demonstrações iniciais. O teste de uso de Lucas na versão publicada segue sem registro. [Demonstração de 29/11](atas/2026-11-29-demonstracao-incremento.md) · [Retorno dos formulários](verificacao_validacao.md#formularios-de-avaliacao) |
+
+O [Cronograma](cronograma.md#64-catalogo-de-evidencias-por-ciclo) reúne as atividades, os resultados e as evidências de cada ciclo. O [registro de verificação e validação](verificacao_validacao.md) identifica as versões examinadas, os resultados dos testes internos e o retorno do cliente.
 
 
 

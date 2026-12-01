@@ -28,13 +28,27 @@ A distribuição inicial das frentes de trabalho é:
 | Privacidade | Guilherme | Luiz | Revisar permissões de acesso, dados e vídeos utilizados pelo sistema e requisitos de consentimento e proteção das informações. |
 | Integração e entrega | Paulo | Júlia | Consolidar as mudanças e conferir testes, navegação, documentação e funcionamento integrado antes de preparar cada entrega. |
 
-A pessoa de referência acompanha e organiza a frente; o trabalho permanece compartilhado. O responsável por executar cada atividade pode ser outro integrante e deve constar no item do GitHub Projects, com data prevista, estado e artefatos relacionados.
+A pessoa de referência acompanha e organiza a frente; o trabalho permanece compartilhado. O responsável por executar cada atividade pode ser outro integrante e deve constar no item do quadro de acompanhamento, com data prevista, estado e artefatos relacionados.
 
 No início de cada iteração, a equipe revisará a distribuição e trocará os apoios conforme a disponibilidade e o trabalho previsto. O apoio anterior repassará atividades em andamento, evidências e pendências ao novo apoio. As referências também poderão mudar mediante ajuste registrado no quadro e na ata do planejamento.
 
-## 7.2 Organização do Trabalho e Acompanhamento
+<span id="72-organizacao-do-trabalho-e-acompanhamento"></span>
 
-O trabalho será organizado em ciclos iterativos e incrementais, seguindo as fases do RAD aplicáveis a cada período: planejamento de requisitos, design do usuário, construção e cutover. O GitHub Projects será utilizado para tornar visível o andamento das atividades e apoiar sua distribuição. Os itens serão acompanhados pelos seguintes estados:
+## 7.2 Organização do Trabalho e Acompanhamento {#quadro-de-acompanhamento}
+
+O acompanhamento do trabalho usa três registros, cada um com uma função:
+
+| Registro | O que acompanha | Onde consultar |
+| --- | --- | --- |
+| Planilha de Acompanhamento de USs | Estado de cada história de usuário (`A fazer` a `Concluído`), responsáveis e validação com o cliente. É a referência para o estado dos itens. | [Planilha de Acompanhamento de USs](https://docs.google.com/spreadsheets/d/1cq5NVIBo6hYCsHS9eitCjV6RRtT8Ud_3TcOtCYKyHtc/edit?gid=0#gid=0) |
+| Frames de iteração no Miro | Distribuição das histórias por iteração e por dupla ("Iteração 1" a "Iteração 4" e "Divisão de USs"). | [Quadro no Miro](https://miro.com/app/board/uXjVHrFoSVo=/) · [situação de cada visualização](artefatos_miro.md#situacao-das-visualizacoes) |
+| Issues e pull requests no GitHub | Correções, mudanças de escopo e pendências: cada mudança tem uma issue com a origem e um PR com os arquivos alterados e a revisão de outro integrante. | [Issues](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/issues) · [Pull requests](https://github.com/mdsreq-fga-unb/REQ-2026.2-T01-SpaceJam/pulls) |
+
+O **GitHub Projects**, previsto na versão 0.5 desta seção, foi descontinuado; a substituição está registrada em [Engenharia de Requisitos](engenharia_requisitos.md) (versão 1.3, 16/11/2026). O widget [Quadro Kanban no Miro](https://miro.com/app/board/uXjVHrFoSVo=/?moveToWidget=3458764643760014086) guarda as tarefas de documentação das primeiras entregas e é mantido como histórico.
+
+Uma mudança de escopo ou pendência percorre esses registros nesta ordem: a issue registra a origem; o PR altera as fichas e os artefatos afetados; o [backlog](backlog.md) e a planilha recebem o novo estado; e o [Registro de mudanças](backlog.md#registro-de-mudancas) liga tudo isso. O exemplo completo é a [MUD-01](backlog.md#mud-01).
+
+O planejamento segue os ciclos iterativos e incrementais do RAD: planejamento de requisitos, design do usuário, construção e cutover. Para acompanhar os itens, o fluxo previsto distingue os seguintes estados:
 
 1. **A fazer:** atividade priorizada e ainda não iniciada;
 2. **Em andamento:** atividade em execução por um responsável identificado;
@@ -43,7 +57,7 @@ O trabalho será organizado em ciclos iterativos e incrementais, seguindo as fas
 5. **Bloqueado:** item que não pode avançar, acompanhado do motivo do impedimento;
 6. **Concluído:** atividade revisada, validada quando necessário e registrada no repositório.
 
-O quadro deve permitir identificar responsáveis, prazos, dependências e impedimentos. A equipe revisará o fluxo semanalmente e poderá ajustar prioridades conforme o feedback recebido e a capacidade disponível.
+A planilha e os frames de iteração devem permitir identificar responsáveis, prazos, dependências e impedimentos. A equipe revisará o fluxo semanalmente e poderá ajustar prioridades conforme o feedback recebido e a capacidade disponível.
 
 A equipe utiliza o **RAD**, conforme a [estratégia de desenvolvimento](estrategia.md), e organiza o trabalho por iterações. As frentes acima não correspondem a cargos de Product Owner ou Scrum Master; a equipe não adota os eventos obrigatórios do Scrum.
 
@@ -67,9 +81,8 @@ Planejamento, acompanhamento e revisão poderão ocupar blocos separados do mesm
 | WhatsApp | Comunicação assíncrona, avisos, agendamentos e alinhamentos rápidos. |
 | Microsoft Teams | Reuniões da equipe e encontros síncronos com o cliente. |
 | GitHub | Versionamento dos artefatos e registro das contribuições. |
-| GitHub Projects | Acompanhamento das atividades, responsáveis, prazos e estados. |
 | GitHub Pages | Publicação e atualização da documentação do projeto. |
-| [Miro](https://miro.com/app/board/uXjVHrFoSVo=/) | Construção e discussão colaborativa de modelos e artefatos visuais. |
+| [Miro](#quadro-de-acompanhamento) | Quadro utilizado para organizar artefatos e acompanhar as atividades da equipe. |
 
 As decisões relevantes devem ser sintetizadas na seção de [Reuniões](reunioes.md), informando decisão, responsáveis, prazos e artefatos afetados. Registros brutos podem apoiar a elaboração da ata, mas não substituem a síntese das decisões.
 
@@ -83,9 +96,9 @@ Em **17/09/2026**, a equipe realizou uma reunião pelo Microsoft Teams com Lucas
 
 As perguntas devem ser contextualizadas e, quando possível, acompanhadas de protótipos, imagens, fluxos ou exemplos. As respostas relevantes serão associadas ao requisito ou artefato correspondente.
 
-Quando uma decisão afetar diretamente a experiência dos atletas, a validação não ficará restrita ao treinador. A equipe buscará a participação de atletas indicados por Lucas, respeitando privacidade, consentimento para uso de imagem e, no caso de menores de idade, autorização do responsável.
+Nesta etapa (MVP), os atletas **não participam diretamente** da elicitação nem da validação. O treinador Lucas Cordeiro **representa a ótica do atleta**, como intermediário operacional e representante do contexto de uso. Também pesam os cuidados com imagem, vídeos e dados dos atletas, que são menores de idade (15 e 17 anos). No MVP, o consentimento dos responsáveis é obtido pelo Termo de Consentimento v1.0, e somente a automação desse registro na plataforma ([RF4814](requisitos.md#rf4814)) fica para o pós-MVP. Por isso, quando uma decisão afetar a experiência dos atletas, a equipe a valida com Lucas, usando telas e dados fictícios nas sessões de validação, e as necessidades dos atletas continuam registradas como hipóteses derivadas do treinador ([Seção 1.7](cenario_atual.md#necessidades-dos-atletas) e [Seção 2.6.2](solucao.md#publico-menor-e-recorte-do-piloto)).
 
-Júlia organizará essa participação com Lucas e com a referência da frente avaliada. A equipe incluirá os atletas na avaliação de navegação móvel, consulta do planejamento e histórico, envio de vídeos, privacidade, linguagem das orientações e acessibilidade. Para avaliar telas e fluxos, utilizará dados fictícios sempre que possível.
+A participação de atletas menores de idade conta com procedimento previsto no Termo de Consentimento (v1.0): o termo base pode ser preenchido e assinado pelo responsável legal (à mão ou via `gov.br`) e encaminhado ao treinador Lucas Cordeiro para arquivamento, com declaração obrigatória no cadastro, respeitando a privacidade, o uso de imagem/vídeo e a autorização do responsável. Ainda assim, a participação direta dos atletas em sessões de validação depende da intermediação de Lucas e da organização da etapa com a equipe sem validação direta registrada até o momento. Quando ocorrer, os atletas poderão avaliar a navegação móvel, a consulta do planejamento e do histórico, o envio de vídeos, a privacidade, a clareza das orientações e do feedback e a acessibilidade.
 
 ### Comunicação com professor e monitor
 
@@ -105,7 +118,7 @@ Júlia coordenará a apresentação ao cliente e aos atletas e o registro das de
 2. **Revisão interna:** verificar clareza, consistência e prontidão do material antes de apresentá-lo;
 3. **Apresentação:** realizar a validação com Lucas e, quando aplicável, com atletas, de forma síncrona ou assíncrona;
 4. **Registro:** documentar data, canal, participantes, item do backlog, versão do artefato, critérios avaliados, feedback e estado da decisão como aprovado, rejeitado ou pendente;
-5. **Atualização:** registrar os ajustes, executores e prazos no GitHub Projects e atualizar os vínculos entre objetivos, CPs, RFs/RNFs, declarações de requisitos, protótipos, código, testes e feedbacks que a alteração afetar;
+5. **Atualização:** registrar os ajustes, executores e prazos no quadro de acompanhamento e atualizar os vínculos entre objetivos, CPs, RFs/RNFs, declarações de requisitos, protótipos, código, testes e feedbacks que a alteração afetar;
 6. **Confirmação:** reapresentar alterações relevantes antes de considerar o item concluído.
 
 A equipe não interpretará ausência de resposta como aprovação. O item permanecerá em validação ou bloqueado, com o motivo registrado, até que o cliente ou o perfil de usuário previsto avalie os critérios. A revisão interna não substitui essa avaliação.
@@ -131,6 +144,9 @@ Júlia registrará o resultado na ata ou na evidência vinculada ao item. Guilhe
 
     | Data | Versão | Descrição | Autor |
     | --- | --- | --- | --- |
+    | 01/12/2026 | 0.9 | Identificação dos registros de acompanhamento em uso (planilha de USs, frames de iteração no Miro e issues/PRs), registro de que o GitHub Projects não foi adotado e ligação com o Registro de mudanças. | Eduardo Oliveira |
+    | 30/11/2026 | 0.8 | Ajuste da referência ao RF4814: o consentimento dos responsáveis no MVP é obtido pelo Termo de Consentimento v1.0, e apenas a automação do módulo parental fica para o pós-MVP. | Anderson Fernandes da Silva |
+    | 30/11/2026 | 0.7 | Alinhamento com a Visão revisada: explicitação de que não houve participação direta dos atletas na elicitação e na validação até o momento, pois o treinador Lucas Cordeiro representa a ótica do atleta nesta etapa e o envolvimento de menores de idade depende de sua intermediação e da entrega do Termo de Consentimento v1.0 assinado pelo responsável legal; a avaliação direta com atletas permanece prevista para etapa posterior mediante essa articulação. | Anderson Fernandes da Silva |
     | 11/10/2026 | 0.6 | Definição das frentes e apoios rotativos, das rotinas de comunicação e dos responsáveis e registros de validação. | Equipe Space Jam |
     | 19/09/2026 | 0.5 | Alinhamento da organização ao ciclo iterativo e incremental e ao RAD, inclusão do GitHub Projects e registro da reunião com o cliente. | Equipe Space Jam |
     | 14/09/2026 | 0.4 | Adequação da organização do trabalho e da validação, com inclusão da participação de atletas quando aplicável. | Equipe Space Jam |

@@ -3,3 +3,7 @@
 /.cache/
 __pycache__/
 /.worktrees/
+.venv/
+node_modules/
+dist/
+.env

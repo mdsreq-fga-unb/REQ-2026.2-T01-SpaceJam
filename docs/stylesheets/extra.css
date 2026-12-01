@@ -51,6 +51,183 @@
   --sj-nav-focus: #fff;
 }
 
+/* Centraliza e limita a largura das abas para acompanhar o texto */
+.md-typeset .tabbed-set {
+  max-width: 46rem;
+  margin: 1.5rem auto;
+}
+
+/* Garante que a barra das abas acompanhe a mesma largura */
+.md-typeset .tabbed-labels {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+/* Garante que o conteúdo das abas siga a mesma largura */
+.md-typeset .tabbed-content {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+/* Opcional: melhora o espaçamento entre a aba e o conteúdo abaixo */
+.md-typeset .tabbed-block {
+  padding-top: 0.5rem;
+}
+
+/* Opcional: melhora o espaçamento antes do próximo subtítulo */
+.md-typeset .tabbed-set + h3,
+.md-typeset .tabbed-set + h4 {
+  margin-top: 2rem;
+}
+
+/* Cards das características do produto */
+.md-typeset .cp-cards > ul > li {
+  background-color: var(--md-default-bg-color);
+  border: 1px solid rgba(124, 77, 180, 0.35);
+  border-left: 4px solid var(--md-typeset-a-color);
+  border-radius: 10px;
+  padding: 1.2rem;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+/* Título da característica */
+.md-typeset .cp-cards > ul > li > p:first-child {
+  color: var(--md-typeset-a-color);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Divisória interna */
+.md-typeset .cp-cards hr {
+  border-color: rgba(124, 77, 180, 0.25);
+}
+
+/* Destaque ao passar o mouse */
+.md-typeset .cp-cards > ul > li:hover {
+  border-color: var(--md-typeset-a-color);
+  background-color: rgba(124, 77, 180, 0.05);
+}
+
+/* Destaque dos rótulos internos */
+.md-typeset .cp-cards strong {
+  color: var(--md-typeset-a-color);
+}
+
+/* Roxo escuro nos títulos e rótulos dos cards */
+.md-typeset .cp-cards > ul > li > p:first-child,
+.md-typeset .cp-cards strong {
+  color: #563080;
+}
+
+/* Contraste adequado no modo escuro */
+[data-md-color-scheme="slate"] .md-typeset .cp-cards strong,
+[data-md-color-scheme="slate"] .md-typeset .cp-cards > ul > li > p:first-child {
+  color: #C5A3EF;
+}
+
+/* Cor do conteúdo interno dos cards expansíveis */
+.md-typeset .cp-expandable-grid > details {
+  color: var(--cp-text);
+}
+
+.md-typeset .cp-expandable-grid > details p,
+.md-typeset .cp-expandable-grid > details li,
+.md-typeset .cp-expandable-grid > details strong {
+  color: var(--cp-text);
+}
+
+/* Alinhamento dos cards expansíveis */
+.md-typeset .cp-expandable-grid {
+  max-width: 46rem;
+  margin: 1.5rem auto;
+}
+
+/* Texto interno em roxo escuro */
+.md-typeset .cp-expandable-grid details,
+.md-typeset .cp-expandable-grid details p,
+.md-typeset .cp-expandable-grid details strong,
+.md-typeset .cp-expandable-grid details li {
+  color: #3f205e !important;
+}
+
+/* Título do card */
+.md-typeset .cp-expandable-grid details summary {
+  color: #3f205e !important;
+  background-color: #f0e8fa !important;
+}
+
+/* Compatibilidade com o modo escuro */
+[data-md-color-scheme="slate"] .md-typeset .cp-expandable-grid details,
+[data-md-color-scheme="slate"] .md-typeset .cp-expandable-grid details p,
+[data-md-color-scheme="slate"] .md-typeset .cp-expandable-grid details strong,
+[data-md-color-scheme="slate"] .md-typeset .cp-expandable-grid details li,
+[data-md-color-scheme="slate"] .md-typeset .cp-expandable-grid details summary {
+  color: #d7baf5 !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .cp-expandable-grid details summary {
+  background-color: #30243e !important;
+}
+
+
+/* Cards da stack tecnológica */
+
+.md-typeset .sj-tech-cards {
+  --tech-text: #3f205e;
+  --tech-bg: #faf7fd;
+  --tech-border: #d8c6ea;
+  --tech-accent: #8054b3;
+
+  max-width: 46rem;
+  margin: 1.5rem auto;
+}
+
+.md-typeset .sj-tech-cards > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.md-typeset .sj-tech-cards > ul > li {
+  background-color: var(--tech-bg);
+  border: 1px solid var(--tech-border);
+  border-left: 3px solid var(--tech-accent);
+  border-radius: 8px;
+  padding: 1rem;
+  color: var(--tech-text);
+  box-shadow: none;
+}
+
+.md-typeset .sj-tech-cards > ul > li p,
+.md-typeset .sj-tech-cards > ul > li strong {
+  color: var(--tech-text) !important;
+}
+
+.md-typeset .sj-tech-cards > ul > li hr {
+  border-color: var(--tech-border);
+}
+
+.md-typeset .sj-tech-cards > ul > li:hover {
+  border-color: var(--tech-accent);
+}
+
+/* Modo escuro */
+
+[data-md-color-scheme="slate"] .md-typeset .sj-tech-cards {
+  --tech-text: #d7baf5;
+  --tech-bg: #30243e;
+  --tech-border: #594270;
+  --tech-accent: #a77bd4;
+}
+
+/* Responsividade */
+
+@media screen and (max-width: 600px) {
+  .md-typeset .sj-tech-cards > ul {
+    grid-template-columns: 1fr;
+  }
+}
+
 .md-header {
   color: var(--sj-chrome-text);
   background: var(--sj-chrome-bg);
@@ -1574,12 +1751,14 @@
   outline-offset: -3px;
 }
 
+
 .sj-artifact-frame iframe {
   display: block;
   width: 100%;
   height: clamp(16rem, 55vh, 30rem);
   border: 0;
 }
+
 
 /* Leitura documental: proporções comuns sem perder a identidade do projeto. */
 .md-typeset :is(h1, h2, h3, h4, h5) {
@@ -1731,6 +1910,7 @@
 }
 .md-typeset table.sj-readable-table:has(th:nth-child(4)) { min-width: 40rem; }
 .md-typeset table.sj-readable-table:has(th:nth-child(6)) { min-width: 48rem; }
+.md-typeset table.sj-checklist-table { min-width: 0; }
 .md-typeset table.sj-readable-table :is(th, td) {
   padding: .6rem .7rem;
   border-bottom: 1px solid var(--sj-border);
@@ -1752,6 +1932,32 @@
   font-size: .65rem;
 }
 .sj-table-hint[hidden] { display: none; }
+
+/* O retorno ao topo fica fora da faixa dos títulos também no computador. */
+.md-top {
+  top: auto !important;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  right: 1.25rem;
+  left: auto;
+  margin: 0;
+  transform: none;
+}
+.md-top:focus-visible { outline: 3px solid var(--sj-nav-accent); outline-offset: 3px; }
+
+@media screen and (max-width: 40rem) {
+  .md-top { top: auto !important; bottom: calc(.85rem + env(safe-area-inset-bottom, 0px)); right: .85rem; left: auto; width: 2.25rem; height: 2.25rem; margin: 0; padding: .55rem; transform: none; font-size: 0; }
+  .md-top svg { display: block; width: 1.15rem; height: 1.15rem; margin: 0; }
+  .md-typeset table.sj-checklist-table { display: block; min-width: 0; width: 100%; }
+  .md-typeset table.sj-checklist-table thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .md-typeset table.sj-checklist-table tbody { display: block; }
+  .md-typeset table.sj-checklist-table tbody tr { display: grid; grid-template-columns: 3.3rem minmax(0, 1fr); gap: .35rem .6rem; padding: .65rem; border-bottom: 1px solid var(--sj-border); }
+  .md-typeset table.sj-checklist-table tbody tr:last-child { border-bottom: 0; }
+  .md-typeset table.sj-checklist-table tbody td { display: block; min-width: 0; padding: 0; border: 0; overflow-wrap: anywhere; }
+  .md-typeset table.sj-checklist-table tbody td:first-child { color: var(--sj-purple-800); font-weight: 700; white-space: nowrap; }
+  .md-typeset table.sj-checklist-table tbody td:nth-child(2) { font-weight: 600; }
+  .md-typeset table.sj-checklist-table tbody td:last-child { grid-column: 1 / -1; }
+  .md-typeset table.sj-checklist-table tbody td:last-child::before { content: attr(data-label); display: block; margin-bottom: .2rem; color: var(--sj-muted); font-size: .65rem; font-weight: 650; }
+}
 
 /* Consulta por ciclo: o resumo permanece visível e o detalhe abre sob demanda. */
 .sj-cycle-list { margin: 1rem 0 1.4rem; }
@@ -1828,4 +2034,40 @@
   details.sj-cycle > dl { display: block !important; }
   .sj-table-hint { display: none !important; }
   .sj-table-scroll { overflow: visible; }
+}
+
+/* =========================================
+   REPRESENTAÇÃO MATEMÁTICA — MATHJAX
+   ========================================= */
+
+/* Permite rolagem horizontal em fórmulas extensas */
+.arithmatex {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+/* Equações em bloco */
+mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.75rem 0;
+}
+
+/* Evita que expressões matemáticas sejam comprimidas */
+mjx-container {
+    max-width: 100%;
+}
+
+/* Espaçamento entre blocos de equações */
+.md-typeset .arithmatex {
+    margin: 1rem 0;
+}
+
+/* Melhor apresentação em telas menores */
+@media screen and (max-width: 768px) {
+    mjx-container[display="true"] {
+        font-size: 0.9em;
+    }
 }
