@@ -210,6 +210,14 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 - [ ] Ao concluir o envio e persistência, o indicador atinge 100% e exibe confirmação clara de sucesso para o usuário (atleta)
 - [ ] Em caso de queda de conexão ou falha durante o upload, o progresso é interrompido e uma mensagem de erro clara é exibida
 
+**Registro de evidências da verificação:**
+
+- **Método:** análise documental/local das regras e critérios de aceite de progresso de upload (US42 CA02 / RF3501) e preparação de testes de simulação de rede (throttling 3G/4G) com transição para 100% em ≤ 1,0 s.
+- **Ambiente:** ambiente local de documentação e revisão do PR #154 (docs/aplicacao_dor_dod.md e docs/analise_upload_desempenho.md); execução prática de simulação de rede em ambiente de homologação ainda não realizada.
+- **Resultado esperado:** progresso dinâmico de 1% a 99% durante a transferência e conclusão em 100% em ≤ 1,0 s (com bloqueio/mensagem de erro em falha). No contexto local do PR #154, as divergências de classificação e aceite foram mapeadas sem execução de teste de upload em homologação.
+- **Evidências:** registros em docs/aplicacao_dor_dod.md e docs/analise_upload_desempenho.md (PR #154); relatórios de teste funcional e throttling pendentes.
+- **Status:** registro local vinculado ao PR #154; validação prática em ambiente de homologação pendente.
+
 ## RNF08 · Controle de Acesso Baseado em Funções (RBAC) {#rnf08}
 
 **Categoria:** Confiabilidade / Segurança
@@ -301,11 +309,11 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Registro de evidências da verificação:**
 
-- **Método:** execução de testes de desempenho nas consultas de histórico de planejamentos e feedbacks, utilizando throttling Fast 4G no DevTools e ferramenta de teste de carga (k6 ou Locust) com 50 requisições simultâneas. Medição do tempo de carregamento completo no percentil 95 (p95) e verificação de erros HTTP 5xx.
-- **Ambiente:** ambiente de homologação do MVP, com navegadores homologados, dados representativos e servidor configurado para os testes de carga.
-- **Resultado esperado:** tempo de carregamento completo de até 5 segundos no p95 e ausência de erros HTTP 5xx durante os testes.
-- **Evidências:** relatórios dos testes de carga, registros de tempo de carregamento, configurações de throttling e logs de respostas HTTP.
-- **Status:** pendente de validação em ambiente de homologação, até a execução dos testes.
+- **Método:** conferência local das condições de carregamento (≤ 5 s, Fast 4G e até 50 requisições simultâneas) e análise das divergências de versão/critérios no PR #154 (docs/aplicacao_dor_dod.md e docs/analise_upload_desempenho.md), combinada à execução planejada de throttling Fast 4G e teste de carga (k6 ou Locust) com medição de p95 e HTTP 5xx.
+- **Ambiente:** ambiente local de documentação e análise do PR #154 (docs/aplicacao_dor_dod.md e docs/analise_upload_desempenho.md), sem execução de teste de carga em ambiente de homologação até o momento.
+- **Resultado esperado:** carregamento completo em até 5 s no p95 e   erros HTTP 5xx; no recorte local do PR #154, foi registrada a conciliação de escopo/condições sem medição de carga em homologação.
+- **Evidências:** registros locais em docs/aplicacao_dor_dod.md e docs/analise_upload_desempenho.md (PR #154); relatórios de carga (k6/Locust) e logs HTTP pendentes.
+- **Status:** registro local vinculado ao PR #154; validação de desempenho em ambiente de homologação pendente.
 
 ## RNF11 · Integridade e Consistência na Catalogação de Exercícios {#rnf11}
 
@@ -406,9 +414,9 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 
 **Categoria:** Usabilidade
 
-**MVP:** Evolutivos
+**MVP:** Associados a RFs do MVP
 
-**Descrição:** O sistema deve aplicar máscaras de entrada em tempo real, destacar campos obrigatórios e validar formatos antes do envio do formulário, prevenindo erros de digitação.
+**Descrição:** No **MVP (patamar mínimo obrigatório)**, o sistema deve destacar campos obrigatórios, validar formatos e faixas de valores exigidos pelos fluxos do MVP (incluindo limites numéricos/inteiros e bloqueio de submissão inválida nos critérios de aceitação que referenciam este requisito) e impedir o envio de dados inválidos com indicação do erro. Recursos avançados de assistência proativa e máscaras complementares ficam como **escopo evolutivo**.
 
 **Origem e perfis:**
 
@@ -425,6 +433,14 @@ Os itens de escopo Global se aplicam transversalmente. Vínculos específicos po
 - [ ] Todos os campos obrigatórios possuem destaque visual explícito antes mesmo da tentativa de envio
 - [ ] A validação client-side bloqueia o envio do formulário e exibe mensagens específicas junto ao campo quando há dados ausentes ou em formato inválido
 - [ ] Ao corrigir o campo inválido, o alerta de erro é removido imediatamente sem perda dos demais dados já preenchidos
+
+**Registro de evidências da verificação:**
+
+- **Método:** inspeção e testes funcionais nos formulários e endpoints dos RFs associados do MVP (cadastro, perfil, planejamentos, treinos/exercícios, feedbacks e upload) verificando bloqueio de dados ausentes, inválidos ou fora da faixa permitida.
+- **Ambiente:** ambiente local de desenvolvimento e homologação do MVP nos navegadores homologados.
+- **Resultado esperado:** 100% dos campos obrigatórios e regras de validação/faixa exigidas pelos CAs do MVP bloqueiam submissões inválidas com feedback claro; melhorias evolutivas adicionais registradas separadamente.
+- **Evidências:** cenários executados nos critérios de aceitação vinculados e registros de testes locais/homologação.
+- **Status:** reclassificado para Associados a RFs do MVP; evidências de execução em homologação pendentes.
 
 ## RNF15 · Feedback e Prevenção de Erros no Pré-Envio de Mídia {#rnf15}
 
