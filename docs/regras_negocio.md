@@ -10,7 +10,8 @@ Condições que orientam permissões e comportamentos do produto. Abra uma regra
 
 ## RN01 · Treinador Único com Código de Ativação {#rn01}
  
-A plataforma possui um único treinador. O cadastro com perfil "Treinador" exige o código de ativação definido pela equipe na implantação do sistema e entregue ao treinador. Após o primeiro cadastro realizado com esse código, o cadastro de novos treinadores fica indisponível.
+A plataforma permite o cadastro de apenas um usuário com o perfil "Treinador", mediante código de ativação definido na implantação e entregue ao treinador. Caso já exista um treinador cadastrado, novos cadastros desse perfil não ficam disponíveis e são bloqueados pelo sistema. Caso o código informado seja inválido, o cadastro é rejeitado sem criar a conta (detalhes de validação e mensagens de interface constam nos critérios de aceitação da US02).
+
  
 ## RN02 · Vínculo Obrigatório do Aluno pelo Código do Treinador {#rn02}
  
