@@ -1,4 +1,4 @@
-﻿# Critérios de aceitação
+# Critérios de aceitação
 
 Os critérios também podem ser consultados dentro das fichas do catálogo. Esta página reúne seus registros de forma individualizada por história de usuário e eliminando agrupamentos.
 
